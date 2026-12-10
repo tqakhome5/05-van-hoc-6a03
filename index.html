@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="ngu_van_6_theme" />
+  <title>Ngữ văn 6 · Lớp 6A03 · Học liệu tương tác Kết nối tri thức</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F2EDE4;
+      --border: #E2D9CB;
+      --ink: #1C1917;
+      --muted: #575049;
+      --accent: #A62C2B;
+      --accent-hover: #882221;
+      --accent-soft: #FDF1F0;
+      --indigo: #244B7A;
+      --jade: #1C6B58;
+      --ochre: #945511;
+    }
+
+    html.dark {
+      --bg: #141210;
+      --surface: #1D1A17;
+      --surface-soft: #26221D;
+      --border: #38312A;
+      --ink: #F5F0E8;
+      --muted: #B9AFA3;
+      --accent: #E26258;
+      --accent-hover: #EC786F;
+      --accent-soft: #2D1C1A;
+      --indigo: #78A9E6;
+      --jade: #52C1A3;
+      --ochre: #E4A853;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .site-header {
+      background-color: rgba(250, 247, 242, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    html.dark .site-header {
+      background-color: rgba(20, 18, 16, 0.92);
+    }
+
+    .surface-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .surface-soft {
+      background-color: var(--surface-soft);
+    }
+
+    .text-muted {
+      color: var(--muted);
+    }
+
+    .text-accent {
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-utility {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-utility:hover {
+      background-color: var(--surface-soft);
+      border-color: var(--muted);
+    }
+
+    .seg-control {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .seg-tab {
+      color: var(--muted);
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seg-tab[aria-selected="true"] {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .lesson-row {
+      border-top: 1px solid var(--border);
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lesson-row:hover {
+      background-color: var(--surface-soft);
+    }
+
+    .nshm-trigger {
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nshm-trigger:hover {
+      background-color: var(--surface-soft);
+    }
+
+    .nshm-chevron {
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nshm-item[data-open="true"] .nshm-chevron {
+      transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <script src="assets/common.js"></script>
+</head>
+<body class="antialiased">
+  <!-- Header 1 dòng gọn gàng -->
+  <header class="site-header sticky top-0 z-40">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0 focus:outline-none">
+        <svg class="h-8 w-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="8" fill="var(--accent)" />
+          <path d="M10.5 11.5C13 10.6 15.6 11 18 12.6C20.4 11 23 10.6 25.5 11.5V24.5C23 23.7 20.4 24.1 18 25.6C15.6 24.1 13 23.7 10.5 24.5V11.5Z" stroke="#FAF7F2" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M18 12.6V25.6" stroke="#FAF7F2" stroke-width="1.6" />
+        </svg>
+        <span class="text-lg font-extrabold tracking-tight">Ngữ văn 6</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 whitespace-nowrap text-sm font-medium text-muted" aria-label="Điều hướng nhanh">
+        <a href="#sgk-tap-1" class="hover:text-[var(--ink)] transition-colors">SGK Tập 1</a>
+        <a href="#sgk-tap-2" class="hover:text-[var(--ink)] transition-colors">SGK Tập 2</a>
+        <a href="#chuyen-de-nshm" class="hover:text-[var(--ink)] transition-colors">40 phiếu NSHM</a>
+        <a href="van-tong-quan-on-thi.html" class="font-semibold text-accent hover:underline">Trung tâm Ôn thi</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="shareBtn"
+          onclick="copyShareLink('shareBtn')"
+          class="btn-utility inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium cursor-pointer"
+        >
+          <span aria-hidden="true">🔗</span>
+          <span class="hidden sm:inline">Chia sẻ</span>
+        </button>
+        <button
+          type="button"
+          id="themeToggle"
+          class="btn-utility inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium cursor-pointer"
+          aria-pressed="false"
+        >
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="hidden sm:inline">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
+    <!-- Mở đầu trực tiếp vào cổng học tập & Trung tâm Ôn thi 10 điểm -->
+    <section aria-labelledby="portal-heading" class="pb-10">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <h1
+            id="portal-heading"
+            class="font-extrabold text-[var(--ink)]"
+            style="font-size: clamp(2rem, 4.4vw, 3.15rem); line-height: 1.2; letter-spacing: -0.015em;"
+          >
+            Học liệu Ngữ văn 6 cho lớp 6A03
+          </h1>
+          <p class="mt-4 max-w-[65ch] text-base text-muted">
+            Hệ thống hóa trọn bộ 10 bài SGK Kết nối tri thức với cuộc sống hai tập cùng 40 phiếu Đọc hiểu, Tiếng Việt và Tập làm văn nội bộ NSHM.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 lg:flex lg:justify-end">
+          <button
+            type="button"
+            onclick="startTTS('portal-intro', 'Giới thiệu cổng Ngữ văn 6', 'Chào mừng các bạn lớp 6A03 đến với Cổng học liệu Ngữ văn 6 Kết nối tri thức với cuộc sống. Bạn có thể mở Trung tâm Tổng quan và Ôn thi 10 điểm để học sơ đồ tư duy 5 thể loại, ghép dàn ý viết văn, lật 16 thẻ nhớ nhanh và làm đề thi thử 20 câu chấm thang 10 tự động.')"
+            class="btn-utility inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer"
+          >
+            <span aria-hidden="true">🔊</span>
+            <span>Nghe hướng dẫn học</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Khối nổi bật vào Trung tâm Tổng quan & Ôn thi 10 điểm -->
+      <div class="surface-card mt-8 overflow-hidden rounded-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="p-6 sm:p-8 lg:col-span-8">
+            <h2 class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
+              Trung tâm Tổng quan và Ôn thi 10 điểm Ngữ văn 6
+            </h2>
+            <p class="mt-3 max-w-[65ch] text-base text-muted">
+              Tổng ôn toàn bộ kiến thức cả năm trong một không gian tương tác: sơ đồ tư duy 5 nhóm thể loại và Tiếng Việt, khung ghép dàn ý viết văn kèm giọng đọc, 6 bẫy mất điểm, 16 thẻ lật, 8 câu tự luận chấm ý và đề thi thử 20 câu chấm điểm tự động.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+              <a
+                href="van-tong-quan-on-thi.html"
+                class="btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-base font-semibold"
+              >
+                <span>Vào Trung tâm Ôn thi 10 điểm</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <p class="text-sm text-muted tabular-nums">
+                5 khu vực ôn luyện · 16 Flashcard · 8 Tự luận · 20 câu Thi thử
+              </p>
+            </div>
+          </div>
+
+          <div class="surface-soft flex items-center justify-center border-t border-[var(--border)] p-6 lg:col-span-4 lg:border-l lg:border-t-0">
+            <svg class="h-44 w-full max-w-[280px]" viewBox="0 0 280 180" fill="none" role="img" aria-label="Minh họa 5 nhánh thể loại Ngữ văn 6 kết nối với Tiếng Việt">
+              <!-- Khung trang sách cách điệu -->
+              <rect x="20" y="18" width="240" height="144" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" />
+              <line x1="140" y1="24" x2="140" y2="156" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4 4" />
+              <!-- 5 sợi chỉ kết nối thể loại -->
+              <path d="M58 52 C92 52, 102 90, 140 90" stroke="var(--indigo)" stroke-width="2" />
+              <path d="M58 90 C92 90, 106 90, 140 90" stroke="var(--accent)" stroke-width="2" />
+              <path d="M58 128 C92 128, 102 90, 140 90" stroke="var(--jade)" stroke-width="2" />
+              <path d="M222 62 C188 62, 178 90, 140 90" stroke="var(--ochre)" stroke-width="2" />
+              <path d="M222 118 C188 118, 178 90, 140 90" stroke="var(--indigo)" stroke-width="2" />
+              <!-- Các điểm nút -->
+              <circle cx="58" cy="52" r="5" fill="var(--indigo)" />
+              <circle cx="58" cy="90" r="5" fill="var(--accent)" />
+              <circle cx="58" cy="128" r="5" fill="var(--jade)" />
+              <circle cx="222" cy="62" r="5" fill="var(--ochre)" />
+              <circle cx="222" cy="118" r="5" fill="var(--indigo)" />
+              <!-- Con dấu trung tâm -->
+              <circle cx="140" cy="90" r="26" fill="var(--accent)" />
+              <text x="140" y="87" text-anchor="middle" fill="#FAF7F2" font-size="11" font-weight="700" font-family="Be Vietnam Pro, sans-serif">Văn 6</text>
+              <text x="140" y="101" text-anchor="middle" fill="#FAF7F2" font-size="9.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">10 điểm</text>
+              <!-- Nhãn 5 nhánh -->
+              <text x="58" y="40" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Truyện</text>
+              <text x="44" y="84" text-anchor="end" fill="var(--ink)" font-size="10.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Thơ</text>
+              <text x="58" y="146" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Kí</text>
+              <text x="222" y="49" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Nghị luận</text>
+              <text x="222" y="137" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Thông tin</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bộ lọc 3 khu vực dạng segmented control -->
+    <div class="mb-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        role="tablist"
+        aria-label="Lọc khu vực học liệu"
+        class="seg-control inline-grid w-full grid-cols-2 gap-1 rounded-xl p-1 sm:inline-flex sm:w-auto"
+      >
+        <button type="button" role="tab" aria-selected="true" data-filter="all" class="seg-tab rounded-lg px-3.5 py-2 text-sm font-semibold cursor-pointer">
+          Tất cả (3 khu vực)
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="tap1" class="seg-tab rounded-lg px-3.5 py-2 text-sm font-semibold cursor-pointer">
+          SGK Tập 1
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="tap2" class="seg-tab rounded-lg px-3.5 py-2 text-sm font-semibold cursor-pointer">
+          SGK Tập 2
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="nshm" class="seg-tab rounded-lg px-3.5 py-2 text-sm font-semibold cursor-pointer">
+          40 phiếu NSHM
+        </button>
+      </div>
+      <p class="text-sm text-muted">
+        Chọn một khu vực để lọc nhanh hoặc mở trực tiếp bài ôn luyện tương ứng.
+      </p>
+    </div>
+
+    <!-- KHU VỰC 1: SGK TẬP 1 -->
+    <section id="sgk-tap-1" data-section="tap1" class="mb-14 scroll-mt-20" aria-labelledby="heading-tap-1">
+      <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+        <h2 id="heading-tap-1" class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
+          SGK Ngữ văn 6 Tập 1: Bài 1 đến Bài 5 và Ôn tập học kì I
+        </h2>
+        <p class="text-sm font-medium text-muted tabular-nums">
+          Trang 10 đến 135 · 5 chủ đề và 1 bài tổng kết
+        </p>
+      </div>
+
+      <div class="surface-card overflow-hidden rounded-2xl">
+        <div class="divide-y divide-[var(--border)]">
+          <article class="lesson-row first:border-t-0 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Bài 1. Tôi và các bạn</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Truyện đồng thoại: Bài học đường đời đầu tiên (Tô Hoài), Hoàng tử bé, Bắt nạt. Tiếng Việt: Từ đơn, từ phức (từ ghép, từ láy). Viết: Kể lại một trải nghiệm của em.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 1, tr. 10 đến 37 · Bài giảng 5 phút: Sắp ra mắt</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab1&branch=truyen" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Ôn trọng tâm Bài 1</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="lesson-row flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Bài 2. Gõ cửa trái tim</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Thơ có yếu tố tự sự, miêu tả: Chuyện cổ tích về loài người (Xuân Quỳnh), Mây và sóng (Ta-go), Bức tranh của em gái tôi. Tiếng Việt: Ẩn dụ, điệp ngữ. Viết: Đoạn văn ghi lại cảm xúc về một bài thơ.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 1, tr. 38 đến 58 · Bài giảng 5 phút: Sắp ra mắt</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab1&branch=tho" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Ôn trọng tâm Bài 2</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="lesson-row flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Bài 3. Yêu thương và chia sẻ</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Truyện ngắn: Cô bé bán diêm (An-đéc-xen), Gió lạnh đầu mùa (Thạch Lam), Con chào mào. Tiếng Việt: Mở rộng thành phần chính của câu bằng cụm danh từ, cụm động từ, cụm tính từ.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 1, tr. 59 đến 87 · Bài giảng 5 phút: Sắp ra mắt</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab2" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Luyện Tiếng Việt Bài 3</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="lesson-row flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Bài 4. Quê hương yêu dấu</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Thơ lục bát: Chùm ca dao về quê hương đất nước, Chuyện cổ nước mình (Lâm Thị Mỹ Dạ), Cây tre Việt Nam. Tiếng Việt: Từ đồng âm, từ đa nghĩa, hoán dụ. Viết: Tập làm thơ lục bát và nêu cảm xúc.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 1, tr. 88 đến 107 · Bài giảng 5 phút: Sắp ra mắt</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab1&branch=tho" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Ôn thơ lục bát & Hoán dụ</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="lesson-row flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Bài 5. Những nẻo đường xứ sở</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Kí và du kí: Cô Tô (Nguyễn Tuân), Hang Én (Hà My), Cửu Long Giang ta ơi (Nguyên Hồng). Tiếng Việt: Công dụng dấu ngoặc kép. Viết: Bài văn tả cảnh sinh hoạt.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 1, tr. 108 đến 130 · Bài giảng 5 phút: Sắp ra mắt</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab1&branch=ki" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Ôn thể loại Kí & Tả cảnh</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="lesson-row surface-soft flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Ôn tập học kì I và Phụ lục thuật ngữ Tập 1</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Tổng hợp 5 thể loại đã học, 4 kiểu bài viết HK1 và bảng giải thích 24 thuật ngữ Ngữ văn trọng tâm Tập 1.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 1, tr. 131 đến 135 · Đã tích hợp trong Trung tâm Ôn thi</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab5" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Làm đề thi thử HK1</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: SGK TẬP 2 -->
+    <section id="sgk-tap-2" data-section="tap2" class="mb-14 scroll-mt-20" aria-labelledby="heading-tap-2">
+      <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+        <h2 id="heading-tap-2" class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
+          SGK Ngữ văn 6 Tập 2: Bài 6 đến Bài 10 và Ôn tập học kì II
+        </h2>
+        <p class="text-sm font-medium text-muted tabular-nums">
+          Trang 4 đến 119 · 5 chủ đề và Phụ lục yếu tố Hán Việt
+        </p>
+      </div>
+
+      <div class="surface-card overflow-hidden rounded-2xl">
+        <div class="divide-y divide-[var(--border)]">
+          <article class="lesson-row first:border-t-0 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Bài 6. Chuyện kể về những người anh hùng</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Truyền thuyết: Thánh Gióng, Sơn Tinh Thuỷ Tinh, Ai ơi mồng 9 tháng 4, Bánh chưng bánh giầy. Tiếng Việt: Dấu chấm phẩy, thành ngữ. Viết: Thuyết minh thuật lại một sự kiện.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 2, tr. 4 đến 23 · Bài giảng 5 phút: Sắp ra mắt</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab1&branch=truyen" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Ôn Truyền thuyết & Sự kiện</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="lesson-row flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Bài 7. Thế giới cổ tích</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Truyện cổ tích: Thạch Sanh, Cây khế, Vua chích choè, Sọ Dừa. Tiếng Việt: Nghĩa của từ, thành ngữ. Viết: Đóng vai nhân vật kể lại một truyện cổ tích.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 2, tr. 24 đến 51 · Bài giảng 5 phút: Sắp ra mắt</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab2" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Ghép dàn ý Đóng vai kể chuyện</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="lesson-row flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Bài 8. Khác biệt và gần gũi</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Văn bản nghị luận: Xem người ta kìa! (Lạc Thanh), Hai loại khác biệt, Bài tập làm văn. Tiếng Việt: Trạng ngữ, lựa chọn từ ngữ và cấu trúc câu. Viết: Trình bày ý kiến về một hiện tượng đời sống.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 2, tr. 52 đến 75 · Bài giảng 5 phút: Sắp ra mắt</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab1&branch=nghiluan" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Ôn Nghị luận & Trạng ngữ</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="lesson-row flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Bài 9. Trái Đất, ngôi nhà chung</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Văn bản thông tin và đa phương thức: Trái Đất là cái nôi của sự sống, Các loài chung sống với nhau như thế nào?. Tiếng Việt: Từ mượn, yếu tố Hán Việt. Viết: Biên bản cuộc họp và tóm tắt bằng sơ đồ.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 2, tr. 76 đến 97 · Bài giảng 5 phút: Sắp ra mắt</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab1&branch=thongtin" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Ôn Văn bản thông tin</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="lesson-row flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Bài 10. Cuốn sách tôi yêu</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Nghị luận văn học và dự án đọc sách: Giới thiệu sách bằng pô-xtơ, gặp gỡ tác giả, trình bày ý kiến về một hiện tượng đời sống gợi ra từ cuốn sách đã đọc.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 2, tr. 98 đến 107 · Bài giảng 5 phút: Sắp ra mắt</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab1&branch=nghiluan" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Xem cách lập luận từ sách</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="lesson-row surface-soft flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[var(--ink)]">Ôn tập học kì II và Phụ lục 50 yếu tố Hán Việt</h3>
+              <p class="mt-1 max-w-[65ch] text-base text-muted">
+                Hệ thống kiến thức học kì II, đối chiếu các kiểu văn bản và bảng tra cứu yếu tố Hán Việt xuất hiện xuyên suốt 10 bài học.
+              </p>
+              <p class="mt-1.5 text-sm text-muted tabular-nums">SGK Tập 2, tr. 108 đến 119 · Đã tích hợp trong Trung tâm Ôn thi</p>
+            </div>
+            <div class="shrink-0">
+              <a href="van-tong-quan-on-thi.html?tab=tab3" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                <span>Lật 16 Flashcard tổng hợp</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 3: 40 PHIẾU NSHM -->
+    <section id="chuyen-de-nshm" data-section="nshm" class="scroll-mt-20" aria-labelledby="heading-nshm">
+      <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+        <h2 id="heading-nshm" class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
+          Chuyên đề Đọc hiểu và Tập làm văn: 40 phiếu luyện tập NSHM
+        </h2>
+        <p class="text-sm font-medium text-muted tabular-nums">
+          Bám sát 10 bài SGK · Mỗi bài gồm 4 phiếu chuyên sâu
+        </p>
+      </div>
+
+      <p class="mb-5 max-w-[65ch] text-base text-muted">
+        Mỗi chuyên đề gồm 2 phiếu đọc hiểu ngữ liệu mới ngoài SGK, 1 phiếu thực hành tiếng Việt và 1 phiếu rèn kỹ năng viết đoạn hoặc bài văn. Bấm từng chuyên đề để xem danh mục chi tiết 4 phiếu.
+      </p>
+
+      <div class="surface-card overflow-hidden rounded-2xl divide-y divide-[var(--border)]" id="nshmList">
+        <!-- Render tự động từ dữ liệu 40 phiếu NSHM chuẩn xác theo INDEX.md -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[var(--border)] py-8">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Học liệu tương tác môn Ngữ văn 6 (Kết nối tri thức với cuộc sống) · Lớp 6A03.</p>
+      <p>
+        <a href="van-tong-quan-on-thi.html" class="font-semibold text-accent hover:underline">Trung tâm Tổng quan và Ôn thi 10 điểm</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var NSHM_GROUPS = [
+        {
+          unit: 'Chuyên đề 1: Tôi và các bạn (Phiếu 01 đến 04)',
+          meta: 'Trang 4 đến 7 · Truyện đồng thoại và Kể trải nghiệm',
+          sheets: [
+            'Phiếu số 01: Ôn luyện đọc hiểu thể loại truyện đồng thoại (tr. 4)',
+            'Phiếu số 02: Ôn luyện đọc hiểu thể loại truyện đồng thoại (tr. 5)',
+            'Phiếu số 03: Thực hành tiếng Việt về từ đơn, từ phức, từ ghép, từ láy (tr. 6)',
+            'Phiếu số 04: Viết bài văn kể lại một trải nghiệm của em (tr. 7)'
+          ],
+          link: 'van-tong-quan-on-thi.html?tab=tab4'
+        },
+        {
+          unit: 'Chuyên đề 2: Gõ cửa trái tim (Phiếu 05 đến 08)',
+          meta: 'Trang 8 đến 12 · Thơ có yếu tố tự sự, miêu tả và Ẩn dụ',
+          sheets: [
+            'Phiếu số 05: Ôn luyện đọc hiểu thể loại thơ (tr. 8)',
+            'Phiếu số 06: Ôn luyện đọc hiểu thể loại thơ (tr. 9)',
+            'Phiếu số 07: Thực hành tiếng Việt về biện pháp tu từ ẩn dụ, điệp ngữ (tr. 10)',
+            'Phiếu số 08: Viết đoạn văn ghi lại cảm xúc về một bài thơ có yếu tố tự sự và miêu tả (tr. 11 đến 12)'
+          ],
+          link: 'van-tong-quan-on-thi.html?tab=tab2'
+        },
+        {
+          unit: 'Chuyên đề 3: Yêu thương và chia sẻ (Phiếu 09 đến 12)',
+          meta: 'Trang 13 đến 18 · Truyện ngắn và Cụm từ mở rộng câu',
+          sheets: [
+            'Phiếu số 09: Ôn luyện đọc hiểu thể loại truyện (tr. 13)',
+            'Phiếu số 10: Ôn luyện đọc hiểu thể loại truyện (tr. 14 đến 15)',
+            'Phiếu số 11: Thực hành tiếng Việt về cụm danh từ, cụm động từ, cụm tính từ (tr. 16)',
+            'Phiếu số 12: Viết bài văn kể lại một trải nghiệm của em (tr. 17 đến 18)'
+          ],
+          link: 'van-tong-quan-on-thi.html?tab=tab4'
+        },
+        {
+          unit: 'Chuyên đề 4: Quê hương yêu dấu (Phiếu 13 đến 16)',
+          meta: 'Trang 19 đến 23 · Thơ lục bát, Từ đa nghĩa và Hoán dụ',
+          sheets: [
+            'Phiếu số 13: Ôn luyện đọc hiểu thể thơ lục bát (tr. 19)',
+            'Phiếu số 14: Ôn luyện đọc hiểu thể thơ lục bát (tr. 20)',
+            'Phiếu số 15: Thực hành tiếng Việt về từ đồng âm, từ đa nghĩa, hoán dụ (tr. 21)',
+            'Phiếu số 16: Tập làm thơ lục bát và viết đoạn văn thể hiện cảm xúc về bài thơ lục bát (tr. 22 đến 23)'
+          ],
+          link: 'van-tong-quan-on-thi.html?tab=tab3'
+        },
+        {
+          unit: 'Chuyên đề 5: Những nẻo đường xứ sở (Phiếu 17 đến 20)',
+          meta: 'Trang 24 đến 28 · Thể loại kí, Dấu ngoặc kép và Tả cảnh sinh hoạt',
+          sheets: [
+            'Phiếu số 17: Ôn luyện đọc hiểu thể loại kí (tr. 24)',
+            'Phiếu số 18: Ôn luyện đọc hiểu thể loại kí (tr. 25)',
+            'Phiếu số 19: Thực hành tiếng Việt về dấu ngoặc kép và biện pháp tu từ (tr. 26)',
+            'Phiếu số 20: Viết bài văn tả cảnh sinh hoạt (tr. 27 đến 28)'
+          ],
+          link: 'van-tong-quan-on-thi.html?tab=tab2'
+        },
+        {
+          unit: 'Chuyên đề 6: Chuyện kể về những người anh hùng (Phiếu 21 đến 24)',
+          meta: 'Trang 29 đến 35 · Truyền thuyết, Dấu chấm phẩy và Thuyết minh sự kiện',
+          sheets: [
+            'Phiếu số 21: Ôn luyện đọc hiểu thể loại truyền thuyết (tr. 29 đến 30)',
+            'Phiếu số 22: Ôn luyện đọc hiểu thể loại truyền thuyết (tr. 31)',
+            'Phiếu số 23: Thực hành tiếng Việt về dấu chấm phẩy và thành ngữ (tr. 32 đến 33)',
+            'Phiếu số 24: Viết bài văn thuyết minh thuật lại một sự kiện, sinh hoạt văn hóa (tr. 34 đến 35)'
+          ],
+          link: 'van-tong-quan-on-thi.html?tab=tab1&branch=truyen'
+        },
+        {
+          unit: 'Chuyên đề 7: Thế giới cổ tích (Phiếu 25 đến 28)',
+          meta: 'Trang 36 đến 42 · Truyện cổ tích và Đóng vai nhân vật kể chuyện',
+          sheets: [
+            'Phiếu số 25: Ôn luyện đọc hiểu thể loại truyện cổ tích (tr. 36 đến 37)',
+            'Phiếu số 26: Ôn luyện đọc hiểu thể loại truyện cổ tích (tr. 38 đến 39)',
+            'Phiếu số 27: Thực hành tiếng Việt về giải thích nghĩa của từ và thành ngữ (tr. 40)',
+            'Phiếu số 28: Viết bài văn đóng vai nhân vật kể lại một truyện cổ tích (tr. 41 đến 42)'
+          ],
+          link: 'van-tong-quan-on-thi.html?tab=tab2'
+        },
+        {
+          unit: 'Chuyên đề 8: Khác biệt và gần gũi (Phiếu 29 đến 32)',
+          meta: 'Trang 43 đến 46 · Văn bản nghị luận và Trạng ngữ',
+          sheets: [
+            'Phiếu số 29: Ôn luyện đọc hiểu văn bản nghị luận (tr. 43)',
+            'Phiếu số 30: Ôn luyện đọc hiểu văn bản nghị luận (tr. 44)',
+            'Phiếu số 31: Thực hành tiếng Việt về trạng ngữ, lựa chọn từ ngữ và cấu trúc câu (tr. 45)',
+            'Phiếu số 32: Viết bài văn trình bày ý kiến về một hiện tượng, vấn đề em quan tâm (tr. 46)'
+          ],
+          link: 'van-tong-quan-on-thi.html?tab=tab1&branch=nghiluan'
+        },
+        {
+          unit: 'Chuyên đề 9: Trái Đất, ngôi nhà chung (Phiếu 33 đến 36)',
+          meta: 'Trang 47 đến 51 · Văn bản thông tin, Từ mượn và Biên bản',
+          sheets: [
+            'Phiếu số 33: Ôn luyện đọc hiểu văn bản thông tin (tr. 47)',
+            'Phiếu số 34: Ôn luyện đọc hiểu văn bản thông tin (tr. 48)',
+            'Phiếu số 35: Thực hành tiếng Việt về từ mượn, yếu tố Hán Việt và đoạn văn (tr. 49 đến 50)',
+            'Phiếu số 36: Viết biên bản một cuộc họp, thảo luận và tóm tắt bằng sơ đồ (tr. 51)'
+          ],
+          link: 'van-tong-quan-on-thi.html?tab=tab1&branch=thongtin'
+        },
+        {
+          unit: 'Chuyên đề 10: Ôn tập tổng hợp cuối năm (Phiếu 37 đến 40)',
+          meta: 'Trang 52 đến 55 · Ngữ liệu Sợi dây thun, Những vết đinh còn mãi, Bé con của mẹ',
+          sheets: [
+            'Phiếu số 37: Đọc hiểu Sợi dây thun và viết nghị luận về văn hóa đọc của giới trẻ (tr. 52)',
+            'Phiếu số 38: Đọc hiểu Những vết đinh còn mãi và viết suy nghĩ về lời nói lúc nóng giận (tr. 53)',
+            'Phiếu số 39: Đọc hiểu bài thơ Bé con của mẹ và viết đoạn văn về lòng biết ơn cha mẹ (tr. 54 đến 55)',
+            'Phiếu số 40: Viết bài văn nghị luận về sự cần thiết của việc lắng nghe và trân trọng thiên nhiên (tr. 55)'
+          ],
+          link: 'van-tong-quan-on-thi.html?tab=tab4'
+        }
+      ];
+
+      var nshmContainer = document.getElementById('nshmList');
+      if (nshmContainer) {
+        NSHM_GROUPS.forEach(function (group, idx) {
+          var isFirst = idx === 0;
+          var item = document.createElement('div');
+          item.className = 'nshm-item';
+          item.setAttribute('data-open', isFirst ? 'true' : 'false');
+
+          var panelId = 'nshm-panel-' + idx;
+          var listHtml = group.sheets.map(function (s) {
+            return '<li class="text-base text-muted">' + s + '</li>';
+          }).join('');
+
+          item.innerHTML =
+            '<button type="button" class="nshm-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer" aria-expanded="' + (isFirst ? 'true' : 'false') + '" aria-controls="' + panelId + '">' +
+              '<div class="min-w-0">' +
+                '<div class="text-base font-bold text-[var(--ink)]">' + group.unit + '</div>' +
+                '<div class="mt-0.5 text-sm text-muted tabular-nums">' + group.meta + '</div>' +
+              '</div>' +
+              '<svg class="nshm-chevron h-5 w-5 shrink-0 text-muted" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+                '<path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+              '</svg>' +
+            '</button>' +
+            '<div id="' + panelId + '" class="' + (isFirst ? '' : 'hidden ') + 'px-5 pb-5 pt-1">' +
+              '<ul class="list-disc space-y-2 pl-5 max-w-[65ch]">' + listHtml + '</ul>' +
+              '<div class="mt-4">' +
+                '<a href="' + group.link + '" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">' +
+                  '<span>Luyện chuyên đề này trong Trung tâm Ôn thi</span>' +
+                  '<span aria-hidden="true">→</span>' +
+                '</a>' +
+              '</div>' +
+            '</div>';
+
+          var btn = item.querySelector('.nshm-trigger');
+          var panel = item.querySelector('#' + panelId);
+          btn.addEventListener('click', function () {
+            var open = item.getAttribute('data-open') === 'true';
+            item.setAttribute('data-open', open ? 'false' : 'true');
+            btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+            panel.classList.toggle('hidden', open);
+          });
+
+          nshmContainer.appendChild(item);
+        });
+      }
+
+      // Bộ lọc 3 khu vực
+      var filterTabs = document.querySelectorAll('[role="tab"][data-filter]');
+      var sections = document.querySelectorAll('[data-section]');
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-filter');
+          filterTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          sections.forEach(function (sec) {
+            var name = sec.getAttribute('data-section');
+            var visible = target === 'all' || target === name;
+            sec.classList.toggle('hidden', !visible);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
