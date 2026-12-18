@@ -21,313 +21,256 @@
       }
     };
   </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
   <style>
-    :root {
-      --bg: #FAF7F2;
-      --surface: #FFFFFF;
-      --surface-soft: #F2EDE4;
-      --border: #E2D9CB;
-      --ink: #1C1917;
-      --muted: #575049;
-      --accent: #A62C2B;
-      --accent-hover: #882221;
-      --accent-soft: #FDF1F0;
-      --indigo: #244B7A;
-      --jade: #1C6B58;
-      --jade-soft: #EDF7F4;
-      --ochre: #945511;
-      --ochre-soft: #FDF5EA;
-      --plum: #6B3468;
-      --wrong: #B42318;
-      --wrong-soft: #FEF2F2;
-    }
-
-    html.dark {
-      --bg: #141210;
-      --surface: #1D1A17;
-      --surface-soft: #26221D;
-      --border: #38312A;
-      --ink: #F5F0E8;
-      --muted: #B9AFA3;
-      --accent: #E26258;
-      --accent-hover: #EC786F;
-      --accent-soft: #2D1C1A;
-      --indigo: #78A9E6;
-      --jade: #52C1A3;
-      --jade-soft: #172B25;
-      --ochre: #E4A853;
-      --ochre-soft: #2B2216;
-      --plum: #D08ACC;
-      --wrong: #F07167;
-      --wrong-soft: #2E1919;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-      overflow-x: clip;
-    }
-
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .site-header {
-      background-color: rgba(250, 247, 242, 0.92);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-    }
-
-    html.dark .site-header {
-      background-color: rgba(20, 18, 16, 0.92);
-    }
-
-    .surface-card {
-      background-color: var(--surface);
+    .van-principle-box {
+      border-radius: 16px;
       border: 1px solid var(--border);
-    }
-
-    .surface-soft {
-      background-color: var(--surface-soft);
-    }
-
-    .text-muted {
-      color: var(--muted);
-    }
-
-    .text-accent {
-      color: var(--accent);
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #FFFFFF;
-      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-utility {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .btn-utility:hover {
-      background-color: var(--surface-soft);
-      border-color: var(--muted);
-    }
-
-    /* Thanh 5 Tab chính */
-    .tab-bar {
-      background-color: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
-
-    .main-tab {
-      color: var(--muted);
-      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .main-tab[aria-selected="true"] {
-      background-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    /* Segmented sub-control */
-    .sub-tab {
-      color: var(--muted);
-      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .sub-tab[aria-selected="true"] {
-      background-color: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Mind map SVG nodes */
-    .mm-node {
-      cursor: pointer;
-      transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mm-node:hover .mm-box {
-      stroke-width: 2.6;
-    }
-
-    .mm-node[data-active="true"] .mm-box {
-      stroke-width: 3;
-    }
-
-    /* Thẻ lật (Flashcard & Biện pháp tu từ) */
-    .flip-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .flip-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .flip-card[data-flipped="true"] {
-      background-color: var(--surface-soft);
-      border-color: var(--accent);
-    }
-
-    /* Tùy chọn trắc nghiệm */
-    .quiz-opt {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .quiz-opt:hover {
-      background-color: var(--surface-soft);
-      border-color: var(--muted);
-    }
-
-    .quiz-opt[data-selected="true"] {
-      border-color: var(--accent);
+      border-left: 4px solid var(--accent);
       background-color: var(--accent-soft);
+      padding: 1rem 1.25rem;
     }
-
-    .quiz-opt[data-state="correct"] {
-      border-color: var(--jade);
-      background-color: var(--jade-soft);
+    .van-panel-section {
+      animation: vanFadeIn 180ms var(--ease-out);
     }
-
-    .quiz-opt[data-state="wrong"] {
-      border-color: var(--wrong);
-      background-color: var(--wrong-soft);
+    @keyframes vanFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+    .van-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .van-table th,
+    .van-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0.875rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .van-table th {
+      background-color: var(--surface-soft);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .van-table tr:last-child td {
+      border-bottom: none;
     }
   </style>
   <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
 </head>
-<body class="antialiased">
-  <!-- Header 1 dòng gọn gàng -->
-  <header class="site-header sticky top-0 z-40">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <div class="flex items-center gap-3 min-w-0">
-        <a href="index.html" class="btn-utility inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-semibold shrink-0">
-          <span aria-hidden="true">←</span>
-          <span class="hidden sm:inline">Cổng Ngữ văn 6</span>
-        </a>
-        <span class="truncate text-base font-extrabold text-[var(--ink)] sm:text-lg">
-          Trung tâm Ôn thi Ngữ văn 6
-        </span>
-      </div>
+<body class="khtn-page antialiased" data-subject="van6">
+  <!-- Header 1 dòng gọn gàng (Atlas v3.3.2 tự đồng trục 52px với Sidebar & Breadcrumb 4 tầng) -->
+  <header class="khtn-header">
+    <div class="khtn-header-inner mx-auto max-w-6xl px-4 sm:px-6">
+      <a href="index.html" class="khtn-back-link">
+        <span aria-hidden="true">←</span>
+        <span>Bản đồ Ngữ văn 6</span>
+      </a>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="khtn-header-actions">
         <button
           type="button"
           id="shareBtn"
           onclick="copyShareLink('shareBtn')"
-          class="btn-utility inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium cursor-pointer"
+          class="khtn-icon-btn"
+          aria-label="Sao chép đường dẫn chuyên đề ôn thi"
         >
           <span aria-hidden="true">🔗</span>
-          <span class="hidden sm:inline">Chia sẻ</span>
+          <span class="khtn-btn-text">Chia sẻ</span>
         </button>
         <button
           type="button"
           id="themeToggle"
-          class="btn-utility inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium cursor-pointer"
+          class="khtn-icon-btn"
           aria-pressed="false"
         >
           <span id="themeIcon" aria-hidden="true">🌙</span>
-          <span id="themeLabel" class="hidden sm:inline">Tối</span>
+          <span id="themeLabel" class="khtn-btn-text">Tối</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 pb-24 pt-7 sm:px-6 sm:pt-10">
-    <!-- Mở đầu trực tiếp vào không gian ôn thi -->
-    <section aria-labelledby="hub-heading" class="mb-7">
-      <h1
-        id="hub-heading"
-        class="font-extrabold text-[var(--ink)]"
-        style="font-size: clamp(1.85rem, 3.8vw, 2.75rem); line-height: 1.2; letter-spacing: -0.015em;"
-      >
-        Tổng quan và Ôn thi 10 điểm Ngữ văn 6
-      </h1>
-      <p class="mt-2.5 max-w-[65ch] text-base text-muted">
-        Tổng hợp trọn bộ kiến thức 10 bài SGK Kết nối tri thức hai tập và 40 phiếu NSHM theo 5 bước ôn luyện thực chiến cho lớp 6A03.
-      </p>
+  <main class="mx-auto max-w-5xl px-4 pb-24 pt-6 sm:px-6 sm:pt-8">
+    <!-- Mở đầu trực tiếp: Tiêu đề + Hộp Nguyên lý gốc 1 câu + Thanh Cấp bậc 4 hạng sống -->
+    <section aria-labelledby="hub-heading" class="mb-7 space-y-4">
+      <div>
+        <h1
+          id="hub-heading"
+          class="font-extrabold text-[var(--ink)]"
+          style="font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.2;"
+        >
+          Trung tâm Tổng quan và Ôn thi 10 điểm Ngữ văn 6
+        </h1>
+        <p class="mt-2 max-w-[65ch] text-base khtn-muted">
+          Trọn bộ kiến thức 10 bài SGK Kết nối tri thức hai tập và 40 phiếu NSHM cho Khải và lớp 6A03. Chọn từng chặng trên Cây Tri Thức bên trái hoặc bấm nút chuyển mục ở cuối trang.
+        </p>
+      </div>
 
-      <!-- Thanh 5 Tab kết nối chuẩn sgk-to-web -->
-      <div
-        role="tablist"
-        aria-label="5 khu vực ôn thi Ngữ văn 6"
-        class="tab-bar mt-6 grid grid-cols-1 gap-1.5 rounded-2xl p-1.5 sm:grid-cols-2 lg:grid-cols-5"
-      >
-        <button type="button" role="tab" id="btn-tab1" aria-selected="true" aria-controls="panel-tab1" data-tab="tab1" class="main-tab rounded-xl px-3 py-2.5 text-left text-sm font-semibold cursor-pointer sm:text-center">
-          1. Sơ đồ tư duy
-        </button>
-        <button type="button" role="tab" id="btn-tab2" aria-selected="false" aria-controls="panel-tab2" data-tab="tab2" class="main-tab rounded-xl px-3 py-2.5 text-left text-sm font-semibold cursor-pointer sm:text-center">
-          2. Tiếng Việt & Dàn ý
-        </button>
-        <button type="button" role="tab" id="btn-tab3" aria-selected="false" aria-controls="panel-tab3" data-tab="tab3" class="main-tab rounded-xl px-3 py-2.5 text-left text-sm font-semibold cursor-pointer sm:text-center">
-          3. Bẫy & 16 Flashcard
-        </button>
-        <button type="button" role="tab" id="btn-tab4" aria-selected="false" aria-controls="panel-tab4" data-tab="tab4" class="main-tab rounded-xl px-3 py-2.5 text-left text-sm font-semibold cursor-pointer sm:text-center">
-          4. 8 Tự luận 9–10 điểm
-        </button>
-        <button type="button" role="tab" id="btn-tab5" aria-selected="false" aria-controls="panel-tab5" data-tab="tab5" class="main-tab rounded-xl px-3 py-2.5 text-left text-sm font-semibold cursor-pointer sm:text-center">
-          5. Đề thi thử 20 câu
-        </button>
+      <!-- Hộp Nguyên lý gốc 1 câu (Luật #1) -->
+      <div class="van-principle-box">
+        <div class="text-sm font-extrabold text-[var(--accent)]">🔑 Nguyên lý gốc Ngữ văn 6 (nhớ 1 câu, làm được mọi đề)</div>
+        <p class="mt-1 max-w-[65ch] text-base font-medium text-[var(--ink)]">
+          Đọc hiểu bám chặt từng từ ngữ trong ngữ liệu, phân tích tu từ đủ 3 bước (gọi tên, gợi hình, gợi cảm) và viết văn luôn rõ 3 phần Mở, Thân, Kết có lí lẽ kèm bằng chứng cụ thể.
+        </p>
+      </div>
+
+      <!-- Lớp 1: Thanh Cấp bậc & Danh hiệu sống (0%–100%) -->
+      <div class="khtn-rank-card" id="rankCard" aria-live="polite">
+        <div class="khtn-rank-row">
+          <div class="khtn-rank-badge" id="rankBadge">🧭 Tân binh Ngữ văn 6</div>
+          <div class="khtn-rank-pct" id="rankPct">0% tinh thông</div>
+        </div>
+        <div class="khtn-rank-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rankTrack">
+          <div class="khtn-rank-fill" id="rankFill" style="width: 0%;"></div>
+        </div>
+        <div class="khtn-rank-tiers" id="rankTiers">
+          <span data-tier="0" class="is-reached">🧭 Tân binh (0%)</span>
+          <span data-tier="35">⚔️ Thám hiểm (35%)</span>
+          <span data-tier="70">🛡️ Chuyên gia 9+ (70%)</span>
+          <span data-tier="90">👑 Huyền thoại 10 Điểm (90%)</span>
+        </div>
+        <div class="text-sm khtn-muted khtn-nums" id="rankBreakdown">
+          Nguyên lý: 0/4 · Flashcard: 0/16 · Tự luận thuộc: 0/8 · Phản xạ 60s: 0đ · Thi thử: chưa làm
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: MIND MAP SVG 5 THỂ LOẠI & TIẾNG VIỆT + NGUYÊN LÝ CỐT LÕI        -->
+    <!-- CHẶNG 1 (#tong-quan): LỚP 2 — ĐẤU PHẢN XẠ 60 GIÂY COMBO STREAK 🔥     -->
     <!-- ===================================================================== -->
-    <section id="panel-tab1" role="tabpanel" aria-labelledby="btn-tab1" class="space-y-10">
-      <div>
-        <h2 class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
-          Sơ đồ tư duy 5 nhóm thể loại và Thực hành tiếng Việt
-        </h2>
-        <p class="mt-2 max-w-[65ch] text-base text-muted">
-          Bấm trực tiếp vào từng nhánh trên sơ đồ hoặc thanh chọn nhanh bên dưới để xem định nghĩa chuẩn SGK, tác phẩm tiêu biểu và mẹo nhận diện khi làm bài Đọc hiểu.
-        </p>
-
-        <!-- Thanh chọn nhánh nhanh hỗ trợ điện thoại & bàn phím -->
-        <div class="tab-bar mt-4 inline-flex flex-wrap gap-1 rounded-xl p-1" role="tablist" aria-label="Chọn nhánh sơ đồ tư duy">
-          <button type="button" role="tab" aria-selected="true" data-branch-btn="truyen" class="sub-tab rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer">Truyện</button>
-          <button type="button" role="tab" aria-selected="false" data-branch-btn="tho" class="sub-tab rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer">Thơ</button>
-          <button type="button" role="tab" aria-selected="false" data-branch-btn="ki" class="sub-tab rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer">Kí</button>
-          <button type="button" role="tab" aria-selected="false" data-branch-btn="nghiluan" class="sub-tab rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer">Nghị luận</button>
-          <button type="button" role="tab" aria-selected="false" data-branch-btn="thongtin" class="sub-tab rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer">Thông tin</button>
-          <button type="button" role="tab" aria-selected="false" data-branch-btn="tiengviet" class="sub-tab rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer">Tiếng Việt</button>
+    <section id="panel-tong-quan" class="van-panel-section space-y-8">
+      <div class="khtn-blitz-box">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h2 class="text-[22px] font-bold text-[var(--ink)]">
+              ⚡ Đấu Phản xạ 60 giây · Combo Streak 🔥
+            </h2>
+            <p class="mt-1.5 max-w-[65ch] text-base khtn-muted">
+              24 câu hỏi siêu tốc phủ kín 5 thể loại, 5 biện pháp tu từ, cấu tạo từ, yếu tố Hán Việt và chi tiết tác phẩm. Trả lời đúng liên tiếp để nhân điểm chuỗi Combo và lập kỉ lục mới!
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="blitzSoundBtn" class="khtn-cta-subtle min-h-[44px]" aria-pressed="true">
+              🔊 Âm thanh: Bật
+            </button>
+            <button type="button" id="blitzStartBtn" class="khtn-cta min-h-[44px]">
+              ▶ Bắt đầu 60 giây
+            </button>
+          </div>
         </div>
 
-        <div class="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <!-- Khung SVG Mind Map tương tác -->
-          <div class="surface-card rounded-2xl p-4 sm:p-5 lg:col-span-7">
+        <!-- HUD sống -->
+        <div class="khtn-blitz-hud">
+          <div class="khtn-blitz-stat">⏱️ <span id="blitzTimer">60</span>s</div>
+          <div class="khtn-blitz-stat">⭐ Điểm: <span id="blitzScore">0</span></div>
+          <div class="khtn-blitz-stat">🔥 Chuỗi: <span id="blitzStreak">0</span> (x<span id="blitzMult">1</span>)</div>
+          <div class="khtn-blitz-stat">🏆 Kỉ lục: <span id="blitzBestScore">0</span></div>
+        </div>
+
+        <!-- Trạng thái chờ / đang đấu / kết quả -->
+        <div id="blitzIdleState" class="khtn-surface-soft p-5">
+          <p class="max-w-[65ch] text-base text-[var(--ink)]">
+            Bấm <strong>▶ Bắt đầu 60 giây</strong> để khởi động não bộ trước khi vào ôn sâu. Mỗi câu đúng cộng 10 điểm nhân hệ số chuỗi Combo; câu sai sẽ được tổng hợp thành bảng chốt kiến thức ngay khi hết giờ!
+          </p>
+        </div>
+
+        <div id="blitzPlayState" class="hidden space-y-4">
+          <div class="flex items-center justify-between gap-2 text-sm font-bold khtn-muted khtn-nums">
+            <span id="blitzCategory">Thể loại &amp; Tiếng Việt</span>
+            <span id="blitzCounter">Câu 1</span>
+          </div>
+          <h3 id="blitzQuestion" class="max-w-[65ch] text-lg font-extrabold text-[var(--ink)]"></h3>
+          <div id="blitzOptions" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+          <div id="blitzTakeaway" class="hidden rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] p-4 text-base font-medium text-[var(--ink)]"></div>
+        </div>
+
+        <div id="blitzResultState" class="hidden space-y-4">
+          <div class="khtn-surface-soft p-5">
+            <h3 id="blitzResultHeadline" class="text-lg font-extrabold text-[var(--accent)]"></h3>
+            <p id="blitzResultSummary" class="mt-1.5 max-w-[65ch] text-base text-[var(--ink)]"></p>
+          </div>
+          <div id="blitzWrongWrap" class="hidden">
+            <h3 class="mb-3 text-base font-extrabold text-[var(--ink)]">📌 Danh sách câu vừa sai (đọc chốt ngay để không sai lại)</h3>
+            <div class="khtn-surface overflow-x-auto">
+              <table class="van-table">
+                <thead>
+                  <tr>
+                    <th>Câu hỏi</th>
+                    <th>Đáp án chuẩn</th>
+                    <th>Chốt 1 câu</th>
+                  </tr>
+                </thead>
+                <tbody id="blitzWrongBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lối đi nhanh tới 6 chặng ôn sâu -->
+      <div class="khtn-surface p-5 sm:p-6">
+        <h2 class="text-[20px] font-bold text-[var(--ink)]">Lộ trình ôn tập 6 chặng chuẩn 10 điểm</h2>
+        <p class="mt-1.5 max-w-[65ch] text-base khtn-muted">
+          Sau khi làm nóng tay với 60 giây phản xạ, Khải đi lần lượt từng chặng bên dưới (hoặc chọn trên Cây Tri Thức bên trái).
+        </p>
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="#so-do" class="khtn-surface-soft p-4 no-underline transition-colors hover:bg-[var(--accent-soft)]">
+            <div class="text-base font-bold text-[var(--ink)]">🗺️ Sơ đồ 5 thể loại &amp; 4 Nguyên lý</div>
+            <div class="mt-1 text-sm khtn-muted">Chạm nhánh SVG + Kiểm chứng đổi ngữ liệu</div>
+          </a>
+          <a href="#tieng-viet" class="khtn-surface-soft p-4 no-underline transition-colors hover:bg-[var(--accent-soft)]">
+            <div class="text-base font-bold text-[var(--ink)]">🔬 Xưởng soi 5 Biện pháp tu từ</div>
+            <div class="mt-1 text-sm khtn-muted">Split-Workbench + 10 thẻ lật Tiếng Việt</div>
+          </a>
+          <a href="#dan-y" class="khtn-surface-soft p-4 no-underline transition-colors hover:bg-[var(--accent-soft)]">
+            <div class="text-base font-bold text-[var(--ink)]">📝 Xưởng ghép Dàn ý 6 kiểu bài</div>
+            <div class="mt-1 text-sm khtn-muted">Mở–Thân–Kết + 🔊 TTS đọc mẫu</div>
+          </a>
+          <a href="#bay-fc" class="khtn-surface-soft p-4 no-underline transition-colors hover:bg-[var(--accent-soft)]">
+            <div class="text-base font-bold text-[var(--ink)]">⚠️ 6 Bẫy (Che ô) &amp; 16 Flashcard</div>
+            <div class="mt-1 text-sm khtn-muted">Che ô tự kiểm tra + lật thẻ có TTS</div>
+          </a>
+          <a href="#tu-luan" class="khtn-surface-soft p-4 no-underline transition-colors hover:bg-[var(--accent-soft)]">
+            <div class="text-base font-bold text-[var(--ink)]">✍️ 8 Tự luận 9–10 điểm</div>
+            <div class="mt-1 text-sm khtn-muted">Danh sách barem song song Thẻ lật</div>
+          </a>
+          <a href="#thi-thu" class="khtn-surface-soft p-4 no-underline transition-colors hover:bg-[var(--accent-soft)]">
+            <div class="text-base font-bold text-[var(--ink)]">🏆 Đề thi thử 20 câu (Thang 10)</div>
+            <div class="mt-1 text-sm khtn-muted">Chấm tự động + Chỉ làm lại câu sai</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHẶNG 2 (#so-do): MIND MAP STAGE SPLIT-WORKBENCH + 4 NGUYÊN LÝ GỐC    -->
+    <!-- ===================================================================== -->
+    <section id="panel-so-do" class="van-panel-section hidden space-y-10">
+      <div>
+        <h2 class="text-[22px] font-bold text-[var(--ink)]">
+          🗺️ Sơ đồ tư duy 5 nhóm thể loại và Thực hành tiếng Việt
+        </h2>
+        <p class="mt-1.5 max-w-[65ch] text-base khtn-muted">
+          Bấm trực tiếp vào từng nhánh trên sân khấu sơ đồ bên trái (hoặc thanh chọn nhanh bên dưới) để mở ngay định nghĩa chuẩn SGK, tác phẩm tiêu biểu và mẹo nhận diện bên phải.
+        </p>
+
+        <!-- Segmented Control cục bộ chọn nhánh -->
+        <div class="khtn-seg-group mt-4" role="tablist" aria-label="Chọn nhánh sơ đồ tư duy">
+          <button type="button" role="tab" aria-selected="true" data-branch-btn="truyen" class="khtn-seg-btn is-active">Truyện</button>
+          <button type="button" role="tab" aria-selected="false" data-branch-btn="tho" class="khtn-seg-btn">Thơ</button>
+          <button type="button" role="tab" aria-selected="false" data-branch-btn="ki" class="khtn-seg-btn">Kí</button>
+          <button type="button" role="tab" aria-selected="false" data-branch-btn="nghiluan" class="khtn-seg-btn">Nghị luận</button>
+          <button type="button" role="tab" aria-selected="false" data-branch-btn="thongtin" class="khtn-seg-btn">Thông tin</button>
+          <button type="button" role="tab" aria-selected="false" data-branch-btn="tiengviet" class="khtn-seg-btn">Tiếng Việt</button>
+        </div>
+
+        <!-- Split-Workbench ngang 2 cột (61% Sân khấu Mindmap ↔ 39% Phân tích sống) -->
+        <div class="khtn-lab-split mt-5">
+          <div class="khtn-mindmap-stage">
             <svg
               id="mindMapSvg"
               viewBox="0 0 720 460"
@@ -335,190 +278,213 @@
               role="img"
               aria-label="Sơ đồ tư duy Ngữ văn 6 gồm 5 nhóm thể loại và Thực hành tiếng Việt"
             >
-              <!-- Các nhánh nối cong mượt -->
-              <path d="M360 230 C275 230, 265 88, 195 88" fill="none" stroke="var(--indigo)" stroke-width="2.6" />
-              <path d="M360 230 C275 230, 255 230, 195 230" fill="none" stroke="var(--accent)" stroke-width="2.6" />
-              <path d="M360 230 C275 230, 265 372, 195 372" fill="none" stroke="var(--jade)" stroke-width="2.6" />
-              <path d="M360 230 C445 230, 455 88, 525 88" fill="none" stroke="var(--ochre)" stroke-width="2.6" />
-              <path d="M360 230 C445 230, 465 230, 525 230" fill="none" stroke="var(--plum)" stroke-width="2.6" />
-              <path d="M360 230 C445 230, 455 372, 525 372" fill="none" stroke="var(--indigo)" stroke-width="2.6" stroke-dasharray="6 4" />
+              <!-- Nhánh nối cong -->
+              <path d="M360 230 C275 230, 265 88, 198 88" fill="none" stroke="var(--van-indigo)" stroke-width="2.5" />
+              <path d="M360 230 C275 230, 255 230, 198 230" fill="none" stroke="var(--accent)" stroke-width="2.5" />
+              <path d="M360 230 C275 230, 265 372, 198 372" fill="none" stroke="var(--van-jade)" stroke-width="2.5" />
+              <path d="M360 230 C445 230, 455 88, 522 88" fill="none" stroke="var(--van-ochre)" stroke-width="2.5" />
+              <path d="M360 230 C445 230, 465 230, 522 230" fill="none" stroke="var(--van-plum)" stroke-width="2.5" />
+              <path d="M360 230 C445 230, 455 372, 522 372" fill="none" stroke="var(--sub-tieng-viet)" stroke-width="2.5" stroke-dasharray="6 4" />
 
               <!-- Nút 1: Truyện -->
-              <g class="mm-node" data-branch="truyen" data-active="true" tabindex="0" role="button" aria-label="Xem nhánh Truyện">
-                <rect class="mm-box" x="18" y="46" width="182" height="84" rx="14" fill="var(--surface)" stroke="var(--indigo)" stroke-width="2.2" />
-                <text x="109" y="79" text-anchor="middle" fill="var(--indigo)" font-size="16" font-weight="700" font-family="Be Vietnam Pro, sans-serif">1. Truyện</text>
-                <text x="109" y="102" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Đồng thoại · Ngắn</text>
-                <text x="109" y="119" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Truyền thuyết · Cổ tích</text>
+              <g class="mm-node-group mm-node" data-branch="truyen" data-active="true" tabindex="0" role="button" aria-label="Xem nhánh Truyện">
+                <rect class="mm-truyen-rect" x="16" y="46" width="184" height="84" rx="14" stroke-width="2.2" />
+                <text class="mm-truyen-title" x="108" y="78" text-anchor="middle" font-size="16" font-weight="800" font-family="Be Vietnam Pro, sans-serif">1. Truyện</text>
+                <text class="mm-truyen-sub" x="108" y="101" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Đồng thoại · Ngắn</text>
+                <text class="mm-truyen-sub" x="108" y="119" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Truyền thuyết · Cổ tích</text>
               </g>
 
               <!-- Nút 2: Thơ -->
-              <g class="mm-node" data-branch="tho" data-active="false" tabindex="0" role="button" aria-label="Xem nhánh Thơ">
-                <rect class="mm-box" x="18" y="188" width="182" height="84" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2" />
-                <text x="109" y="221" text-anchor="middle" fill="var(--accent)" font-size="16" font-weight="700" font-family="Be Vietnam Pro, sans-serif">2. Thơ</text>
-                <text x="109" y="244" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Tự sự &amp; Miêu tả</text>
-                <text x="109" y="261" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Lục bát &amp; Biến thể</text>
+              <g class="mm-node-group mm-node" data-branch="tho" data-active="false" tabindex="0" role="button" aria-label="Xem nhánh Thơ">
+                <rect class="mm-tho-rect" x="16" y="188" width="184" height="84" rx="14" stroke-width="2.2" />
+                <text class="mm-tho-title" x="108" y="220" text-anchor="middle" font-size="16" font-weight="800" font-family="Be Vietnam Pro, sans-serif">2. Thơ</text>
+                <text class="mm-tho-sub" x="108" y="243" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Tự sự &amp; Miêu tả</text>
+                <text class="mm-tho-sub" x="108" y="261" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Lục bát &amp; Biến thể</text>
               </g>
 
               <!-- Nút 3: Kí -->
-              <g class="mm-node" data-branch="ki" data-active="false" tabindex="0" role="button" aria-label="Xem nhánh Kí">
-                <rect class="mm-box" x="18" y="330" width="182" height="84" rx="14" fill="var(--surface)" stroke="var(--jade)" stroke-width="2.2" />
-                <text x="109" y="363" text-anchor="middle" fill="var(--jade)" font-size="16" font-weight="700" font-family="Be Vietnam Pro, sans-serif">3. Kí &amp; Du kí</text>
-                <text x="109" y="386" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Ghi chép sự thực</text>
-                <text x="109" y="403" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Cô Tô · Hang Én</text>
+              <g class="mm-node-group mm-node" data-branch="ki" data-active="false" tabindex="0" role="button" aria-label="Xem nhánh Kí">
+                <rect class="mm-ki-rect" x="16" y="330" width="184" height="84" rx="14" stroke-width="2.2" />
+                <text class="mm-ki-title" x="108" y="362" text-anchor="middle" font-size="16" font-weight="800" font-family="Be Vietnam Pro, sans-serif">3. Kí &amp; Du kí</text>
+                <text class="mm-ki-sub" x="108" y="385" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Ghi chép sự thực</text>
+                <text class="mm-ki-sub" x="108" y="403" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Cô Tô · Hang Én</text>
               </g>
 
               <!-- Nút 4: Nghị luận -->
-              <g class="mm-node" data-branch="nghiluan" data-active="false" tabindex="0" role="button" aria-label="Xem nhánh Văn bản nghị luận">
-                <rect class="mm-box" x="520" y="46" width="182" height="84" rx="14" fill="var(--surface)" stroke="var(--ochre)" stroke-width="2.2" />
-                <text x="611" y="79" text-anchor="middle" fill="var(--ochre)" font-size="16" font-weight="700" font-family="Be Vietnam Pro, sans-serif">4. Nghị luận</text>
-                <text x="611" y="102" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Ý kiến · Lí lẽ</text>
-                <text x="611" y="119" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Bằng chứng thuyết phục</text>
+              <g class="mm-node-group mm-node" data-branch="nghiluan" data-active="false" tabindex="0" role="button" aria-label="Xem nhánh Nghị luận">
+                <rect class="mm-nl-rect" x="520" y="46" width="184" height="84" rx="14" stroke-width="2.2" />
+                <text class="mm-nl-title" x="612" y="78" text-anchor="middle" font-size="16" font-weight="800" font-family="Be Vietnam Pro, sans-serif">4. Nghị luận</text>
+                <text class="mm-nl-sub" x="612" y="101" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Ý kiến · Lí lẽ</text>
+                <text class="mm-nl-sub" x="612" y="119" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Bằng chứng thuyết phục</text>
               </g>
 
               <!-- Nút 5: Thông tin -->
-              <g class="mm-node" data-branch="thongtin" data-active="false" tabindex="0" role="button" aria-label="Xem nhánh Văn bản thông tin">
-                <rect class="mm-box" x="520" y="188" width="182" height="84" rx="14" fill="var(--surface)" stroke="var(--plum)" stroke-width="2.2" />
-                <text x="611" y="221" text-anchor="middle" fill="var(--plum)" font-size="16" font-weight="700" font-family="Be Vietnam Pro, sans-serif">5. Thông tin</text>
-                <text x="611" y="244" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Sa-pô · Đề mục</text>
-                <text x="611" y="261" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Đa phương thức</text>
+              <g class="mm-node-group mm-node" data-branch="thongtin" data-active="false" tabindex="0" role="button" aria-label="Xem nhánh Thông tin">
+                <rect class="mm-tt-rect" x="520" y="188" width="184" height="84" rx="14" stroke-width="2.2" />
+                <text class="mm-tt-title" x="612" y="220" text-anchor="middle" font-size="16" font-weight="800" font-family="Be Vietnam Pro, sans-serif">5. Thông tin</text>
+                <text class="mm-tt-sub" x="612" y="243" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Sa-pô · Đề mục</text>
+                <text class="mm-tt-sub" x="612" y="261" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Đa phương thức</text>
               </g>
 
-              <!-- Nút 6: Thực hành Tiếng Việt -->
-              <g class="mm-node" data-branch="tiengviet" data-active="false" tabindex="0" role="button" aria-label="Xem nhánh Thực hành tiếng Việt">
-                <rect class="mm-box" x="520" y="330" width="182" height="84" rx="14" fill="var(--surface)" stroke="var(--indigo)" stroke-width="2.2" />
-                <text x="611" y="363" text-anchor="middle" fill="var(--indigo)" font-size="16" font-weight="700" font-family="Be Vietnam Pro, sans-serif">6. Tiếng Việt</text>
-                <text x="611" y="386" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Tu từ · Cấu tạo từ</text>
-                <text x="611" y="403" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="500" font-family="Be Vietnam Pro, sans-serif">Cụm từ · Dấu câu · Hán Việt</text>
+              <!-- Nút 6: Tiếng Việt -->
+              <g class="mm-node-group mm-node" data-branch="tiengviet" data-active="false" tabindex="0" role="button" aria-label="Xem nhánh Tiếng Việt">
+                <rect class="mm-ki-rect" x="520" y="330" width="184" height="84" rx="14" stroke-width="2.2" />
+                <text class="mm-ki-title" x="612" y="362" text-anchor="middle" font-size="16" font-weight="800" font-family="Be Vietnam Pro, sans-serif">6. Tiếng Việt</text>
+                <text class="mm-ki-sub" x="612" y="385" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Tu từ · Cấu tạo từ</text>
+                <text class="mm-ki-sub" x="612" y="403" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Cụm từ · Dấu câu · Hán Việt</text>
               </g>
 
               <!-- Tâm sơ đồ -->
               <g>
                 <circle cx="360" cy="230" r="64" fill="var(--accent)" />
-                <circle cx="360" cy="230" r="56" fill="none" stroke="#FAF7F2" stroke-opacity="0.45" stroke-width="1.5" />
-                <text x="360" y="222" text-anchor="middle" fill="#FAF7F2" font-size="19" font-weight="800" font-family="Be Vietnam Pro, sans-serif">Ngữ văn 6</text>
-                <text x="360" y="245" text-anchor="middle" fill="#FAF7F2" font-size="13" font-weight="500" font-family="Be Vietnam Pro, sans-serif">10 bài · 2 tập</text>
+                <circle cx="360" cy="230" r="56" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5" />
+                <text x="360" y="222" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="800" font-family="Be Vietnam Pro, sans-serif">Ngữ văn 6</text>
+                <text x="360" y="245" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="600" font-family="Be Vietnam Pro, sans-serif">10 bài · 2 tập</text>
               </g>
             </svg>
           </div>
 
-          <!-- Bảng chi tiết nhánh đang chọn -->
-          <div id="branchDetail" class="surface-card flex flex-col justify-between rounded-2xl p-6 lg:col-span-5" aria-live="polite">
-            <!-- Render bằng JS -->
+          <!-- Bảng phân tích sống bên phải -->
+          <div id="branchDetail" class="khtn-surface flex flex-col justify-between p-5 sm:p-6" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- 4 Nguyên lý gốc + Kiểm chứng đổi ngữ liệu ngoài SGK (Transfer Check) -->
+      <div class="border-t border-[var(--border)] pt-8">
+        <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2 class="text-[22px] font-bold text-[var(--ink)]">
+            🔑 4 Nguyên lý gốc giữ chắc điểm 9 đến 10 (+ Kiểm chứng ngữ liệu mới)
+          </h2>
+          <span id="principlesCountText" class="text-sm font-bold text-[var(--accent)] khtn-nums">Đã thông 0/4 nguyên lý</span>
+        </div>
+        <div id="principlesGrid" class="grid grid-cols-1 gap-5 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHẶNG 3 (#tieng-viet): XƯỞNG SOI 5 TU TỪ (SPLIT-WORKBENCH) + 10 THẺ   -->
+    <!-- ===================================================================== -->
+    <section id="panel-tieng-viet" class="van-panel-section hidden space-y-10">
+      <!-- Xưởng soi Biện pháp tu từ tương tác (Adaptive Dual-Axis Split-Workbench) -->
+      <div>
+        <h2 class="text-[22px] font-bold text-[var(--ink)]">
+          🔬 Xưởng soi 5 Biện pháp tu từ tương tác (Chạm câu văn, sáng ngay 3 bước chấm điểm)
+        </h2>
+        <p class="mt-1.5 max-w-[65ch] text-base khtn-muted">
+          Chạm vào từng cụm từ được đánh dấu trên bảng ngữ liệu bên trái để thấy ngay phân tích chuẩn barem 3 bước (Gọi tên, Gợi hình, Gợi cảm) hiện ra tức thì bên phải.
+        </p>
+
+        <div class="khtn-lab-split mt-5">
+          <!-- Sân khấu văn bản tương tác (61%) -->
+          <div class="khtn-surface p-5 sm:p-6 space-y-4">
+            <div class="text-sm font-bold text-[var(--sub-tieng-viet)]">BẢNG NGỮ LIỆU TƯƠNG TÁC (CHẠM TỪNG CỤM ĐỂ SOI)</div>
+            <div id="rhetoricLabStage" class="space-y-3.5"></div>
+          </div>
+
+          <!-- Bảng phân tích 3 bước sống (39%) -->
+          <div class="khtn-lab-controls">
+            <div id="rhetoricLabInspector" class="khtn-surface p-5 sm:p-6" aria-live="polite"></div>
           </div>
         </div>
       </div>
 
-      <!-- 4 Nguyên lý cốt lõi ăn điểm 9-10 môn Ngữ văn 6 -->
-      <div class="border-t border-[var(--border)] pt-8">
-        <h2 class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
-          4 nguyên lý cốt lõi để giữ chắc điểm 9 đến 10 môn Văn lớp 6
-        </h2>
-        <div class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div class="border-l-2 border-[var(--accent)] pl-4">
-            <h3 class="text-base font-bold text-[var(--ink)]">1. Đọc hiểu luôn bám chặt ngữ liệu</h3>
-            <p class="mt-1.5 max-w-[65ch] text-base text-muted">
-              Không đoán mò theo cảm tính. Với câu hỏi tìm chi tiết, ngôi kể hay thể thơ, luôn kiểm tra trực tiếp trên văn bản và trích đúng cụm từ khóa trong ngoặc kép.
+      <!-- 10 Thẻ lật Tiếng Việt toàn khóa -->
+      <div id="tvCardsAnchor" class="border-t border-[var(--border)] pt-9">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 class="text-[22px] font-bold text-[var(--ink)]">
+              10 Thẻ lật phân biệt nhanh Biện pháp tu từ và Kiến thức Tiếng Việt
+            </h2>
+            <p class="mt-1.5 max-w-[65ch] text-base khtn-muted">
+              Bấm vào từng thẻ để lật xem dấu hiệu nhận biết, ví dụ SGK và tác dụng chấm điểm.
             </p>
           </div>
-          <div class="border-l-2 border-[var(--indigo)] pl-4">
-            <h3 class="text-base font-bold text-[var(--ink)]">2. Phân tích biện pháp tu từ đủ 3 bước</h3>
-            <p class="mt-1.5 max-w-[65ch] text-base text-muted">
-              Gọi đúng tên biện pháp và trích từ ngữ thể hiện, giải thích hình ảnh gợi ra điều gì (tác dụng gợi hình), rồi chốt thái độ hoặc cảm xúc tác giả (tác dụng gợi cảm).
-            </p>
+          <div class="khtn-seg-group shrink-0" role="tablist" aria-label="Lọc nhóm kiến thức Tiếng Việt">
+            <button type="button" role="tab" aria-selected="true" data-tv-filter="all" class="khtn-seg-btn is-active">Tất cả (10)</button>
+            <button type="button" role="tab" aria-selected="false" data-tv-filter="tutu" class="khtn-seg-btn">Tu từ</button>
+            <button type="button" role="tab" aria-selected="false" data-tv-filter="tuloai" class="khtn-seg-btn">Từ loại &amp; Hán Việt</button>
+            <button type="button" role="tab" aria-selected="false" data-tv-filter="cau" class="khtn-seg-btn">Câu &amp; Dấu câu</button>
           </div>
-          <div class="border-l-2 border-[var(--jade)] pl-4">
-            <h3 class="text-base font-bold text-[var(--ink)]">3. Viết đoạn văn không tách dòng tùy tiện</h3>
-            <p class="mt-1.5 max-w-[65ch] text-base text-muted">
-              Đề yêu cầu đoạn văn (150 chữ) chỉ viết liền 1 đoạn từ đầu đến cuối, lùi đầu dòng câu đầu tiên, đủ 3 phần Mở đoạn, Thân đoạn và Kết đoạn.
-            </p>
+        </div>
+
+        <div id="tvCardsGrid" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+
+        <!-- Mini luyện phân biệt 4 cặp dễ nhầm -->
+        <div class="khtn-surface-soft mt-7 border border-[var(--border)] p-5 sm:p-6">
+          <h3 class="text-base font-extrabold text-[var(--ink)]">
+            Thử chạm phân biệt nhanh 4 cặp dễ nhầm trong đề thi
+          </h3>
+          <div class="mt-1 text-sm khtn-muted">
+            Chọn nhanh đáp án đúng cho mỗi câu để kiểm tra tức thì.
           </div>
-          <div class="border-l-2 border-[var(--ochre)] pl-4">
-            <h3 class="text-base font-bold text-[var(--ink)]">4. Bài văn nghị luận cần đủ lí lẽ và bằng chứng</h3>
-            <p class="mt-1.5 max-w-[65ch] text-base text-muted">
-              Mỗi ý kiến đưa ra phải có lời giải thích hợp lí đi kèm dẫn chứng đời sống hoặc tác phẩm cụ thể, tránh hô khẩu hiệu chung chung.
-            </p>
-          </div>
+          <div id="quickCompareBox" class="mt-4 divide-y divide-[var(--border)]"></div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: TƯƠNG TÁC TIẾNG VIỆT & KHUNG GHÉP DÀN Ý VIẾT VĂN                -->
+    <!-- CHẶNG 4 (#dan-y): XƯỞNG GHÉP KHUNG DÀN Ý 6 KIỂU BÀI (SPLIT-WORKBENCH) -->
     <!-- ===================================================================== -->
-    <section id="panel-tab2" role="tabpanel" aria-labelledby="btn-tab2" class="hidden space-y-12">
-      <!-- Phần A: Bảng/thẻ lật phân biệt Biện pháp tu từ & Kiến thức Tiếng Việt -->
+    <section id="panel-dan-y" class="van-panel-section hidden space-y-6">
       <div>
-        <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h2 class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
-              Thẻ lật phân biệt nhanh Biện pháp tu từ và Kiến thức Tiếng Việt
-            </h2>
-            <p class="mt-1.5 max-w-[65ch] text-base text-muted">
-              Bấm vào từng thẻ để lật xem dấu hiệu nhận biết, ví dụ SGK và tác dụng chấm điểm.
-            </p>
-          </div>
-          <div class="tab-bar inline-flex shrink-0 flex-wrap gap-1 rounded-xl p-1 lg:flex-nowrap" role="tablist" aria-label="Lọc nhóm kiến thức Tiếng Việt">
-            <button type="button" role="tab" aria-selected="true" data-tv-filter="all" class="sub-tab whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer">Tất cả (10)</button>
-            <button type="button" role="tab" aria-selected="false" data-tv-filter="tutu" class="sub-tab whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer">Tu từ</button>
-            <button type="button" role="tab" aria-selected="false" data-tv-filter="tuloai" class="sub-tab whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer">Từ loại & Nghĩa</button>
-            <button type="button" role="tab" aria-selected="false" data-tv-filter="cau" class="sub-tab whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer">Câu & Dấu câu</button>
-          </div>
-        </div>
-
-        <div id="tvCardsGrid" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <!-- Render bằng JS -->
-        </div>
-
-        <!-- Mini luyện phân biệt cặp dễ nhầm -->
-        <div class="surface-soft mt-6 rounded-2xl border border-[var(--border)] p-5 sm:p-6">
-          <h3 class="text-base font-bold text-[var(--ink)]">
-            Thử chạm phân biệt nhanh 4 cặp dễ nhầm trong đề thi
-          </h3>
-          <p class="mt-1 text-sm text-muted">
-            Chọn nhanh đáp án đúng cho mỗi câu để kiểm tra tức thì.
-          </p>
-          <div id="quickCompareBox" class="mt-4 divide-y divide-[var(--border)]">
-            <!-- Render bằng JS -->
-          </div>
-        </div>
+        <h2 class="text-[22px] font-bold text-[var(--ink)]">
+          📝 Xưởng ghép khung Dàn ý 6 kiểu bài viết lớp 6 (Mở · Thân · Kết)
+        </h2>
+        <p class="mt-1.5 max-w-[65ch] text-base khtn-muted">
+          Chọn kiểu bài viết và phong cách mở đầu ở bảng điều khiển để lắp ráp ngay khung dàn ý chuẩn barem kèm câu dẫn mẫu, đoạn văn tham khảo và giọng đọc diễn cảm 🔊 TTS.
+        </p>
       </div>
 
-      <!-- Phần B: Khung ghép dàn ý Viết đoạn / bài văn + Nghe đọc startTTS -->
-      <div class="border-t border-[var(--border)] pt-10">
-        <h2 class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
-          Khung ghép dàn ý Viết đoạn và bài văn lớp 6 (Mở · Thân · Kết)
-        </h2>
-        <p class="mt-2 max-w-[65ch] text-base text-muted">
-          Chọn kiểu bài viết và phong cách mở đầu để lắp ráp ngay khung dàn ý kèm câu dẫn mẫu, dẫn chứng ngắn và giọng đọc tham khảo.
-        </p>
+      <div class="khtn-lab-split">
+        <!-- Khung dàn ý đã ghép sống (61% Sân khấu) -->
+        <div class="khtn-surface p-5 sm:p-6" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+            <div class="min-w-0">
+              <h3 id="outlineTitle" class="text-lg font-extrabold text-[var(--ink)]">Khung dàn ý mẫu</h3>
+              <div id="outlineTopic" class="mt-0.5 text-sm khtn-muted">Đề minh họa</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="outlineTtsBtn" class="khtn-cta min-h-[44px]">
+                <span aria-hidden="true">🔊</span>
+                <span>Nghe đọc mẫu</span>
+              </button>
+              <button type="button" id="outlineCopyBtn" class="khtn-cta-subtle min-h-[44px]">
+                <span aria-hidden="true">📋</span>
+                <span>Sao chép dàn ý</span>
+              </button>
+            </div>
+          </div>
 
-        <div class="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <!-- Bảng chọn kiểu bài & câu dẫn -->
-          <div class="surface-card space-y-5 rounded-2xl p-5 lg:col-span-5">
+          <div id="outlineContent" class="mt-5 max-w-[65ch] space-y-5"></div>
+        </div>
+
+        <!-- Bảng điều khiển chọn kiểu bài & tiêu chí chấm điểm (39%) -->
+        <div class="khtn-lab-controls">
+          <div class="khtn-surface space-y-5 p-5">
             <div>
-              <label for="essayTypeSelect" class="block text-sm font-semibold text-[var(--ink)]">
-                Chọn kiểu bài viết lớp 6
+              <label for="essayTypeSelect" class="block text-sm font-bold text-[var(--ink)]">
+                1. Chọn kiểu bài viết lớp 6
               </label>
               <select
                 id="essayTypeSelect"
-                class="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                class="mt-2 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
               >
                 <option value="trainghiem">1. Kể lại một trải nghiệm của em (Bài 1, Bài 3)</option>
                 <option value="camxuctho">2. Đoạn văn ghi lại cảm xúc về bài thơ / lục bát (Bài 2, Bài 4)</option>
                 <option value="tacanh">3. Bài văn tả cảnh sinh hoạt (Bài 5)</option>
                 <option value="thuyetminh">4. Thuyết minh thuật lại một sự kiện văn hóa (Bài 6)</option>
                 <option value="dongvai">5. Đóng vai nhân vật kể lại truyện cổ tích (Bài 7)</option>
-                <option value="nghiluan">6. Trình bày ý kiến về hiện tượng đời sống (Bài 8, 10 & NSHM)</option>
+                <option value="nghiluan">6. Trình bày ý kiến về hiện tượng đời sống (Bài 8, 10 &amp; NSHM)</option>
               </select>
             </div>
 
             <div>
-              <label for="leadStyleSelect" class="block text-sm font-semibold text-[var(--ink)]">
-                Chọn cách viết câu dẫn Mở bài / Mở đoạn
+              <label for="leadStyleSelect" class="block text-sm font-bold text-[var(--ink)]">
+                2. Chọn cách viết câu dẫn Mở bài / Mở đoạn
               </label>
               <select
                 id="leadStyleSelect"
-                class="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                class="mt-2 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
               >
                 <option value="tructiep">Mở trực tiếp (gọn, rõ trọng tâm)</option>
                 <option value="giantiep">Mở gián tiếp (giàu cảm xúc, ăn điểm sáng tạo)</option>
@@ -526,42 +492,8 @@
             </div>
 
             <div class="border-t border-[var(--border)] pt-4">
-              <div class="text-sm font-semibold text-[var(--ink)]">Tiêu chí bắt buộc của kiểu bài</div>
-              <ul id="essayChecklist" class="mt-2 list-disc space-y-1.5 pl-5 text-base text-muted">
-                <!-- Render bằng JS -->
-              </ul>
-            </div>
-          </div>
-
-          <!-- Khung dàn ý đã ghép + Nút nghe đọc & sao chép -->
-          <div class="surface-card rounded-2xl p-6 lg:col-span-7" aria-live="polite">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
-              <div>
-                <h3 id="outlineTitle" class="text-base font-bold text-[var(--ink)]">Khung dàn ý mẫu</h3>
-                <p id="outlineTopic" class="mt-0.5 text-sm text-muted">Đề minh họa</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  id="outlineTtsBtn"
-                  class="btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold cursor-pointer"
-                >
-                  <span aria-hidden="true">🔊</span>
-                  <span>Nghe đọc mẫu</span>
-                </button>
-                <button
-                  type="button"
-                  id="outlineCopyBtn"
-                  class="btn-utility inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold cursor-pointer"
-                >
-                  <span aria-hidden="true">📋</span>
-                  <span>Sao chép dàn ý</span>
-                </button>
-              </div>
-            </div>
-
-            <div id="outlineContent" class="mt-5 space-y-5 max-w-[65ch]">
-              <!-- Render bằng JS -->
+              <div class="text-sm font-bold text-[var(--ink)]">✅ Tiêu chí bắt buộc của kiểu bài</div>
+              <ul id="essayChecklist" class="mt-2 list-disc space-y-1.5 pl-5 text-base khtn-muted"></ul>
             </div>
           </div>
         </div>
@@ -569,131 +501,180 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 3: 6 BẪY HAY MẤT ĐIỂM & 16 FLASHCARD LẬT CÓ TTS                    -->
+    <!-- CHẶNG 5 (#bay-fc): LỚP 3A CHE Ô BẢNG 6 BẪY & SO SÁNH + 16 FLASHCARD   -->
     <!-- ===================================================================== -->
-    <section id="panel-tab3" role="tabpanel" aria-labelledby="btn-tab3" class="hidden space-y-12">
-      <!-- 6 Bẫy hay mất điểm -->
+    <section id="panel-bay-fc" class="van-panel-section hidden space-y-10">
+      <!-- Bảng 6 Bẫy hay mất điểm có chế độ 🙈 Che ô tự kiểm tra -->
       <div>
-        <h2 class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
-          6 bẫy hay mất điểm khi làm Đọc hiểu và Tập làm văn
-        </h2>
-        <p class="mt-2 max-w-[65ch] text-base text-muted">
-          Đối chiếu thẳng lỗi học sinh lớp 6 thường mắc với cách xử lý chuẩn để không đánh rơi điểm đáng tiếc.
-        </p>
+        <div class="khtn-mask-bar">
+          <div>
+            <h2 class="text-[22px] font-bold text-[var(--ink)]">
+              ⚠️ 6 bẫy hay mất điểm khi làm Đọc hiểu và Tập làm văn
+            </h2>
+            <p class="mt-1 max-w-[65ch] text-base khtn-muted">
+              Bật chế độ <strong>Che cột Nhớ chuẩn</strong> để tự nói cách tránh bẫy rồi chạm vào từng ô kiểm tra ngay.
+            </p>
+          </div>
+          <button type="button" id="toggleTrapsMaskBtn" class="khtn-cta-subtle min-h-[44px]" aria-pressed="false">
+            🙈 Bật chế độ Che ô tự kiểm tra
+          </button>
+        </div>
 
-        <div id="trapsList" class="surface-card mt-5 overflow-hidden rounded-2xl divide-y divide-[var(--border)]">
-          <!-- Render bằng JS -->
+        <div id="trapsTableWrap" class="khtn-surface mt-4 overflow-x-auto">
+          <table class="van-table">
+            <thead>
+              <tr>
+                <th style="min-width: 190px;">Tên bẫy thường gặp</th>
+                <th style="min-width: 220px;">❌ Lỗi hay nhầm</th>
+                <th style="min-width: 260px;">✅ Cách nhớ chuẩn ăn trọn điểm</th>
+              </tr>
+            </thead>
+            <tbody id="trapsTableBody"></tbody>
+          </table>
         </div>
       </div>
 
-      <!-- 16 Flashcard lật có nút nghe đọc startTTS -->
-      <div class="border-t border-[var(--border)] pt-10">
+      <!-- Bảng so sánh 5 nhóm thể loại có chế độ 🙈 Che ô tự kiểm tra -->
+      <div class="border-t border-[var(--border)] pt-9">
+        <div class="khtn-mask-bar">
+          <div>
+            <h2 class="text-[22px] font-bold text-[var(--ink)]">
+              📊 Ma trận nhận diện nhanh 5 thể loại Ngữ văn 6
+            </h2>
+            <p class="mt-1 max-w-[65ch] text-base khtn-muted">
+              So sánh song song dấu hiệu nhận diện và tác phẩm tiêu biểu để không bao giờ gọi nhầm thể loại.
+            </p>
+          </div>
+          <button type="button" id="toggleGenreMaskBtn" class="khtn-cta-subtle min-h-[44px]" aria-pressed="false">
+            🙈 Che cột Dấu hiệu &amp; Tác phẩm
+          </button>
+        </div>
+
+        <div id="genreMatrixWrap" class="khtn-surface mt-4 overflow-x-auto">
+          <table class="van-table">
+            <thead>
+              <tr>
+                <th style="min-width: 150px;">Nhóm thể loại</th>
+                <th style="min-width: 250px;">Dấu hiệu nhận diện cốt lõi</th>
+                <th style="min-width: 220px;">Tác phẩm tiêu biểu SGK 6</th>
+              </tr>
+            </thead>
+            <tbody id="genreMatrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 16 Flashcard lật có nút nghe đọc startTTS & lưu bền vững -->
+      <div class="border-t border-[var(--border)] pt-9">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
           <div>
-            <h2 class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
-              16 Flashcard nhớ nhanh toàn bộ Ngữ văn 6
+            <h2 class="text-[22px] font-bold text-[var(--ink)]">
+              🃏 16 Flashcard nhớ nhanh toàn bộ Ngữ văn 6
             </h2>
-            <p class="mt-1 max-w-[65ch] text-base text-muted">
+            <p class="mt-1 max-w-[65ch] text-base khtn-muted">
               Bấm vào thẻ để lật xem đáp án chuẩn SGK, hoặc bấm nút loa trên từng thẻ để nghe đọc ngắn gọn.
             </p>
           </div>
-          <p id="fcProgress" class="text-sm font-semibold text-accent tabular-nums">
+          <span id="fcProgress" class="text-sm font-bold text-[var(--accent)] khtn-nums">
             Đã lật 0/16 thẻ
-          </p>
+          </span>
         </div>
 
-        <div id="flashcardsGrid" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <!-- Render bằng JS -->
-        </div>
+        <div id="flashcardsGrid" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: 8 CÂU TỰ LUẬN ĐỌC HIỂU - CẢM THỤ ĂN ĐIỂM 9–10                   -->
+    <!-- CHẶNG 6 (#tu-luan): LỚP 3B — 8 CÂU TỰ LUẬN (DANH SÁCH ↔ FLASHCARD)    -->
     <!-- ===================================================================== -->
-    <section id="panel-tab4" role="tabpanel" aria-labelledby="btn-tab4" class="hidden space-y-6">
-      <div>
-        <h2 class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
-          8 câu Tự luận đọc hiểu và cảm thụ ăn điểm 9 đến 10
-        </h2>
-        <p class="mt-2 max-w-[65ch] text-base text-muted">
-          Tuyển chọn từ các tác phẩm trọng tâm SGK hai tập và 40 phiếu NSHM. Hãy tự phác ý ra giấy trước khi mở Gợi ý và Đáp án chấm ý.
-        </p>
-      </div>
-
-      <div id="essayQuestionsList" class="space-y-5">
-        <!-- Render bằng JS -->
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 5: ĐỀ THI THỬ 20 CÂU CHẤM THANG 10 & LÀM LẠI CÂU SAI               -->
-    <!-- ===================================================================== -->
-    <section id="panel-tab5" role="tabpanel" aria-labelledby="btn-tab5" class="hidden space-y-6">
+    <section id="panel-tu-luan" class="van-panel-section hidden space-y-6">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">
-            Đề thi thử tổng hợp 20 câu Tiếng Việt và Đọc hiểu
+          <h2 class="text-[22px] font-bold text-[var(--ink)]">
+            ✍️ 8 câu Tự luận đọc hiểu và cảm thụ ăn điểm 9 đến 10
           </h2>
-          <p class="mt-1.5 max-w-[65ch] text-base text-muted">
-            Mỗi câu đúng được 0,5 điểm, chấm thang 10 tự động kèm giải thích chi tiết. Sau khi nộp bài, em có thể bấm làm lại riêng các câu sai.
+          <p class="mt-1.5 max-w-[65ch] text-base khtn-muted">
+            Giữ nguyên 100% đáp án chấm ý chuẩn barem, hỗ trợ song song chế độ Danh sách đầy đủ và Lật thẻ Active Recall để Khải tự kiểm tra trí nhớ.
           </p>
         </div>
-        <div class="text-sm font-semibold text-muted tabular-nums" id="quizStatusText">
-          Đã chọn 0/20 câu
+        <div class="khtn-seg-group shrink-0" role="tablist" aria-label="Chọn chế độ học 8 câu Tự luận">
+          <button type="button" role="tab" aria-selected="true" id="essayModeListBtn" class="khtn-seg-btn is-active">
+            📋 Danh sách barem (8)
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="essayModeCardBtn" class="khtn-seg-btn">
+            🃏 Lật thẻ Flashcard
+          </button>
         </div>
+      </div>
+
+      <div class="text-sm font-bold text-[var(--accent)] khtn-nums" id="essayMasteryLine">
+        Đã đánh dấu Trúng phóc: 0/8 câu tự luận
+      </div>
+
+      <!-- Chế độ 1: Danh sách đầy đủ chuẩn barem -->
+      <div id="essayQuestionsList" class="max-w-4xl space-y-5"></div>
+
+      <!-- Chế độ 2: Lật thẻ Flashcard Active Recall (.khtn-essay-fc-card) -->
+      <div id="essayFlashcardWrap" class="hidden max-w-4xl space-y-4">
+        <div class="khtn-essay-fc-card" id="essayFlashcardStage" aria-live="polite"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="button" id="essayFcPrevBtn" class="khtn-cta-subtle min-h-[44px]">← Câu trước</button>
+          <span id="essayFcCounter" class="text-sm font-bold khtn-muted khtn-nums">Thẻ 1 / 8</span>
+          <button type="button" id="essayFcNextBtn" class="khtn-cta-subtle min-h-[44px]">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHẶNG 7 (#thi-thu): ĐỀ THI THỬ 20 CÂU THANG 10 & CHỈ LÀM LẠI CÂU SAI  -->
+    <!-- ===================================================================== -->
+    <section id="panel-thi-thu" class="van-panel-section hidden space-y-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-[22px] font-bold text-[var(--ink)]">
+            🏆 Đề thi thử tổng hợp 20 câu Tiếng Việt và Đọc hiểu (Thang 10)
+          </h2>
+          <p class="mt-1.5 max-w-[65ch] text-base khtn-muted">
+            Mỗi câu đúng được 0,5 điểm, chấm thang 10 tự động kèm giải thích chi tiết và lưu điểm cao nhất lên Cây Tri Thức. Sau khi nộp bài, Khải bấm làm lại riêng các câu sai cho tới khi đạt 10/10.
+          </p>
+        </div>
+        <span class="text-sm font-bold khtn-muted khtn-nums" id="quizStatusText">
+          Đã chọn 0/20 câu
+        </span>
       </div>
 
       <!-- Khung kết quả sau khi chấm -->
-      <div id="quizResultBanner" class="surface-card hidden rounded-2xl p-6">
+      <div id="quizResultBanner" class="khtn-surface hidden p-6">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div class="text-sm font-semibold text-muted">Kết quả bài thi thử</div>
-            <div id="quizScoreLine" class="mt-1 text-[28px] font-extrabold text-accent tabular-nums">0.0 / 10 điểm</div>
-            <p id="quizFeedbackLine" class="mt-1 max-w-[65ch] text-base text-muted"></p>
+            <div class="text-sm font-bold khtn-muted">Kết quả bài thi thử Ngữ văn 6</div>
+            <div id="quizScoreLine" class="mt-1 text-[28px] font-extrabold text-[var(--accent)] khtn-nums">0.0 / 10 điểm</div>
+            <p id="quizFeedbackLine" class="mt-1 max-w-[65ch] text-base khtn-muted"></p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button
-              type="button"
-              id="retryWrongBtn"
-              class="btn-primary hidden rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer"
-            >
-              🔁 Làm lại các câu sai
+            <button type="button" id="retryWrongBtn" class="khtn-cta hidden min-h-[44px]">
+              🔁 Chỉ làm lại câu sai
             </button>
-            <button
-              type="button"
-              id="resetAllQuizBtn"
-              class="btn-utility rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer"
-            >
+            <button type="button" id="resetAllQuizBtn" class="khtn-cta-subtle min-h-[44px]">
               ↺ Làm mới cả đề
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Danh sách 20 câu hỏi -->
-      <div id="quizContainer" class="space-y-5">
-        <!-- Render bằng JS -->
-      </div>
+      <!-- Danh sách 20 câu hỏi (trục dọc tập trung chống mỏi mắt) -->
+      <div id="quizContainer" class="max-w-4xl space-y-5"></div>
 
       <!-- Thanh nộp bài cuối đề -->
-      <div class="surface-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
-        <p id="quizBottomHint" class="text-sm text-muted tabular-nums">
-          Hoàn thành các câu đang hiển thị rồi bấm Nộp bài để xem thang điểm 10 và giải thích.
-        </p>
+      <div class="khtn-surface flex max-w-4xl flex-wrap items-center justify-between gap-4 p-5">
+        <span id="quizBottomHint" class="text-sm khtn-muted khtn-nums">
+          Hoàn thành các câu đang hiển thị rồi bấm Chấm điểm ngay để xem thang điểm 10 và giải thích.
+        </span>
         <div class="flex flex-wrap gap-2">
-          <button
-            type="button"
-            id="submitQuizBtn"
-            class="btn-primary rounded-xl px-5 py-2.5 text-base font-semibold cursor-pointer"
-          >
+          <button type="button" id="submitQuizBtn" class="khtn-cta min-h-[44px]">
             Chấm điểm ngay
           </button>
-          <button
-            type="button"
-            id="showAllQuizBtn"
-            class="btn-utility hidden rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer"
-          >
+          <button type="button" id="showAllQuizBtn" class="khtn-cta-subtle hidden min-h-[44px]">
             Hiện lại đủ 20 câu
           </button>
         </div>
@@ -701,12 +682,12 @@
     </section>
   </main>
 
-  <footer class="border-t border-[var(--border)] py-8">
-    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-      <p>Trung tâm Tổng quan và Ôn thi 10 điểm Ngữ văn 6 (Kết nối tri thức) · Lớp 6A03.</p>
-      <p>
-        <a href="index.html" class="font-semibold text-accent hover:underline">Quay lại Cổng Ngữ văn 6</a>
-      </p>
+  <footer class="border-t border-[var(--border)] py-7">
+    <div class="mx-auto flex max-w-5xl flex-col gap-2 px-4 text-sm khtn-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <span>Trung tâm Tổng quan và Ôn thi 10 điểm Ngữ văn 6 (Kết nối tri thức) · Lớp 6A03 · Atlas v3.3.2.</span>
+      <a href="index.html" class="font-bold text-[var(--accent)] hover:underline">
+        ← Quay lại Bản đồ tổng Ngữ văn 6
+      </a>
     </div>
   </footer>
 
@@ -715,7 +696,306 @@
       'use strict';
 
       /* =====================================================================
-       * DỮ LIỆU TAB 1: SƠ ĐỒ TƯ DUY 5 NHÓM THỂ LOẠI & THỰC HÀNH TIẾNG VIỆT
+       * LƯU TRỮ BỀN VỮNG BỔ SUNG (Flashcard, Tự luận, Kỉ lục Phản xạ 60s)
+       * ===================================================================== */
+      var STORAGE_FC = 'van6_seen_fc_v1';
+      var STORAGE_ESSAY = 'van6_essay_mastery_v1';
+      var STORAGE_BLITZ = 'van6_blitz_best';
+
+      function readJson(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      var seenFlashcards = readJson(STORAGE_FC, {});
+      var essayMastery = readJson(STORAGE_ESSAY, {});
+      var blitzBest = 0;
+      try { blitzBest = Number(localStorage.getItem(STORAGE_BLITZ) || '0') || 0; } catch (e) {}
+
+      /* =====================================================================
+       * LỚP 1: THANH CẤP BẬC 4 HẠNG SỐNG (0%–100%)
+       * ===================================================================== */
+      function updateRankDashboard() {
+        var api = window.SubjectProgress;
+        var summary = (api && api.getSummary) ? api.getSummary() : { hk1Principles: 0 };
+        var pCount = Math.min(4, summary.hk1Principles || 0);
+        var fcCount = Math.min(16, Object.keys(seenFlashcards).length);
+        var essayOkCount = Object.keys(essayMastery).filter(function (k) { return essayMastery[k] === 'ok'; }).length;
+        var examRec = (api && api.getBestScore) ? api.getBestScore('van6') : null;
+        var examScore = examRec ? Number(examRec.best || 0) : 0;
+
+        /* Quy đổi 0%–100%: Nguyên lý (20%) + Flashcard (20%) + Tự luận (20%) + Phản xạ 60s (15%) + Thi thử (25%) */
+        var pct = Math.round(
+          (pCount / 4) * 20 +
+          (fcCount / 16) * 20 +
+          (Math.min(8, essayOkCount) / 8) * 20 +
+          (Math.min(120, blitzBest) / 120) * 15 +
+          (Math.min(10, examScore) / 10) * 25
+        );
+        pct = Math.max(0, Math.min(100, pct));
+
+        var rankTitle = '🧭 Tân binh Ngữ văn 6';
+        if (pct >= 90) rankTitle = '👑 Huyền thoại 10 Điểm Ngữ văn 6';
+        else if (pct >= 70) rankTitle = '🛡️ Chuyên gia 9+ Ngữ văn 6';
+        else if (pct >= 35) rankTitle = '⚔️ Thám hiểm Tri thức Văn học';
+
+        var badgeEl = document.getElementById('rankBadge');
+        var pctEl = document.getElementById('rankPct');
+        var fillEl = document.getElementById('rankFill');
+        var trackEl = document.getElementById('rankTrack');
+        var bdEl = document.getElementById('rankBreakdown');
+
+        if (badgeEl) badgeEl.textContent = rankTitle;
+        if (pctEl) pctEl.textContent = pct + '% tinh thông';
+        if (fillEl) fillEl.style.width = pct + '%';
+        if (trackEl) trackEl.setAttribute('aria-valuenow', String(pct));
+        if (bdEl) {
+          bdEl.textContent =
+            'Nguyên lý: ' + pCount + '/4 · Flashcard: ' + fcCount + '/16 · Tự luận thuộc: ' + essayOkCount + '/8 · Phản xạ 60s: ' + blitzBest + 'đ · Thi thử: ' + (examRec ? (examScore + '/10đ') : 'chưa làm');
+        }
+
+        document.querySelectorAll('#rankTiers [data-tier]').forEach(function (el) {
+          var minTier = Number(el.getAttribute('data-tier')) || 0;
+          el.classList.toggle('is-reached', pct >= minTier);
+        });
+      }
+
+      /* =====================================================================
+       * LỚP 2: ĐẤU PHẢN XẠ 60 GIÂY COMBO STREAK 🔥 (24 CÂU + WEB AUDIO)
+       * ===================================================================== */
+      var BLITZ_QUESTIONS = [
+        { cat: 'Biện pháp tu từ', q: 'Câu "Ánh nắng chảy đầy vai" dùng biện pháp tu từ nào?', opts: ['Ẩn dụ chuyển đổi cảm giác', 'Hoán dụ', 'Điệp ngữ', 'Nói giảm'], ans: 0, tip: 'Ánh nắng (thị giác) tả bằng "chảy" (chất lỏng) là ẩn dụ chuyển đổi cảm giác.' },
+        { cat: 'Biện pháp tu từ', q: '"Bàn tay ta làm nên tất cả" dùng biện pháp nào ở từ "Bàn tay"?', opts: ['Ẩn dụ', 'Hoán dụ', 'So sánh', 'Nhân hóa'], ans: 1, tip: 'Lấy bộ phận "bàn tay" chỉ toàn thể người lao động là Hoán dụ.' },
+        { cat: 'Biện pháp tu từ', q: 'Dế Mèn tự xưng "tôi", "đi đứng oai vệ" là biện pháp nào?', opts: ['Hoán dụ', 'Nhân hóa', 'Điệp ngữ', 'Nói quá'], ans: 1, tip: 'Dùng từ ngữ chỉ tính cách, hoạt động con người tả loài vật là Nhân hóa.' },
+        { cat: 'Biện pháp tu từ', q: '"Sóng vỗ mãi ngày đêm / Như tình thương của mẹ" dùng biện pháp gì?', opts: ['So sánh', 'Hoán dụ', 'Ẩn dụ', 'Chơi chữ'], ans: 0, tip: 'Có từ so sánh "như" đối chiếu nhịp sóng với tình thương của mẹ.' },
+        { cat: 'Biện pháp tu từ', q: 'Lặp lại "lăn, lăn, lăn mãi" trong Mây và sóng là biện pháp gì?', opts: ['So sánh', 'Hoán dụ', 'Điệp từ / Điệp ngữ', 'Từ đồng âm'], ans: 2, tip: 'Lặp từ "lăn" gợi nhịp em bé hồn nhiên sà vào lòng mẹ không dứt.' },
+        { cat: 'Cấu tạo từ', q: 'Từ "tươi tốt" thuộc loại từ nào?', opts: ['Từ láy âm đầu', 'Từ ghép', 'Từ đơn', 'Từ mượn'], ans: 1, tip: 'Cả "tươi" và "tốt" đều có nghĩa rõ ràng nên là Từ ghép (không phải từ láy).' },
+        { cat: 'Cấu tạo từ', q: 'Từ nào dưới đây là từ láy?', opts: ['Mặt mũi', 'Học hỏi', 'Lấp lánh', 'Đất đai'], ans: 2, tip: '"Lấp lánh" liên kết theo âm đầu "l", các tiếng không độc lập về nghĩa.' },
+        { cat: 'Nghĩa của từ', q: '"Chân người" và "chân núi" có quan hệ gì?', opts: ['Từ đồng âm', 'Từ đa nghĩa', 'Từ trái nghĩa', 'Từ mượn'], ans: 1, tip: 'Cùng chung nét nghĩa gốc là bộ phận dưới cùng nâng đỡ -> Từ đa nghĩa.' },
+        { cat: 'Nghĩa của từ', q: '"Con đường" và "cân đường" thuộc cặp từ nào?', opts: ['Từ đa nghĩa', 'Từ đồng âm', 'Từ đồng nghĩa', 'Từ láy'], ans: 1, tip: 'Âm giống nhau nhưng nghĩa hoàn toàn tách biệt -> Từ đồng âm.' },
+        { cat: 'Hán Việt', q: 'Yếu tố Hán Việt "sinh" trong "sinh thái, sinh tồn" có nghĩa là gì?', opts: ['Học tập', 'Sống', 'Xanh tươi', 'Gần gũi'], ans: 1, tip: '"Sinh" trong sinh thái, sinh tồn, sinh vật có nghĩa gốc là sống.' },
+        { cat: 'Hán Việt', q: 'Yếu tố Hán Việt "nhân" trong "nhân loại, cá nhân" có nghĩa là gì?', opts: ['Người', 'Lòng tốt', 'Hạt giống', 'Nguyên nhân'], ans: 0, tip: 'Trong nhân loại, cá nhân, nhân dân, yếu tố "nhân" chỉ người.' },
+        { cat: 'Hán Việt', q: 'Yếu tố Hán Việt "bảo" trong "bảo vệ, bảo tồn" nghĩa là gì?', opts: ['Nói cho biết', 'Giữ gìn', 'Quý giá', 'Lớn lao'], ans: 1, tip: '"Bảo" trong bảo vệ, bảo tồn có nghĩa là giữ gìn, che chở.' },
+        { cat: 'Thể loại Truyện', q: 'Điểm khác biệt cốt lõi của Truyền thuyết so với Truyện cổ tích?', opts: ['Có yếu tố kì ảo', 'Gắn với lịch sử & anh hùng cộng đồng', 'Viết bằng thơ', 'Nhân vật là loài vật'], ans: 1, tip: 'Truyền thuyết gắn với lịch sử, người anh hùng cộng đồng; cổ tích kể số phận cá nhân.' },
+        { cat: 'Thể loại Truyện', q: 'Tác phẩm "Bài học đường đời đầu tiên" thuộc thể loại gì?', opts: ['Truyền thuyết', 'Truyện cổ tích', 'Truyện đồng thoại', 'Du kí'], ans: 2, tip: 'Truyện đồng thoại viết cho trẻ em với nhân vật loài vật được nhân hóa.' },
+        { cat: 'Thể loại Thơ', q: 'Quy luật gieo vần thơ lục bát truyền thống là gì?', opts: ['Tiếng 6 dòng lục vần tiếng 8 dòng bát', 'Tiếng 6 dòng lục vần tiếng 6 dòng bát', 'Tiếng 4 vần tiếng 4', 'Không cần gieo vần'], ans: 1, tip: 'Tiếng 6 dòng lục vần tiếng 6 dòng bát; tiếng 8 dòng bát vần tiếng 6 dòng lục sau.' },
+        { cat: 'Thể loại Thơ', q: 'Trong thơ lục bát, tiếng 6 và tiếng 8 dòng bát phối thanh thế nào?', opts: ['Đều thanh trắc', 'Đều thanh bằng nhưng khác dấu huyền/ngang', 'Một bằng một trắc', 'Tùy ý'], ans: 1, tip: 'Tiếng 6 và tiếng 8 dòng bát đều thanh bằng và đối dấu (huyền ↔ ngang).' },
+        { cat: 'Thể loại Kí', q: '"Cô Tô" (Nguyễn Tuân) và "Hang Én" (Hà My) thuộc thể loại gì?', opts: ['Truyện ngắn', 'Du kí (Kí)', 'Truyền thuyết', 'Nghị luận'], ans: 1, tip: 'Du kí ghi chép cảnh sắc, con người và sự thực mắt thấy tai nghe qua chuyến đi.' },
+        { cat: 'Văn bản Nghị luận', q: 'Ba yếu tố cốt lõi tạo nên sức thuyết phục của văn bản nghị luận?', opts: ['Cốt truyện, nhân vật, lời thoại', 'Ý kiến, lí lẽ và bằng chứng', 'Vần, nhịp và hình ảnh', 'Sa-pô, đề mục và số liệu'], ans: 1, tip: 'Nghị luận thuyết phục người đọc bằng ý kiến rõ ràng, lí lẽ chặt chẽ và bằng chứng xác thực.' },
+        { cat: 'Văn bản Thông tin', q: 'Đoạn chữ in đậm/nghiêng ngay dưới nhan đề bài báo thông tin gọi là gì?', opts: ['Cốt truyện', 'Sa-pô', 'Độc thoại', 'Kết bài'], ans: 1, tip: 'Sa-pô tóm lược nội dung chính và thu hút sự chú ý của người đọc.' },
+        { cat: 'Ngữ pháp & Dấu câu', q: 'Dấu chấm phẩy trong câu liệt kê dài ở bài "Hang Én" có công dụng gì?', opts: ['Kết thúc câu hỏi', 'Ngăn cách các bộ phận trong chuỗi liệt kê phức tạp', 'Đánh dấu lời nói trực tiếp', 'Nối chủ ngữ và vị ngữ'], ans: 1, tip: 'Dấu chấm phẩy tách ranh giới các bộ phận trong chuỗi liệt kê phức tạp.' },
+        { cat: 'Ngữ pháp & Dấu câu', q: 'Ngoài dẫn lời trực tiếp, dấu ngoặc kép (Bài 5) còn dùng để làm gì?', opts: ['Tách trạng ngữ', 'Đánh dấu từ hiểu theo nghĩa đặc biệt', 'Kết thúc đoạn văn', 'Đánh dấu câu cảm thán'], ans: 1, tip: 'Dấu ngoặc kép đánh dấu từ ngữ hiểu theo nghĩa đặc biệt (ví dụ "ngôi nhà xanh").' },
+        { cat: 'Kỹ năng Viết', q: 'Đề yêu cầu "Viết đoạn văn khoảng 150 chữ", em trình bày thế nào?', opts: ['Tách thành 3 đoạn xuống dòng', 'Viết liền 1 đoạn, lùi đầu dòng câu đầu tiên', 'Gạch đầu dòng từng ý', 'Không cần mở đoạn'], ans: 1, tip: 'Đoạn văn chỉ viết liền 1 khối duy nhất, đủ Mở đoạn, Thân đoạn, Kết đoạn.' },
+        { cat: 'Chi tiết tác phẩm', q: 'Chi tiết bà con góp gạo nuôi chú bé Gióng mang ý nghĩa gì?', opts: ['Gióng ăn rất khỏe', 'Sức mạnh người anh hùng kết tinh từ tình thương và đoàn kết cộng đồng', 'Nhà Gióng nghèo', 'Chỉ là chi tiết vui'], ans: 1, tip: 'Thánh Gióng là con chung của nhân dân, mang sức mạnh đoàn kết toàn dân tộc.' },
+        { cat: 'Chi tiết tác phẩm', q: 'Ngôi kể trong "Bài học đường đời đầu tiên" và "Sợi dây thun" là ngôi thứ mấy?', opts: ['Ngôi thứ nhất (xưng tôi)', 'Ngôi thứ hai', 'Ngôi thứ ba giấu mình', 'Không có người kể'], ans: 0, tip: 'Người kể trực tiếp tham gia câu chuyện và xưng "tôi" là ngôi thứ nhất.' }
+      ];
+
+      var blitzSoundOn = true;
+      var blitzAudioCtx = null;
+      var blitzTimerId = null;
+      var blitzRunning = false;
+      var blitzTimeLeft = 60;
+      var blitzScore = 0;
+      var blitzStreak = 0;
+      var blitzMaxStreak = 0;
+      var blitzAnswered = 0;
+      var blitzCorrect = 0;
+      var blitzPool = [];
+      var blitzIndex = 0;
+      var blitzWrongs = [];
+      var blitzLocked = false;
+
+      function playBlitzTone(isRight) {
+        if (!blitzSoundOn) return;
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!blitzAudioCtx) blitzAudioCtx = new AudioCtx();
+          var osc = blitzAudioCtx.createOscillator();
+          var gain = blitzAudioCtx.createGain();
+          osc.type = isRight ? 'triangle' : 'sawtooth';
+          osc.frequency.setValueAtTime(isRight ? 620 : 220, blitzAudioCtx.currentTime);
+          if (isRight) {
+            osc.frequency.exponentialRampToValueAtTime(880, blitzAudioCtx.currentTime + 0.11);
+          } else {
+            osc.frequency.exponentialRampToValueAtTime(160, blitzAudioCtx.currentTime + 0.14);
+          }
+          gain.gain.setValueAtTime(0.08, blitzAudioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, blitzAudioCtx.currentTime + 0.16);
+          osc.connect(gain);
+          gain.connect(blitzAudioCtx.destination);
+          osc.start();
+          osc.stop(blitzAudioCtx.currentTime + 0.16);
+        } catch (e) {}
+      }
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function updateBlitzHud() {
+        var mult = Math.min(4, 1 + Math.floor(blitzStreak / 3));
+        document.getElementById('blitzTimer').textContent = String(blitzTimeLeft);
+        document.getElementById('blitzScore').textContent = String(blitzScore);
+        document.getElementById('blitzStreak').textContent = String(blitzStreak);
+        document.getElementById('blitzMult').textContent = String(mult);
+        document.getElementById('blitzBestScore').textContent = String(blitzBest);
+      }
+
+      function renderBlitzQuestion() {
+        if (blitzIndex >= blitzPool.length) {
+          blitzPool = shuffleArray(BLITZ_QUESTIONS);
+          blitzIndex = 0;
+        }
+        var item = blitzPool[blitzIndex];
+        blitzLocked = false;
+        document.getElementById('blitzCategory').textContent = item.cat;
+        document.getElementById('blitzCounter').textContent = 'Câu ' + (blitzAnswered + 1);
+        document.getElementById('blitzQuestion').textContent = item.q;
+        var tk = document.getElementById('blitzTakeaway');
+        tk.classList.add('hidden');
+        tk.textContent = '';
+
+        var optBox = document.getElementById('blitzOptions');
+        optBox.innerHTML = '';
+        item.opts.forEach(function (label, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'khtn-blitz-opt';
+          btn.textContent = String.fromCharCode(65 + idx) + '. ' + label;
+          btn.addEventListener('click', function () {
+            if (!blitzRunning || blitzLocked) return;
+            blitzLocked = true;
+            blitzAnswered += 1;
+            var allBtns = optBox.querySelectorAll('button');
+            allBtns.forEach(function (b, bi) {
+              b.disabled = true;
+              if (bi === item.ans) b.classList.add('is-ok');
+              else if (bi === idx && idx !== item.ans) b.classList.add('is-err');
+            });
+
+            if (idx === item.ans) {
+              blitzCorrect += 1;
+              blitzStreak += 1;
+              if (blitzStreak > blitzMaxStreak) blitzMaxStreak = blitzStreak;
+              var mult = Math.min(4, 1 + Math.floor((blitzStreak - 1) / 3));
+              blitzScore += 10 * mult;
+              playBlitzTone(true);
+              tk.textContent = '✅ Chuẩn! (+' + (10 * mult) + 'đ) ' + item.tip;
+            } else {
+              blitzStreak = 0;
+              blitzWrongs.push(item);
+              playBlitzTone(false);
+              tk.textContent = '💡 Chốt nhanh: ' + item.tip;
+            }
+            tk.classList.remove('hidden');
+            updateBlitzHud();
+
+            setTimeout(function () {
+              if (!blitzRunning) return;
+              blitzIndex += 1;
+              renderBlitzQuestion();
+            }, 900);
+          });
+          optBox.appendChild(btn);
+        });
+      }
+
+      function endBlitzGame() {
+        blitzRunning = false;
+        if (blitzTimerId) {
+          clearInterval(blitzTimerId);
+          blitzTimerId = null;
+        }
+        if (blitzScore > blitzBest) {
+          blitzBest = blitzScore;
+          try { localStorage.setItem(STORAGE_BLITZ, String(blitzBest)); } catch (e) {}
+        }
+        updateBlitzHud();
+
+        document.getElementById('blitzPlayState').classList.add('hidden');
+        document.getElementById('blitzResultState').classList.remove('hidden');
+        document.getElementById('blitzStartBtn').textContent = '🔁 Đấu lại 60 giây';
+
+        document.getElementById('blitzResultHeadline').textContent =
+          'Hết giờ! Khải đạt ' + blitzScore + ' điểm (' + blitzCorrect + '/' + blitzAnswered + ' câu đúng · Chuỗi dài nhất: ' + blitzMaxStreak + ' 🔥)';
+        document.getElementById('blitzResultSummary').textContent =
+          blitzWrongs.length === 0
+            ? 'Tuyệt đỉnh! Khải không sai câu nào trong lượt phản xạ vừa rồi. Chuyển sang Đề thi thử 20 câu để chốt điểm 10 nhé!'
+            : 'Khải xem ngay ' + blitzWrongs.length + ' câu vừa nhầm ở bảng bên dưới để lần sau chạm 1 giây là ra đáp án đúng.';
+
+        var wrongWrap = document.getElementById('blitzWrongWrap');
+        var wrongBody = document.getElementById('blitzWrongBody');
+        if (blitzWrongs.length > 0) {
+          wrongWrap.classList.remove('hidden');
+          wrongBody.innerHTML = blitzWrongs.map(function (w) {
+            return '<tr>' +
+              '<td class="text-base font-semibold text-[var(--ink)]">' + w.q + '</td>' +
+              '<td class="text-base font-bold" style="color: var(--van-jade);">' + w.opts[w.ans] + '</td>' +
+              '<td class="text-base khtn-muted">' + w.tip + '</td>' +
+            '</tr>';
+          }).join('');
+        } else {
+          wrongWrap.classList.add('hidden');
+        }
+
+        if (window.SubjectProgress && window.SubjectProgress.markTaskDone && blitzScore >= 40) {
+          window.SubjectProgress.markTaskDone('van6_blitz', true);
+        }
+        updateRankDashboard();
+      }
+
+      document.getElementById('blitzStartBtn').addEventListener('click', function () {
+        if (blitzTimerId) clearInterval(blitzTimerId);
+        blitzRunning = true;
+        blitzTimeLeft = 60;
+        blitzScore = 0;
+        blitzStreak = 0;
+        blitzMaxStreak = 0;
+        blitzAnswered = 0;
+        blitzCorrect = 0;
+        blitzWrongs = [];
+        blitzPool = shuffleArray(BLITZ_QUESTIONS);
+        blitzIndex = 0;
+
+        document.getElementById('blitzIdleState').classList.add('hidden');
+        document.getElementById('blitzResultState').classList.add('hidden');
+        document.getElementById('blitzPlayState').classList.remove('hidden');
+        document.getElementById('blitzStartBtn').textContent = '↺ Chơi lại từ đầu';
+
+        updateBlitzHud();
+        renderBlitzQuestion();
+
+        blitzTimerId = setInterval(function () {
+          blitzTimeLeft -= 1;
+          updateBlitzHud();
+          if (blitzTimeLeft <= 0) endBlitzGame();
+        }, 1000);
+      });
+
+      document.getElementById('blitzSoundBtn').addEventListener('click', function (e) {
+        blitzSoundOn = !blitzSoundOn;
+        e.currentTarget.setAttribute('aria-pressed', blitzSoundOn ? 'true' : 'false');
+        e.currentTarget.textContent = blitzSoundOn ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+      });
+
+      /* =====================================================================
+       * CHẶNG 2: SƠ ĐỒ TƯ DUY 5 THỂ LOẠI & TIẾNG VIỆT + 4 NGUYÊN LÝ GỐC
        * ===================================================================== */
       var MINDMAP_DATA = {
         truyen: {
@@ -725,7 +1005,7 @@
           subtypes: [
             'Truyện đồng thoại: Nhân vật là loài vật hoặc đồ vật được nhân hóa (Bài học đường đời đầu tiên, Hoàng tử bé).',
             'Truyện ngắn: Khắc họa đời sống, cảm xúc chân thực (Cô bé bán diêm, Gió lạnh đầu mùa, Bức tranh của em gái tôi).',
-            'Truyền thuyết: Liên quan lịch sử, ca ngợi người anh hùng cộng đồng kèm yếu tố kì ảo (Thánh Gióng, Sơn Tinh Thuỷ Tinh).',
+            'Truyền thuyết: Liên quan lịch sử, ca ngợi người anh hùng cộng đồng kèm yếu tố kì ảo (Thánh Gióng, Sơn Tinh, Thuỷ Tinh).',
             'Truyện cổ tích: Kể số phận cá nhân, hai tuyến chính diện và phản diện, ước mơ công bằng (Thạch Sanh, Cây khế, Sọ Dừa).'
           ],
           examTip: 'Khi đề hỏi ngôi kể: tìm chữ "tôi" trong lời người kể chuyện (không tính trong ngoặc kép đối thoại) để xác định ngôi thứ nhất; không có thì là ngôi thứ ba.',
@@ -788,7 +1068,7 @@
             'Từ vựng: Từ đơn, từ phức (từ ghép và từ láy); từ đồng âm và từ đa nghĩa; thành ngữ; từ mượn và 50 yếu tố Hán Việt (bản, bảo, nhân, sinh, quốc, đồng...).',
             'Ngữ pháp và dấu câu: Cụm danh từ, cụm động từ, cụm tính từ mở rộng thành phần chính; trạng ngữ; dấu ngoặc kép (nghĩa đặc biệt); dấu chấm phẩy (liệt kê phức tạp).'
           ],
-          examTip: 'Luôn xem kỹ ngữ cảnh cả câu trước khi phân loại từ ghép/láy hay đồng âm/đa nghĩa. Xem chi tiết từng thẻ lật ở Tab 2.',
+          examTip: 'Luôn xem kỹ ngữ cảnh cả câu trước khi phân loại từ ghép/láy hay đồng âm/đa nghĩa. Chuyển sang Xưởng soi Tu từ để chạm thực hành ngay.',
           ttsText: 'Kiến thức Thực hành tiếng Việt lớp 6 gồm ba trụ cột: năm biện pháp tu từ quen thuộc; cấu tạo từ, từ đa nghĩa, đồng âm, từ mượn Hán Việt; và cụm từ mở rộng câu, trạng ngữ cùng dấu ngoặc kép, dấu chấm phẩy.'
         }
       };
@@ -799,22 +1079,22 @@
         if (!panel) return;
 
         var listHtml = data.subtypes.map(function (item) {
-          return '<li class="text-base text-muted">' + item + '</li>';
+          return '<li class="text-base khtn-muted">' + item + '</li>';
         }).join('');
 
         panel.innerHTML =
           '<div>' +
-            '<h3 class="text-[22px] font-bold leading-[1.35] text-[var(--ink)]">' + data.title + '</h3>' +
-            '<p class="mt-1 text-sm font-medium text-accent">' + data.subtitle + '</p>' +
-            '<p class="mt-4 max-w-[65ch] text-base text-[var(--ink)]">' + data.definition + '</p>' +
-            '<ul class="mt-4 list-disc space-y-2 pl-5 max-w-[65ch]">' + listHtml + '</ul>' +
-            '<div class="surface-soft mt-5 rounded-xl border border-[var(--border)] p-4">' +
-              '<div class="text-sm font-bold text-[var(--ink)]">Mẹo nhận diện nhanh khi thi</div>' +
-              '<p class="mt-1 max-w-[65ch] text-sm text-muted">' + data.examTip + '</p>' +
+            '<h3 class="text-[20px] font-extrabold text-[var(--ink)]">' + data.title + '</h3>' +
+            '<div class="mt-1 text-sm font-bold text-[var(--accent)]">' + data.subtitle + '</div>' +
+            '<p class="mt-3.5 max-w-[65ch] text-base text-[var(--ink)]">' + data.definition + '</p>' +
+            '<ul class="mt-3.5 list-disc space-y-2 pl-5 max-w-[65ch]">' + listHtml + '</ul>' +
+            '<div class="khtn-surface-soft mt-4 border border-[var(--border)] p-4">' +
+              '<div class="text-sm font-bold text-[var(--ink)]">💡 Mẹo nhận diện nhanh khi thi</div>' +
+              '<p class="mt-1 max-w-[65ch] text-base khtn-muted">' + data.examTip + '</p>' +
             '</div>' +
           '</div>' +
-          '<div class="mt-5 pt-4 border-t border-[var(--border)]">' +
-            '<button type="button" id="branchTtsBtn" class="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer">' +
+          '<div class="mt-5 border-t border-[var(--border)] pt-4">' +
+            '<button type="button" id="branchTtsBtn" class="khtn-cta min-h-[44px]">' +
               '<span aria-hidden="true">🔊</span>' +
               '<span>Nghe tóm tắt nhánh này</span>' +
             '</button>' +
@@ -827,7 +1107,6 @@
           });
         }
 
-        // Đồng bộ trạng thái active trên SVG và nút chọn nhánh
         document.querySelectorAll('.mm-node').forEach(function (node) {
           var active = node.getAttribute('data-branch') === key;
           node.setAttribute('data-active', active ? 'true' : 'false');
@@ -836,6 +1115,7 @@
         document.querySelectorAll('[data-branch-btn]').forEach(function (btn) {
           var active = btn.getAttribute('data-branch-btn') === key;
           btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.classList.toggle('is-active', active);
         });
       }
 
@@ -857,9 +1137,237 @@
         });
       });
 
+      /* 4 Nguyên lý gốc + Kiểm chứng đổi ngữ liệu ngoài SGK (Transfer Check) */
+      var CORE_PRINCIPLES = [
+        {
+          id: 'p1',
+          accent: 'var(--accent)',
+          title: '1. Đọc hiểu luôn bám chặt ngữ liệu',
+          body: 'Không đoán mò theo cảm tính. Với câu hỏi tìm chi tiết, ngôi kể hay thể thơ, luôn kiểm tra trực tiếp trên văn bản và trích đúng cụm từ khóa trong ngoặc kép.',
+          checkQ: 'Kiểm chứng ngữ liệu mới: Đoạn văn kể "Minh nhặt chiếc lá bàng rơi trên sân trường rồi mỉm cười" dùng ngôi kể thứ mấy?',
+          opts: ['Ngôi thứ nhất', 'Ngôi thứ ba'],
+          ans: 1,
+          explain: 'Người kể giấu mình, gọi tên nhân vật "Minh" (không xưng "tôi") nên là ngôi thứ ba.'
+        },
+        {
+          id: 'p2',
+          accent: 'var(--van-indigo)',
+          title: '2. Phân tích biện pháp tu từ đủ 3 bước',
+          body: 'Gọi đúng tên biện pháp và trích từ ngữ thể hiện, giải thích hình ảnh gợi ra điều gì (tác dụng gợi hình), rồi chốt thái độ hoặc cảm xúc tác giả (tác dụng gợi cảm).',
+          checkQ: 'Kiểm chứng: Nếu câu hỏi yêu cầu nêu tác dụng so sánh mà chỉ viết "Tác giả dùng so sánh" thì thiếu gì?',
+          opts: ['Thiếu gợi hình và gợi cảm', 'Đủ rồi, đạt trọn điểm'],
+          ans: 0,
+          explain: 'Luôn phải đủ 3 bước: (1) Gọi tên + trích từ ngữ; (2) Gợi hình ảnh; (3) Gợi cảm xúc.'
+        },
+        {
+          id: 'p3',
+          accent: 'var(--van-jade)',
+          title: '3. Viết đoạn văn không tách dòng tùy tiện',
+          body: 'Đề yêu cầu đoạn văn (150 chữ) chỉ viết liền 1 đoạn từ đầu đến cuối, lùi đầu dòng câu đầu tiên, đủ 3 phần Mở đoạn, Thân đoạn và Kết đoạn.',
+          checkQ: 'Kiểm chứng: Khi gặp đề "Viết đoạn văn khoảng 150 chữ nêu cảm xúc về bài thơ", em xuống dòng mấy lần?',
+          opts: ['Xuống dòng 3 lần', 'Không xuống dòng giữa đoạn (viết liền 1 khối)'],
+          ans: 1,
+          explain: 'Đoạn văn chỉ lùi đầu dòng duy nhất câu mở đầu và kết thúc bằng 1 dấu chấm cuối đoạn.'
+        },
+        {
+          id: 'p4',
+          accent: 'var(--van-ochre)',
+          title: '4. Bài văn nghị luận cần đủ lí lẽ và bằng chứng',
+          body: 'Mỗi ý kiến đưa ra phải có lời giải thích hợp lí đi kèm dẫn chứng đời sống hoặc tác phẩm cụ thể, tránh hô khẩu hiệu chung chung.',
+          checkQ: 'Kiểm chứng: Câu "Chơi thể thao giúp học sinh khỏe mạnh, ví dụ lớp 6A03 đá cầu giờ ra chơi rất ít bạn mệt mỏi" gồm phần nào?',
+          opts: ['Đủ cả lí lẽ và bằng chứng', 'Chỉ có ý kiến suông'],
+          ans: 0,
+          explain: 'Có lí lẽ ("giúp khỏe mạnh") đi kèm bằng chứng cụ thể từ lớp 6A03.'
+        }
+      ];
+
+      function renderPrinciples() {
+        var grid = document.getElementById('principlesGrid');
+        if (!grid) return;
+        var api = window.SubjectProgress;
+        var all = (api && api.getAll) ? api.getAll() : { hk1Principles: {} };
+        var doneMap = all.hk1Principles || {};
+
+        var doneCount = CORE_PRINCIPLES.filter(function (p) { return !!doneMap[p.id]; }).length;
+        var ct = document.getElementById('principlesCountText');
+        if (ct) ct.textContent = 'Đã thông ' + doneCount + '/4 nguyên lý';
+
+        grid.innerHTML = '';
+        CORE_PRINCIPLES.forEach(function (p) {
+          var isDone = !!doneMap[p.id];
+          var card = document.createElement('div');
+          card.className = 'khtn-surface flex flex-col justify-between p-5';
+          card.style.borderLeft = '4px solid ' + p.accent;
+
+          card.innerHTML =
+            '<div>' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<h3 class="text-base font-extrabold text-[var(--ink)]">' + p.title + '</h3>' +
+                '<button type="button" class="p-done-btn khtn-cta-subtle shrink-0 min-h-[40px]" style="padding: 0.35rem 0.7rem;">' + (isDone ? '✅ Đã thông' : '○ Đánh dấu thông') + '</button>' +
+              '</div>' +
+              '<p class="mt-2 max-w-[65ch] text-base khtn-muted">' + p.body + '</p>' +
+            '</div>' +
+            '<div class="khtn-surface-soft mt-4 border border-[var(--border)] p-3.5">' +
+              '<div class="text-sm font-bold text-[var(--ink)]">' + p.checkQ + '</div>' +
+              '<div class="mt-2.5 flex flex-wrap gap-2">' +
+                p.opts.map(function (o, oi) {
+                  return '<button type="button" data-popt="' + oi + '" class="khtn-cta-subtle min-h-[40px]">' + o + '</button>';
+                }).join('') +
+              '</div>' +
+              '<div class="p-fb hidden mt-2.5 text-base font-semibold"></div>' +
+            '</div>';
+
+          card.querySelector('.p-done-btn').addEventListener('click', function () {
+            if (window.SubjectProgress && window.SubjectProgress.togglePrinciple) {
+              window.SubjectProgress.togglePrinciple(p.id);
+              renderPrinciples();
+              updateRankDashboard();
+            }
+          });
+
+          var fb = card.querySelector('.p-fb');
+          card.querySelectorAll('[data-popt]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var chosen = Number(btn.getAttribute('data-popt'));
+              var ok = chosen === p.ans;
+              fb.classList.remove('hidden');
+              fb.style.color = ok ? 'var(--van-jade)' : 'var(--van-wrong)';
+              fb.textContent = (ok ? '✅ Chuẩn xác! ' : '💡 Gần đúng rồi: ') + p.explain;
+              if (ok && window.SubjectProgress && window.SubjectProgress.setPrincipleDone) {
+                window.SubjectProgress.setPrincipleDone(p.id, true);
+                card.querySelector('.p-done-btn').textContent = '✅ Đã thông';
+                var updated = window.SubjectProgress.getSummary().hk1Principles || 0;
+                if (ct) ct.textContent = 'Đã thông ' + Math.min(4, updated) + '/4 nguyên lý';
+                updateRankDashboard();
+              }
+            });
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
       /* =====================================================================
-       * DỮ LIỆU TAB 2A: THẺ LẬT BIỆN PHÁP TU TỪ & TIẾNG VIỆT + SO SÁNH NHANH
+       * CHẶNG 3: XƯỞNG SOI 5 BIỆN PHÁP TU TỪ + 10 THẺ LẬT + 4 CẶP DỄ NHẦM
        * ===================================================================== */
+      var RHETORIC_LAB = [
+        {
+          id: 'rl-sosanh',
+          device: 'So sánh',
+          source: 'Cô Tô (Nguyễn Tuân · SGK Tập 1, Bài 5)',
+          before: 'Mỗi viên cát bắn vào má vào gáy lúc này ',
+          phrase: 'buốt như một viên đạn mũi kim',
+          after: '.',
+          step1: 'So sánh (có từ so sánh "như") giữa hạt cát bay trong gió bão với "viên đạn mũi kim".',
+          step2: 'Gợi hình ảnh cơn bão biển dữ dội, từng hạt cát quất vào da thịt sắc nhọn, đau rát đến chân thực.',
+          step3: 'Gợi cảm xúc ngưỡng mộ trước sức quan sát tinh tế và bản lĩnh vững vàng của con người trên đảo.',
+          transfer: 'Đổi ngữ liệu: "Mặt hồ phẳng lặng như tấm gương khổng lồ" cũng dùng So sánh ngang bằng với từ "như".'
+        },
+        {
+          id: 'rl-nhanhoa',
+          device: 'Nhân hóa',
+          source: 'Bài học đường đời đầu tiên (Tô Hoài · SGK Tập 1, Bài 1)',
+          before: 'Chú Dế Mèn tự xưng tôi, ',
+          phrase: 'đi đứng oai vệ, trịnh trọng vuốt râu',
+          after: ' trước mặt Dế Choắt.',
+          step1: 'Nhân hóa qua từ ngữ vốn chỉ dáng điệu, thái độ con người ("oai vệ", "trịnh trọng").',
+          step2: 'Gợi hình ảnh chàng dế thanh niên khỏe mạnh nhưng kiêu căng, tự phụ như một người thật.',
+          step3: 'Làm thế giới loài vật sống động, gần gũi với tuổi thơ và chuẩn bị cho bài học trưởng thành sau này.',
+          transfer: 'Đổi ngữ liệu: "Ông Mặt Trời thức dậy rải nắng khắp sân trường" là Nhân hóa gọi và tả thiên nhiên như người.'
+        },
+        {
+          id: 'rl-andu',
+          device: 'Ẩn dụ (So sánh ngầm)',
+          source: 'Những cánh buồm (Hoàng Trung Thông · SGK Tập 1, Bài 2)',
+          before: 'Cha lại dắt con đi trên cát mịn / ',
+          phrase: 'Ánh nắng chảy đầy vai',
+          after: '.',
+          step1: 'Ẩn dụ chuyển đổi cảm giác ở động từ "chảy" (ánh nắng thị giác được cảm nhận như dòng chất lỏng xúc giác).',
+          step2: 'Gợi hình ảnh nắng sớm chan hòa, tràn đầy, mềm mại phủ lên đôi vai hai cha con bên bờ biển.',
+          step3: 'Thể hiện cảm xúc ấm áp, bình yên và tình cha con thiết tha, gắn bó.',
+          transfer: 'Đổi ngữ liệu: "Mặt trời của bắp thì nằm trên đồi / Mặt trời của mẹ em nằm trên lưng" ẩn dụ em bé là nguồn sáng của mẹ.'
+        },
+        {
+          id: 'rl-hoandu',
+          device: 'Hoán dụ (Quan hệ gần gũi)',
+          source: 'Chùm ca dao & Thực hành Tiếng Việt (SGK Tập 1, Bài 4)',
+          before: '',
+          phrase: 'Bàn tay ta làm nên tất cả',
+          after: ' / Có sức người sỏi đá cũng thành cơm.',
+          step1: 'Hoán dụ lấy bộ phận ("bàn tay") để gọi toàn thể (con người lao động cần cù).',
+          step2: 'Gợi hình ảnh đôi tay chăm chỉ, khéo léo trực tiếp tạo dựng cuộc sống ấm no.',
+          step3: 'Khẳng định niềm tự hào và tôn vinh sức mạnh sáng tạo bền bỉ của người lao động.',
+          transfer: 'Đổi ngữ liệu: "Cả lớp 6A03 reo hò cổ vũ" dùng vật chứa ("cả lớp") chỉ các học sinh bên trong -> Hoán dụ.'
+        },
+        {
+          id: 'rl-diepngu',
+          device: 'Điệp ngữ',
+          source: 'Mây và sóng (Ra-bin-đơ-ra-nát Ta-go · SGK Tập 1, Bài 2)',
+          before: 'Con là sóng và mẹ sẽ là bến bờ kì lạ, con ',
+          phrase: 'lăn, lăn, lăn mãi',
+          after: ' rồi sẽ cười vang vỡ tan vào lòng mẹ.',
+          step1: 'Điệp từ nối tiếp ("lăn, lăn, lăn") kết hợp hình ảnh ẩn dụ "sóng" và "bến bờ kì lạ".',
+          step2: 'Tạo nhịp điệu dồn dập, êm ái như những con sóng nhỏ nối đuôi nhau xô mãi vào bờ.',
+          step3: 'Nhấn mạnh niềm vui hồn nhiên vô tận và tình mẫu tử bao la, ấm áp của em bé bên mẹ.',
+          transfer: 'Đổi ngữ liệu: Lặp cấu trúc "Nhưng con biết có trò chơi thú vị hơn, mẹ ạ" cũng nhấn mạnh lòng gắn bó với mẹ.'
+        }
+      ];
+
+      function renderRhetoricInspector(id) {
+        var item = RHETORIC_LAB.filter(function (x) { return x.id === id; })[0] || RHETORIC_LAB[0];
+        var box = document.getElementById('rhetoricLabInspector');
+        if (!box) return;
+
+        box.innerHTML =
+          '<div class="text-sm font-bold text-[var(--sub-tieng-viet)]">KẾT QUẢ SOI CHUẨN BAREM 3 BƯỚC</div>' +
+          '<h3 class="mt-1 text-[20px] font-extrabold text-[var(--ink)]">' + item.device + '</h3>' +
+          '<div class="mt-0.5 text-sm khtn-muted">' + item.source + '</div>' +
+          '<div class="mt-4 space-y-3">' +
+            '<div class="khtn-lab-readout"><strong>Bước 1 · Gọi tên &amp; trích dẫn:</strong> ' + item.step1 + '</div>' +
+            '<div class="khtn-lab-readout"><strong>Bước 2 · Tác dụng gợi hình:</strong> ' + item.step2 + '</div>' +
+            '<div class="khtn-lab-readout"><strong>Bước 3 · Tác dụng gợi cảm:</strong> ' + item.step3 + '</div>' +
+          '</div>' +
+          '<div class="khtn-surface-soft mt-4 border border-[var(--border)] p-3.5">' +
+            '<div class="text-sm font-bold text-[var(--ink)]">🔄 Mở rộng ngoài SGK (Transfer Check)</div>' +
+            '<p class="mt-1 text-base khtn-muted">' + item.transfer + '</p>' +
+          '</div>' +
+          '<div class="mt-4">' +
+            '<button type="button" id="rhetoricTtsBtn" class="khtn-cta min-h-[44px]">🔊 Nghe phân tích 3 bước</button>' +
+          '</div>';
+
+        document.getElementById('rhetoricTtsBtn').addEventListener('click', function () {
+          startTTS(item.id, 'Phân tích ' + item.device, item.device + '. Bước 1: ' + item.step1 + ' Bước 2: ' + item.step2 + ' Bước 3: ' + item.step3);
+        });
+
+        document.querySelectorAll('#rhetoricLabStage [data-rlid]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-rlid') === item.id ? 'true' : 'false');
+        });
+      }
+
+      function renderRhetoricStage() {
+        var stage = document.getElementById('rhetoricLabStage');
+        if (!stage) return;
+        stage.innerHTML = '';
+        RHETORIC_LAB.forEach(function (item, idx) {
+          var row = document.createElement('div');
+          row.className = 'khtn-surface-soft border border-[var(--border)] p-4';
+          row.innerHTML =
+            '<div class="text-sm font-semibold khtn-muted">' + (idx + 1) + '. ' + item.source + '</div>' +
+            '<p class="mt-1.5 text-base leading-relaxed text-[var(--ink)]">“' +
+              item.before +
+              '<button type="button" class="van-phrase-btn" data-rlid="' + item.id + '" aria-pressed="' + (idx === 0 ? 'true' : 'false') + '">' +
+                item.phrase +
+              '</button>' +
+              item.after +
+            '”</p>';
+          row.querySelector('[data-rlid]').addEventListener('click', function () {
+            renderRhetoricInspector(item.id);
+          });
+          stage.appendChild(row);
+        });
+        renderRhetoricInspector(RHETORIC_LAB[0].id);
+      }
+
       var TV_CARDS = [
         {
           id: 'tv-sosanh',
@@ -922,7 +1430,7 @@
           group: 'cau',
           title: 'Mở rộng thành phần chính bằng cụm từ',
           short: 'Dùng Cụm danh từ, Cụm động từ, Cụm tính từ làm Chủ ngữ hoặc Vị ngữ.',
-          detail: 'Ví dụ: Thay vì "Em bé đi" -> "Một em gái nhỏ đầu trần, chân đi đất đang dò dẫm trong đêm tối." Tác dụng: Cung cấp thông tin cụ thể, chi tiết và giàu sức gợi hơn.',
+          detail: 'Ví dụ: Thay vì "Em bé đi" → "Một em gái nhỏ đầu trần, chân đi đất đang dò dẫm trong đêm tối." Tác dụng: Cung cấp thông tin cụ thể, chi tiết và giàu sức gợi hơn.',
           tts: 'Mở rộng chủ ngữ và vị ngữ bằng cụm danh từ, cụm động từ, cụm tính từ giúp câu văn miêu tả cụ thể, sinh động và giàu thông tin hơn.'
         },
         {
@@ -936,7 +1444,7 @@
         {
           id: 'tv-hanviet',
           group: 'tuloai',
-          title: 'Từ mượn và Yếu tố Hán Việt',
+          title: 'Từ mượn và 50 Yếu tố Hán Việt',
           short: 'Từ mượn có nguồn gốc từ tiếng Hán, Pháp, Anh (pô-xtơ, ra-đi-ô, cư dân, sinh thái...).',
           detail: 'Nhớ nhanh yếu tố Hán Việt lớp 6 (Phụ lục Tập 2): "nhân" (người: nhân loại, cá nhân), "sinh" (sống: sinh thái, sinh tồn), "quốc" (đất nước: Tổ quốc), "bảo" (giữ gìn: bảo vệ), "đồng" (cùng: cộng đồng).',
           tts: 'Tiếng Việt vay mượn nhiều từ Hán Việt như nhân loại, sinh thái, cộng đồng và từ gốc Ấn Âu như pô-xtơ để làm giàu vốn từ.'
@@ -948,11 +1456,17 @@
         if (!grid) return;
         grid.innerHTML = '';
 
+        document.querySelectorAll('[data-tv-filter]').forEach(function (b) {
+          var active = b.getAttribute('data-tv-filter') === filter;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.classList.toggle('is-active', active);
+        });
+
         TV_CARDS.filter(function (c) {
           return filter === 'all' || c.group === filter;
         }).forEach(function (card) {
           var el = document.createElement('div');
-          el.className = 'flip-card rounded-2xl p-5';
+          el.className = 'van-flip-card p-5';
           el.setAttribute('data-flipped', 'false');
           el.setAttribute('tabindex', '0');
           el.setAttribute('role', 'button');
@@ -960,12 +1474,12 @@
 
           el.innerHTML =
             '<div class="flex items-start justify-between gap-3">' +
-              '<h3 class="text-base font-bold text-[var(--ink)]">' + card.title + '</h3>' +
-              '<button type="button" class="tv-tts-btn btn-utility shrink-0 rounded-lg px-2.5 py-1 text-sm font-medium cursor-pointer" aria-label="Nghe đọc ' + card.title + '">🔊</button>' +
+              '<h3 class="text-base font-extrabold text-[var(--ink)]">' + card.title + '</h3>' +
+              '<button type="button" class="tv-tts-btn khtn-icon-btn shrink-0" aria-label="Nghe đọc ' + card.title + '">🔊</button>' +
             '</div>' +
-            '<p class="mt-2 max-w-[65ch] text-base text-muted">' + card.short + '</p>' +
+            '<p class="mt-2 max-w-[65ch] text-base khtn-muted">' + card.short + '</p>' +
             '<div class="tv-back hidden mt-3 border-t border-[var(--border)] pt-3 max-w-[65ch] text-base text-[var(--ink)]">' + card.detail + '</div>' +
-            '<div class="tv-cue mt-3 text-sm font-semibold text-accent">Bấm thẻ để xem ví dụ và mẹo phân biệt ↓</div>';
+            '<div class="tv-cue mt-3 text-sm font-bold text-[var(--accent)]">Bấm thẻ để xem ví dụ và mẹo phân biệt ↓</div>';
 
           function toggleCard() {
             var flipped = el.getAttribute('data-flipped') === 'true';
@@ -993,14 +1507,10 @@
 
       document.querySelectorAll('[data-tv-filter]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          document.querySelectorAll('[data-tv-filter]').forEach(function (b) {
-            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-          });
           renderTvCards(btn.getAttribute('data-tv-filter'));
         });
       });
 
-      // Mini so sánh nhanh 4 cặp dễ nhầm
       var QUICK_COMPARE = [
         {
           q: 'Câu 1: "Áo chàm đưa buổi phân li" (dùng trang phục chỉ người dân Việt Bắc) là biện pháp nào?',
@@ -1033,19 +1543,19 @@
         if (!box) return;
         box.innerHTML = '';
 
-        QUICK_COMPARE.forEach(function (item, idx) {
+        QUICK_COMPARE.forEach(function (item) {
           var row = document.createElement('div');
-          row.className = 'py-3.5 first:pt-0 last:pb-0';
+          row.className = 'py-4 first:pt-0 last:pb-0';
           row.innerHTML =
             '<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">' +
-              '<p class="max-w-[65ch] text-base font-medium text-[var(--ink)]">' + item.q + '</p>' +
+              '<p class="max-w-[65ch] text-base font-semibold text-[var(--ink)]">' + item.q + '</p>' +
               '<div class="flex shrink-0 gap-2">' +
                 item.opts.map(function (o, oi) {
-                  return '<button type="button" data-qci="' + oi + '" class="btn-utility rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer">' + o + '</button>';
+                  return '<button type="button" data-qci="' + oi + '" class="khtn-cta-subtle min-h-[44px]">' + o + '</button>';
                 }).join('') +
               '</div>' +
             '</div>' +
-            '<p class="qc-fb hidden mt-2 max-w-[65ch] text-sm font-medium"></p>';
+            '<div class="qc-fb hidden mt-2.5 max-w-[65ch] text-base font-semibold"></div>';
 
           var fb = row.querySelector('.qc-fb');
           row.querySelectorAll('[data-qci]').forEach(function (b) {
@@ -1053,8 +1563,8 @@
               var chosen = parseInt(b.getAttribute('data-qci'), 10);
               var ok = chosen === item.ans;
               fb.classList.remove('hidden');
-              fb.style.color = ok ? 'var(--jade)' : 'var(--wrong)';
-              fb.textContent = (ok ? 'Chính xác! ' : 'Chưa đúng. ') + item.explain;
+              fb.style.color = ok ? 'var(--van-jade)' : 'var(--van-wrong)';
+              fb.textContent = (ok ? '✅ Chính xác! ' : '💡 Chưa đúng: ') + item.explain;
             });
           });
 
@@ -1063,7 +1573,7 @@
       }
 
       /* =====================================================================
-       * DỮ LIỆU TAB 2B: KHUNG GHÉP DÀN Ý VIẾT ĐOẠN / BÀI VĂN LỚP 6
+       * CHẶNG 4: XƯỞNG GHÉP KHUNG DÀN Ý 6 KIỂU BÀI VIẾT LỚP 6
        * ===================================================================== */
       var ESSAY_OUTLINES = {
         trainghiem: {
@@ -1131,7 +1641,7 @@
           topic: 'Ví dụ đề bài: Thuật lại ngày hội đọc sách ở trường hoặc lễ hội Đền Gióng (SGK Bài 6)',
           checklist: [
             'Xác định rõ người kể đóng vai người chứng kiến hoặc tham gia trực tiếp.',
-            'Thuật lại sự kiện khách quan, chính xác theo trình tự thời gian (Chuẩn bị -> Diễn biến chính -> Kết thúc).',
+            'Thuật lại sự kiện khách quan, chính xác theo trình tự thời gian (Chuẩn bị → Diễn biến chính → Kết thúc).',
             'Kết hợp thông tin cụ thể (địa điểm, mốc giờ, hoạt động nổi bật) với đánh giá ý nghĩa sự kiện.'
           ],
           leads: {
@@ -1198,29 +1708,29 @@
 
         var checklistEl = document.getElementById('essayChecklist');
         checklistEl.innerHTML = data.checklist.map(function (c) {
-          return '<li>' + c + '</li>';
+          return '<li class="text-base khtn-muted">' + c + '</li>';
         }).join('');
 
         var leadSentence = data.leads[leadKey] || data.leads.tructiep;
         var bodyItems = data.body.map(function (b) {
-          return '<li class="text-base text-muted">' + b + '</li>';
+          return '<li class="text-base khtn-muted">' + b + '</li>';
         }).join('');
 
         document.getElementById('outlineContent').innerHTML =
           '<div>' +
-            '<div class="text-sm font-bold text-accent">1. Mở bài / Mở đoạn (Câu dẫn mẫu)</div>' +
+            '<div class="text-sm font-bold text-[var(--accent)]">1. Mở bài / Mở đoạn (Câu dẫn mẫu)</div>' +
             '<p class="mt-1.5 text-base italic text-[var(--ink)]">“' + leadSentence + '”</p>' +
           '</div>' +
           '<div class="border-t border-[var(--border)] pt-4">' +
-            '<div class="text-sm font-bold text-accent">2. Thân bài / Thân đoạn (Triển khai ý)</div>' +
+            '<div class="text-sm font-bold text-[var(--accent)]">2. Thân bài / Thân đoạn (Triển khai ý)</div>' +
             '<ul class="mt-2 list-disc space-y-1.5 pl-5">' + bodyItems + '</ul>' +
           '</div>' +
           '<div class="border-t border-[var(--border)] pt-4">' +
-            '<div class="text-sm font-bold text-accent">3. Kết bài / Kết đoạn</div>' +
-            '<p class="mt-1.5 text-base text-muted">' + data.ending + '</p>' +
+            '<div class="text-sm font-bold text-[var(--accent)]">3. Kết bài / Kết đoạn</div>' +
+            '<p class="mt-1.5 text-base khtn-muted">' + data.ending + '</p>' +
           '</div>' +
-          '<div class="surface-soft rounded-xl border border-[var(--border)] p-4">' +
-            '<div class="text-sm font-bold text-[var(--ink)]">Đoạn văn / Dẫn chứng mẫu ngắn</div>' +
+          '<div class="khtn-surface-soft border border-[var(--border)] p-4">' +
+            '<div class="text-sm font-bold text-[var(--ink)]">✨ Đoạn văn / Dẫn chứng mẫu ngắn</div>' +
             '<p class="mt-1.5 text-base text-[var(--ink)]">' + data.sample + '</p>' +
           '</div>';
 
@@ -1253,13 +1763,13 @@
       document.getElementById('leadStyleSelect').addEventListener('change', renderOutlineBuilder);
 
       /* =====================================================================
-       * DỮ LIỆU TAB 3: 6 BẪY HAY MẤT ĐIỂM & 16 FLASHCARD LẬT CÓ TTS
+       * CHẶNG 5: LỚP 3A — 6 BẪY & MA TRẬN THỂ LOẠI (CHE Ô) + 16 FLASHCARD
        * ===================================================================== */
       var TRAPS = [
         {
           title: 'Bẫy 1: Nhầm Ẩn dụ với Hoán dụ',
           wrong: 'Thấy gọi tên sự vật khác liền ghi vội là Ẩn dụ.',
-          right: 'Kiểm tra mối quan hệ: giống nhau về đặc điểm là Ẩn dụ (người cha mái tóc bạc -> mặt trời của bắp); đi liền, gần gũi nhau là Hoán dụ (bàn tay -> người lao động, cả lớp -> học sinh trong lớp).'
+          right: 'Kiểm tra mối quan hệ: giống nhau về đặc điểm là Ẩn dụ (người cha mái tóc bạc → mặt trời của bắp); đi liền, gần gũi nhau là Hoán dụ (bàn tay → người lao động, cả lớp → học sinh trong lớp).'
         },
         {
           title: 'Bẫy 2: Gọi tên biện pháp tu từ nhưng quên nêu tác dụng',
@@ -1274,7 +1784,7 @@
         {
           title: 'Bẫy 4: Nhầm Từ đồng âm với Từ đa nghĩa',
           wrong: 'Thấy viết giống nhau liền cho rằng đều là từ đồng âm.',
-          right: 'Hỏi xem hai nghĩa có chung điểm gốc nào không. "Chân bàn" và "chân người" cùng nâng đỡ ở dưới -> Đa nghĩa. "Đường ăn" và "con đường" không liên quan gì -> Đồng âm.'
+          right: 'Hỏi xem hai nghĩa có chung điểm gốc nào không. "Chân bàn" và "chân người" cùng nâng đỡ ở dưới → Đa nghĩa. "Đường ăn" và "con đường" không liên quan gì → Đồng âm.'
         },
         {
           title: 'Bẫy 5: Nhầm Truyền thuyết với Truyện cổ tích',
@@ -1288,27 +1798,59 @@
         }
       ];
 
-      function renderTraps() {
-        var box = document.getElementById('trapsList');
-        if (!box) return;
-        box.innerHTML = TRAPS.map(function (t) {
-          return (
-            '<div class="p-5">' +
-              '<h3 class="text-base font-bold text-[var(--ink)]">' + t.title + '</h3>' +
-              '<div class="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">' +
-                '<div class="rounded-xl p-3.5" style="background-color: var(--wrong-soft);">' +
-                  '<div class="text-sm font-bold" style="color: var(--wrong);">Hay nhầm</div>' +
-                  '<p class="mt-1 max-w-[65ch] text-base text-[var(--ink)]">' + t.wrong + '</p>' +
-                '</div>' +
-                '<div class="rounded-xl p-3.5" style="background-color: var(--jade-soft);">' +
-                  '<div class="text-sm font-bold" style="color: var(--jade);">Nhớ chuẩn</div>' +
-                  '<p class="mt-1 max-w-[65ch] text-base text-[var(--ink)]">' + t.right + '</p>' +
-                '</div>' +
-              '</div>' +
-            '</div>'
-          );
+      function renderTrapsTable() {
+        var tbody = document.getElementById('trapsTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = TRAPS.map(function (t) {
+          return '<tr>' +
+            '<td class="text-base font-bold text-[var(--ink)]">' + t.title + '</td>' +
+            '<td class="text-base" style="background-color: var(--van-wrong-soft); color: var(--ink);">' + t.wrong + '</td>' +
+            '<td class="khtn-mask-cell text-base text-[var(--ink)]" tabindex="0" title="Chạm để mở hoặc che ô">' + t.right + '</td>' +
+          '</tr>';
         }).join('');
+        tbody.querySelectorAll('.khtn-mask-cell').forEach(function (cell) {
+          cell.addEventListener('click', function () { cell.classList.toggle('is-revealed'); });
+        });
       }
+
+      var GENRE_MATRIX = [
+        { name: '📖 Truyện (Đồng thoại, Ngắn, Truyền thuyết, Cổ tích)', sign: 'Có cốt truyện, nhân vật, ngôi kể (ngôi 1 xưng tôi hoặc ngôi 3 giấu mình). Truyền thuyết gắn lịch sử; cổ tích kể số phận cá nhân.', works: 'Dế Mèn, Cô bé bán diêm, Gió lạnh đầu mùa, Thánh Gióng, Thạch Sanh.' },
+        { name: '🌸 Thơ (Tự sự–Miêu tả & Lục bát)', sign: 'Ngôn ngữ giàu vần nhịp, hình ảnh bộc lộ cảm xúc. Lục bát: cặp 6–8 tiếng, tiếng 6 dòng lục vần tiếng 6 dòng bát.', works: 'Mây và sóng, Chuyện cổ tích về loài người, Chùm ca dao quê hương, Chuyện cổ nước mình.' },
+        { name: '🧭 Kí & Du kí', sign: 'Ghi chép sự thực mắt thấy tai nghe theo hành trình chuyến đi, thường xưng tôi/chúng tôi, giàu dấu ấn tác giả.', works: 'Cô Tô (Nguyễn Tuân), Hang Én (Hà My), Cửu Long Giang ta ơi.' },
+        { name: '⚖️ Văn bản Nghị luận', sign: 'Thuyết phục người đọc bằng 3 yếu tố: Ý kiến rõ ràng + Lí lẽ chặt chẽ + Bằng chứng cụ thể.', works: 'Xem người ta kìa!, Hai loại khác biệt, Nghị luận từ cuốn sách.' },
+        { name: '🌍 Văn bản Thông tin & Đa phương thức', sign: 'Cung cấp tri thức khách quan; có Nhan đề, Sa-pô, Đề mục, triển khai theo thời gian hoặc nhân quả kèm sơ đồ/ảnh.', works: 'Ai ơi mồng 9 tháng 4, Trái Đất cái nôi sự sống, Các loài chung sống.' }
+      ];
+
+      function renderGenreMatrix() {
+        var tbody = document.getElementById('genreMatrixBody');
+        if (!tbody) return;
+        tbody.innerHTML = GENRE_MATRIX.map(function (g) {
+          return '<tr>' +
+            '<td class="text-base font-bold text-[var(--ink)]">' + g.name + '</td>' +
+            '<td class="khtn-mask-cell text-base text-[var(--ink)]" tabindex="0" title="Chạm để mở hoặc che ô">' + g.sign + '</td>' +
+            '<td class="khtn-mask-cell text-base khtn-muted" tabindex="0" title="Chạm để mở hoặc che ô">' + g.works + '</td>' +
+          '</tr>';
+        }).join('');
+        tbody.querySelectorAll('.khtn-mask-cell').forEach(function (cell) {
+          cell.addEventListener('click', function () { cell.classList.toggle('is-revealed'); });
+        });
+      }
+
+      document.getElementById('toggleTrapsMaskBtn').addEventListener('click', function (e) {
+        var wrap = document.getElementById('trapsTableWrap');
+        var active = wrap.classList.toggle('khtn-mask-active');
+        wrap.querySelectorAll('.khtn-mask-cell').forEach(function (c) { c.classList.remove('is-revealed'); });
+        e.currentTarget.setAttribute('aria-pressed', active ? 'true' : 'false');
+        e.currentTarget.textContent = active ? '👁️ Hiện lại toàn bộ cột Nhớ chuẩn' : '🙈 Bật chế độ Che ô tự kiểm tra';
+      });
+
+      document.getElementById('toggleGenreMaskBtn').addEventListener('click', function (e) {
+        var wrap = document.getElementById('genreMatrixWrap');
+        var active = wrap.classList.toggle('khtn-mask-active');
+        wrap.querySelectorAll('.khtn-mask-cell').forEach(function (c) { c.classList.remove('is-revealed'); });
+        e.currentTarget.setAttribute('aria-pressed', active ? 'true' : 'false');
+        e.currentTarget.textContent = active ? '👁️ Hiện lại toàn bộ Ma trận' : '🙈 Che cột Dấu hiệu & Tác phẩm';
+      });
 
       var FLASHCARDS = [
         { q: 'Truyện đồng thoại có đặc điểm nổi bật nào?', a: 'Sáng tác cho trẻ em; nhân vật thường là loài vật hoặc đồ vật được nhân hóa (vừa giữ đặc tính loài vật, vừa có tính cách con người).' },
@@ -1329,16 +1871,17 @@
         { q: 'Yếu tố Hán Việt "nhân", "sinh", "bảo", "cư" nghĩa là gì?', a: 'Nhân: người (nhân loại); Sinh: sống (sinh thái); Bảo: giữ gìn (bảo vệ); Cư: ở, sinh sống (cư dân, cư ngụ).' }
       ];
 
-      var seenFlashcards = {};
-
       function renderFlashcards() {
         var grid = document.getElementById('flashcardsGrid');
         if (!grid) return;
         grid.innerHTML = '';
 
+        var initCount = Object.keys(seenFlashcards).length;
+        document.getElementById('fcProgress').textContent = 'Đã lật ' + initCount + '/16 thẻ';
+
         FLASHCARDS.forEach(function (fc, idx) {
           var card = document.createElement('div');
-          card.className = 'flip-card flex min-h-[190px] flex-col justify-between rounded-2xl p-4';
+          card.className = 'van-flip-card flex min-h-[196px] flex-col justify-between p-4';
           card.setAttribute('data-flipped', 'false');
           card.setAttribute('tabindex', '0');
           card.setAttribute('role', 'button');
@@ -1346,13 +1889,13 @@
           card.innerHTML =
             '<div>' +
               '<div class="flex items-center justify-between gap-2">' +
-                '<span class="text-sm font-semibold text-muted tabular-nums">Thẻ ' + (idx + 1) + '/16</span>' +
-                '<button type="button" class="fc-tts-btn btn-utility rounded-lg px-2 py-1 text-sm cursor-pointer" aria-label="Nghe đọc thẻ ' + (idx + 1) + '">🔊</button>' +
+                '<span class="text-sm font-bold khtn-muted khtn-nums">Thẻ ' + (idx + 1) + '/16' + (seenFlashcards[idx] ? ' ✓' : '') + '</span>' +
+                '<button type="button" class="fc-tts-btn khtn-icon-btn" aria-label="Nghe đọc thẻ ' + (idx + 1) + '">🔊</button>' +
               '</div>' +
               '<p class="fc-front mt-3 text-base font-bold text-[var(--ink)]">' + fc.q + '</p>' +
               '<p class="fc-back hidden mt-3 text-base text-[var(--ink)]">' + fc.a + '</p>' +
             '</div>' +
-            '<div class="fc-hint mt-4 text-sm font-semibold text-accent">Chạm để lật đáp án</div>';
+            '<div class="fc-hint mt-4 text-sm font-bold text-[var(--accent)]">Chạm để lật đáp án</div>';
 
           function flip() {
             var flipped = card.getAttribute('data-flipped') === 'true';
@@ -1363,8 +1906,10 @@
 
             if (!flipped && !seenFlashcards[idx]) {
               seenFlashcards[idx] = true;
+              writeJson(STORAGE_FC, seenFlashcards);
               var count = Object.keys(seenFlashcards).length;
               document.getElementById('fcProgress').textContent = 'Đã lật ' + count + '/16 thẻ';
+              updateRankDashboard();
             }
           }
 
@@ -1385,13 +1930,14 @@
       }
 
       /* =====================================================================
-       * DỮ LIỆU TAB 4: 8 CÂU TỰ LUẬN ĐỌC HIỂU & CẢM THỤ ĂN ĐIỂM 9–10
+       * CHẶNG 6: LỚP 3B — 8 CÂU TỰ LUẬN (DANH SÁCH BAREM ↔ LẬT THẺ FLASHCARD)
        * ===================================================================== */
       var ESSAY_QUESTIONS = [
         {
           id: 'tl1',
           source: 'SGK Tập 1 · Bài 1 · Bài học đường đời đầu tiên (Tô Hoài)',
           question: 'Câu 1: Vì sao trước cái chết của Dế Choắt, Dế Mèn vừa thương xót vừa ân hận sâu sắc? Bài học đường đời đầu tiên mà Dế Mèn rút ra là gì?',
+          keywords: 'Vạ lây · Kiêu căng hống hách · Hung hăng bậy bạ mang vạ vào mình',
           hint: 'Nhớ lại nguyên nhân gây ra cái chết của Dế Choắt (trò trêu chị Cốc ngông cuồng của Dế Mèn) và lời trăn trối cuối cùng của Dế Choắt.',
           answer: [
             'Ý 1 (0,5 điểm): Dế Mèn thương xót vì Dế Choắt hiền lành, yếu ớt lại phải chịu vạ lây thay cho trò nghịch dại của mình.',
@@ -1403,6 +1949,7 @@
           id: 'tl2',
           source: 'SGK Tập 1 · Bài 2 · Mây và sóng (Ra-bin-đơ-ra-nát Ta-go)',
           question: 'Câu 2: Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu thơ: "Con là sóng và mẹ sẽ là bến bờ kì lạ, con lăn, lăn, lăn mãi rồi sẽ cười vang vỡ tan vào lòng mẹ."',
+          keywords: 'Ẩn dụ (sóng, bến bờ kì lạ) · Điệp từ (lăn) · Tình mẫu tử bao la',
           hint: 'Chú ý hai biện pháp kết hợp: ẩn dụ (sóng, bến bờ kì lạ) và điệp từ ("lăn, lăn, lăn"). Phân tích đủ gợi hình và gợi cảm.',
           answer: [
             'Ý 1 (0,5 điểm): Chỉ ra đúng biện pháp tu từ ẩn dụ ("sóng" chỉ em bé hồn nhiên, "bến bờ kì lạ" chỉ vòng tay bao dung của mẹ) và điệp từ ("lăn, lăn, lăn").',
@@ -1414,6 +1961,7 @@
           id: 'tl3',
           source: 'SGK Tập 1 · Bài 3 · Gió lạnh đầu mùa (Thạch Lam)',
           question: 'Câu 3: Hành động chị Lan và Sơn mang chiếc áo bông cũ của em Duyên tặng cho bé Hiên nói lên vẻ đẹp gì của hai chị em?',
+          keywords: 'Rét ngọt · Lòng trắc ẩn không toan tính · Tình người sưởi ấm mùa đông',
           hint: 'Đặt hành động đó vào hoàn cảnh ngày đầu mùa đông rét buốt và chi tiết chiếc áo là kỉ vật quý của mẹ.',
           answer: [
             'Ý 1 (0,5 điểm): Hoàn cảnh: Trời chuyển rét ngọt, bé Hiên nhà nghèo chỉ mặc manh áo rách tả tơi, đứng co ro bên cột quán.',
@@ -1425,6 +1973,7 @@
           id: 'tl4',
           source: 'SGK Tập 1 · Bài 4 · Chùm ca dao về quê hương đất nước',
           question: 'Câu 4: Phân tích vẻ đẹp thanh bình của cảnh sắc Hà Nội xưa trong bài ca dao: "Gió đưa cành trúc la đà / Tiếng chuông Trấn Võ, canh gà Thọ Xương. / Mịt mù khói tỏa ngàn sương / Nhịp chày Yên Thái, mặt gương Tây Hồ."',
+          keywords: 'Hình ảnh mặt gương Tây Hồ · Âm thanh Trấn Võ, Thọ Xương, Yên Thái · Tự hào Thăng Long',
           hint: 'Khai thác cả âm thanh (tiếng chuông, canh gà, nhịp chày), hình ảnh (cành trúc, sương khói, mặt gương Tây Hồ) và tình cảm tác giả dân gian.',
           answer: [
             'Ý 1 (0,5 điểm): Hình ảnh giàu chất thơ: cành trúc đung đưa dịu nhẹ, màn sương khói bảng lảng và mặt nước Hồ Tây trong phẳng như "mặt gương" (ẩn dụ).',
@@ -1436,6 +1985,7 @@
           id: 'tl5',
           source: 'SGK Tập 1 · Bài 5 · Cô Tô (Nguyễn Tuân)',
           question: 'Câu 5: Khi tả trận bão trên đảo Cô Tô, Nguyễn Tuân đã dùng loạt từ ngữ như "trận địa", "hỏa lực", "viên đạn mũi kim", "thay băng đạn". Cách dùng từ đó mang lại hiệu quả nghệ thuật gì?',
+          keywords: 'Từ ngữ quân sự · So sánh + Nhân hóa · Sức mạnh cơn bão & bản lĩnh con người',
           hint: 'Nhận xét trường từ vựng quân sự kết hợp biện pháp so sánh và nhân hóa để làm nổi bật sức mạnh dữ dội của thiên nhiên.',
           answer: [
             'Ý 1 (0,5 điểm): Tác giả sử dụng sáng tạo hệ thống từ ngữ quân sự kết hợp so sánh ("buốt như viên đạn mũi kim") và nhân hóa ("gió bão chờ", "thay băng đạn").',
@@ -1447,6 +1997,7 @@
           id: 'tl6',
           source: 'SGK Tập 2 · Bài 6 · Thánh Gióng',
           question: 'Câu 6: Chi tiết bà con làng xóm góp gạo nuôi chú bé Gióng lớn nhanh như thổi mang ý nghĩa biểu tượng sâu sắc nào?',
+          keywords: 'Con chung của nhân dân · Đoàn kết toàn dân · Sức mạnh cộng đồng',
           hint: 'Liên hệ đặc trưng thể loại truyền thuyết: người anh hùng luôn gắn bó và nhận sức mạnh từ cộng đồng.',
           answer: [
             'Ý 1 (0,75 điểm): Khẳng định Thánh Gióng không chỉ là con của một gia đình mà là đứa con chung của nhân dân, lớn lên từ cơm gạo và tình thương của cộng đồng.',
@@ -1458,6 +2009,7 @@
           id: 'tl7',
           source: 'SGK Tập 2 · Bài 7 · Thạch Sanh',
           question: 'Câu 7: Tiếng đàn thần của Thạch Sanh trong truyện cổ tích cùng tên đóng vai trò gì trong cốt truyện và thể hiện ước mơ nào của nhân dân?',
+          keywords: 'Gỡ nút thắt minh oan · Vũ khí hòa bình · Ước mơ công lí thiện thắng ác',
           hint: 'Nhớ 2 lần tiếng đàn vang lên: trong ngục tối (cứu công chúa, vạch mặt Lý Thông) và trước quân 18 nước chư hầu.',
           answer: [
             'Ý 1 (0,75 điểm): Về cốt truyện: Tiếng đàn là yếu tố kì ảo gỡ nút thắt, giúp công chúa khỏi câm, minh oan cho Thạch Sanh và vạch trần tội ác mẹ con Lý Thông.',
@@ -1469,6 +2021,7 @@
           id: 'tl8',
           source: 'Tài liệu NSHM · Phiếu 37 & 38 · Sợi dây thun & Những vết đinh còn mãi',
           question: 'Câu 8: Trong truyện "Những vết đinh còn mãi" (Phiếu 38 NSHM), hình ảnh "những lỗ đinh còn để lại trên hàng rào" tượng trưng cho điều gì? Em rút ra bài học ứng xử nào cho bản thân?',
+          keywords: 'Vết thương lòng do lời nói nóng giận · Khó lành hơn vết thương thể xác · Kiềm chế cảm xúc',
           hint: 'Liên hệ lời người cha giải thích cho cậu bé về lời nói trong cơn giận dữ và vết thương tinh thần.',
           answer: [
             'Ý 1 (0,75 điểm): Những chiếc đinh tượng trưng cho cơn nóng giận, còn các lỗ đinh để lại trên hàng rào tượng trưng cho những vết thương lòng khó lành do lời nói vô tình, gay gắt gây ra.',
@@ -1478,34 +2031,52 @@
         }
       ];
 
+      var essayFcIdx = 0;
+      var essayFcFlipped = false;
+
+      function updateEssayMasteryLine() {
+        var okCount = Object.keys(essayMastery).filter(function (k) { return essayMastery[k] === 'ok'; }).length;
+        var el = document.getElementById('essayMasteryLine');
+        if (el) el.textContent = 'Đã đánh dấu Trúng phóc: ' + okCount + '/8 câu tự luận';
+        updateRankDashboard();
+      }
+
       function renderEssayQuestions() {
         var list = document.getElementById('essayQuestionsList');
         if (!list) return;
         list.innerHTML = '';
 
         ESSAY_QUESTIONS.forEach(function (item) {
+          var status = essayMastery[item.id] || '';
           var card = document.createElement('article');
-          card.className = 'surface-card rounded-2xl p-6';
+          card.className = 'khtn-surface p-5 sm:p-6';
 
           var bullets = item.answer.map(function (line) {
             return '<li class="text-base text-[var(--ink)]">' + line + '</li>';
           }).join('');
 
           card.innerHTML =
-            '<div class="text-sm font-semibold text-accent">' + item.source + '</div>' +
-            '<h3 class="mt-1.5 max-w-[65ch] text-base font-bold text-[var(--ink)]">' + item.question + '</h3>' +
-            '<div class="mt-4 flex flex-wrap items-center gap-2.5">' +
-              '<button type="button" class="toggle-hint btn-utility rounded-xl px-3.5 py-2 text-sm font-semibold cursor-pointer">Xem gợi ý tư duy</button>' +
-              '<button type="button" class="toggle-ans btn-primary rounded-xl px-3.5 py-2 text-sm font-semibold cursor-pointer">Xem đáp án chấm ý</button>' +
-              '<button type="button" class="essay-tts btn-utility rounded-xl px-3.5 py-2 text-sm font-semibold cursor-pointer">🔊 Nghe đáp án</button>' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="text-sm font-bold text-[var(--accent)]">' + item.source + '</span>' +
+              (status === 'ok' ? '<span class="text-sm font-bold" style="color: var(--van-jade);">😎 Đã trúng phóc</span>' : (status === 'retry' ? '<span class="text-sm font-bold" style="color: var(--van-ochre);">😅 Cần luyện lại</span>' : '')) +
             '</div>' +
-            '<div class="hint-box hidden mt-4 rounded-xl p-4" style="background-color: var(--ochre-soft);">' +
-              '<div class="text-sm font-bold" style="color: var(--ochre);">Gợi ý hướng làm bài</div>' +
+            '<h3 class="mt-2 max-w-[65ch] text-base font-extrabold text-[var(--ink)]">' + item.question + '</h3>' +
+            '<div class="mt-4 flex flex-wrap items-center gap-2.5">' +
+              '<button type="button" class="toggle-hint khtn-cta-subtle min-h-[44px]">Xem gợi ý tư duy</button>' +
+              '<button type="button" class="toggle-ans khtn-cta min-h-[44px]">Xem đáp án chấm ý</button>' +
+              '<button type="button" class="essay-tts khtn-cta-subtle min-h-[44px]">🔊 Nghe đáp án</button>' +
+            '</div>' +
+            '<div class="hint-box hidden mt-4 rounded-xl p-4" style="background-color: var(--van-ochre-soft);">' +
+              '<div class="text-sm font-bold" style="color: var(--van-ochre);">Gợi ý hướng làm bài</div>' +
               '<p class="mt-1 max-w-[65ch] text-base text-[var(--ink)]">' + item.hint + '</p>' +
             '</div>' +
-            '<div class="ans-box hidden mt-4 rounded-xl border border-[var(--border)] p-4" style="background-color: var(--jade-soft);">' +
-              '<div class="text-sm font-bold" style="color: var(--jade);">Đáp án chấm ý ăn điểm 9 đến 10</div>' +
+            '<div class="ans-box hidden mt-4 rounded-xl border border-[var(--border)] p-4" style="background-color: var(--van-jade-soft);">' +
+              '<div class="text-sm font-bold" style="color: var(--van-jade);">Đáp án chấm ý ăn điểm 9 đến 10</div>' +
               '<ul class="mt-2 list-disc space-y-1.5 pl-5 max-w-[65ch]">' + bullets + '</ul>' +
+              '<div class="mt-4 flex flex-wrap gap-2 border-t border-[var(--border)] pt-3">' +
+                '<button type="button" class="rate-ok khtn-cta-subtle min-h-[44px]">😎 Trúng phóc</button>' +
+                '<button type="button" class="rate-retry khtn-cta-subtle min-h-[44px]">😅 Luyện lại</button>' +
+              '</div>' +
             '</div>';
 
           card.querySelector('.toggle-hint').addEventListener('click', function (e) {
@@ -1524,15 +2095,130 @@
             startTTS(item.id, 'Đáp án ' + item.id.toUpperCase(), item.question + ' Đáp án gợi ý: ' + item.answer.join(' '));
           });
 
+          card.querySelector('.rate-ok').addEventListener('click', function () {
+            essayMastery[item.id] = 'ok';
+            writeJson(STORAGE_ESSAY, essayMastery);
+            renderEssayQuestions();
+            renderEssayFlashcard();
+            updateEssayMasteryLine();
+          });
+
+          card.querySelector('.rate-retry').addEventListener('click', function () {
+            essayMastery[item.id] = 'retry';
+            writeJson(STORAGE_ESSAY, essayMastery);
+            renderEssayQuestions();
+            renderEssayFlashcard();
+            updateEssayMasteryLine();
+          });
+
           list.appendChild(card);
         });
       }
 
+      function renderEssayFlashcard() {
+        var stage = document.getElementById('essayFlashcardStage');
+        var counter = document.getElementById('essayFcCounter');
+        if (!stage) return;
+        var item = ESSAY_QUESTIONS[essayFcIdx];
+        if (counter) counter.textContent = 'Thẻ ' + (essayFcIdx + 1) + ' / ' + ESSAY_QUESTIONS.length;
+
+        var status = essayMastery[item.id] || '';
+        var bullets = item.answer.map(function (line) {
+          return '<li class="text-base text-[var(--ink)]">' + line + '</li>';
+        }).join('');
+
+        if (!essayFcFlipped) {
+          stage.innerHTML =
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="text-sm font-bold text-[var(--accent)]">' + item.source + '</span>' +
+              (status === 'ok' ? '<span class="text-sm font-bold" style="color: var(--van-jade);">😎 Đã thuộc</span>' : '') +
+            '</div>' +
+            '<h3 class="max-w-[65ch] text-lg font-extrabold text-[var(--ink)]">' + item.question + '</h3>' +
+            '<div class="khtn-surface-soft border border-[var(--border)] p-4">' +
+              '<div class="text-sm font-bold text-[var(--ink)]">⏱️ Tự nói nhẩm 3 ý chính trong 5 giây trước khi lật thẻ</div>' +
+              '<p class="mt-1 text-base khtn-muted">Gợi ý nhanh: ' + item.hint + '</p>' +
+            '</div>' +
+            '<div>' +
+              '<button type="button" id="flipEssayCardBtn" class="khtn-cta min-h-[44px]">🃏 Lật xem Từ khóa &amp; Barem chi tiết</button>' +
+            '</div>';
+          document.getElementById('flipEssayCardBtn').addEventListener('click', function () {
+            essayFcFlipped = true;
+            renderEssayFlashcard();
+          });
+        } else {
+          stage.innerHTML =
+            '<div class="text-sm font-bold text-[var(--van-jade)]">🔑 Từ khóa barem: ' + item.keywords + '</div>' +
+            '<ul class="list-disc space-y-2 pl-5 max-w-[65ch]">' + bullets + '</ul>' +
+            '<div class="flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-4">' +
+              '<button type="button" id="essayFcTtsBtn" class="khtn-cta-subtle min-h-[44px]">🔊 Nghe đáp án</button>' +
+              '<button type="button" id="essayFcOkBtn" class="khtn-cta min-h-[44px]">😎 Trúng phóc</button>' +
+              '<button type="button" id="essayFcRetryBtn" class="khtn-cta-subtle min-h-[44px]">😅 Luyện lại</button>' +
+              '<button type="button" id="essayFcBackBtn" class="khtn-cta-subtle min-h-[44px]">↺ Úp lại mặt câu hỏi</button>' +
+            '</div>';
+
+          document.getElementById('essayFcTtsBtn').addEventListener('click', function () {
+            startTTS('fc-' + item.id, 'Tự luận ' + (essayFcIdx + 1), item.question + ' Đáp án chuẩn: ' + item.answer.join(' '));
+          });
+          document.getElementById('essayFcOkBtn').addEventListener('click', function () {
+            essayMastery[item.id] = 'ok';
+            writeJson(STORAGE_ESSAY, essayMastery);
+            updateEssayMasteryLine();
+            renderEssayQuestions();
+            essayFcIdx = (essayFcIdx + 1) % ESSAY_QUESTIONS.length;
+            essayFcFlipped = false;
+            renderEssayFlashcard();
+          });
+          document.getElementById('essayFcRetryBtn').addEventListener('click', function () {
+            essayMastery[item.id] = 'retry';
+            writeJson(STORAGE_ESSAY, essayMastery);
+            updateEssayMasteryLine();
+            renderEssayQuestions();
+            essayFcIdx = (essayFcIdx + 1) % ESSAY_QUESTIONS.length;
+            essayFcFlipped = false;
+            renderEssayFlashcard();
+          });
+          document.getElementById('essayFcBackBtn').addEventListener('click', function () {
+            essayFcFlipped = false;
+            renderEssayFlashcard();
+          });
+        }
+      }
+
+      document.getElementById('essayModeListBtn').addEventListener('click', function () {
+        document.getElementById('essayModeListBtn').classList.add('is-active');
+        document.getElementById('essayModeListBtn').setAttribute('aria-selected', 'true');
+        document.getElementById('essayModeCardBtn').classList.remove('is-active');
+        document.getElementById('essayModeCardBtn').setAttribute('aria-selected', 'false');
+        document.getElementById('essayQuestionsList').classList.remove('hidden');
+        document.getElementById('essayFlashcardWrap').classList.add('hidden');
+      });
+
+      document.getElementById('essayModeCardBtn').addEventListener('click', function () {
+        document.getElementById('essayModeCardBtn').classList.add('is-active');
+        document.getElementById('essayModeCardBtn').setAttribute('aria-selected', 'true');
+        document.getElementById('essayModeListBtn').classList.remove('is-active');
+        document.getElementById('essayModeListBtn').setAttribute('aria-selected', 'false');
+        document.getElementById('essayQuestionsList').classList.add('hidden');
+        document.getElementById('essayFlashcardWrap').classList.remove('hidden');
+        renderEssayFlashcard();
+      });
+
+      document.getElementById('essayFcPrevBtn').addEventListener('click', function () {
+        essayFcIdx = (essayFcIdx - 1 + ESSAY_QUESTIONS.length) % ESSAY_QUESTIONS.length;
+        essayFcFlipped = false;
+        renderEssayFlashcard();
+      });
+
+      document.getElementById('essayFcNextBtn').addEventListener('click', function () {
+        essayFcIdx = (essayFcIdx + 1) % ESSAY_QUESTIONS.length;
+        essayFcFlipped = false;
+        renderEssayFlashcard();
+      });
+
       /* =====================================================================
-       * DỮ LIỆU TAB 5: ĐỀ THI THỬ 20 CÂU (10 TIẾNG VIỆT + 10 ĐỌC HIỂU)
+       * CHẶNG 7: ĐỀ THI THỬ 20 CÂU (THANG 10 + CHỈ LÀM LẠI CÂU SAI)
        * ===================================================================== */
       var QUIZ_QUESTIONS = [
-        // 10 câu Thực hành Tiếng Việt
         {
           id: 1,
           part: 'Phần I: Thực hành tiếng Việt',
@@ -1571,7 +2257,7 @@
           q: 'Câu 5: Trong câu "Bàn tay ta làm nên tất cả / Có sức người sỏi đá cũng thành cơm", từ "Bàn tay" sử dụng biện pháp tu từ nào?',
           opts: ['Hoán dụ (lấy bộ phận chỉ toàn thể)', 'So sánh', 'Nhân hóa', 'Ẩn dụ'],
           ans: 0,
-          explain: '"Bàn tay" là bộ phận cơ thể được dùng để chỉ toàn thể con người lao động (quan hệ tương cận bộ phận và toàn thể -> Hoán dụ).'
+          explain: '"Bàn tay" là bộ phận cơ thể được dùng để chỉ toàn thể con người lao động (quan hệ tương cận bộ phận và toàn thể → Hoán dụ).'
         },
         {
           id: 6,
@@ -1613,7 +2299,6 @@
           ans: 1,
           explain: '"Pô-xtơ" mượn từ tiếng Anh (poster), được giải thích trong Bài 10 SGK Tập 2. Ba từ còn lại là từ mượn gốc Hán (Hán Việt).'
         },
-        // 10 câu Đọc hiểu & Thể loại (có ngữ liệu ngắn)
         {
           id: 11,
           part: 'Phần II: Đọc hiểu & Thể loại',
@@ -1621,7 +2306,7 @@
           q: 'Câu 11: Bài thơ "Bé con của mẹ" được viết theo thể thơ nào?',
           opts: ['Thơ lục bát', 'Thơ năm chữ', 'Thơ bốn chữ', 'Thơ bảy chữ'],
           ans: 1,
-          explain: 'Mỗi dòng thơ đều gồm đúng 5 tiếng ("Này bé con của mẹ" -> 5 tiếng), thuộc thể thơ năm chữ.'
+          explain: 'Mỗi dòng thơ đều gồm đúng 5 tiếng ("Này bé con của mẹ" → 5 tiếng), thuộc thể thơ năm chữ.'
         },
         {
           id: 12,
@@ -1724,10 +2409,10 @@
 
         visibleQuestions.forEach(function (q) {
           var card = document.createElement('article');
-          card.className = 'surface-card rounded-2xl p-5 sm:p-6';
+          card.className = 'khtn-surface p-5 sm:p-6';
 
           var passageHtml = q.passage
-            ? '<div class="surface-soft mb-4 rounded-xl border border-[var(--border)] p-4 max-w-[65ch] text-base italic text-[var(--ink)]">' + q.passage + '</div>'
+            ? '<div class="khtn-surface-soft mb-4 border border-[var(--border)] p-4 max-w-[65ch] text-base italic text-[var(--ink)]">' + q.passage + '</div>'
             : '';
 
           var selected = userAnswers[q.id];
@@ -1743,8 +2428,8 @@
               '<button type="button" data-qid="' + q.id + '" data-oid="' + idx + '" ' +
                 'data-selected="' + (isSel ? 'true' : 'false') + '" ' +
                 (state ? 'data-state="' + state + '" ' : '') +
-                'class="quiz-opt flex w-full items-start gap-3 rounded-xl px-4 py-3 text-left text-base cursor-pointer">' +
-                '<span class="font-bold text-accent shrink-0">' + letter + '.</span>' +
+                'class="van-quiz-opt flex w-full items-start gap-3 rounded-xl px-4 py-3 text-left text-base cursor-pointer">' +
+                '<span class="font-bold text-[var(--accent)] shrink-0">' + letter + '.</span>' +
                 '<span class="text-[var(--ink)]">' + opt + '</span>' +
               '</button>'
             );
@@ -1753,29 +2438,29 @@
           var explainHtml = '';
           if (quizSubmitted) {
             var isRight = selected === q.ans;
-            var toneColor = isRight ? 'var(--jade)' : 'var(--wrong)';
-            var statusLabel = isRight ? 'Chính xác (+0,5 điểm)' : 'Chưa đúng (Đáp án đúng: ' + String.fromCharCode(65 + q.ans) + ')';
+            var toneColor = isRight ? 'var(--van-jade)' : 'var(--van-wrong)';
+            var statusLabel = isRight ? '✅ Chính xác (+0,5 điểm)' : '❌ Chưa đúng (Đáp án chuẩn: ' + String.fromCharCode(65 + q.ans) + ')';
             explainHtml =
               '<div class="mt-4 border-t border-[var(--border)] pt-3.5 max-w-[65ch]">' +
                 '<div class="text-sm font-bold" style="color: ' + toneColor + ';">' + statusLabel + '</div>' +
-                '<p class="mt-1 text-base text-muted">' + q.explain + '</p>' +
+                '<p class="mt-1 text-base khtn-muted">' + q.explain + '</p>' +
               '</div>';
           }
 
           card.innerHTML =
-            '<div class="text-sm font-semibold text-muted">' + q.part + '</div>' +
+            '<div class="text-sm font-bold khtn-muted">' + q.part + '</div>' +
             passageHtml +
-            '<h3 class="mt-1 max-w-[65ch] text-base font-bold text-[var(--ink)]">' + q.q + '</h3>' +
+            '<h3 class="mt-1.5 max-w-[65ch] text-base font-extrabold text-[var(--ink)]">' + q.q + '</h3>' +
             '<div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">' + optsHtml + '</div>' +
             explainHtml;
 
-          card.querySelectorAll('.quiz-opt').forEach(function (btn) {
+          card.querySelectorAll('.van-quiz-opt').forEach(function (btn) {
             btn.addEventListener('click', function () {
               if (quizSubmitted) return;
               var qid = parseInt(btn.getAttribute('data-qid'), 10);
               var oid = parseInt(btn.getAttribute('data-oid'), 10);
               userAnswers[qid] = oid;
-              card.querySelectorAll('.quiz-opt').forEach(function (b) {
+              card.querySelectorAll('.van-quiz-opt').forEach(function (b) {
                 b.setAttribute('data-selected', b === btn ? 'true' : 'false');
               });
               updateQuizStatus();
@@ -1794,35 +2479,41 @@
         var totalCorrect = 0;
         var wrongIds = [];
         QUIZ_QUESTIONS.forEach(function (q) {
-          if (userAnswers[q.id] === q.ans) {
-            totalCorrect += 1;
-          } else {
-            wrongIds.push(q.id);
-          }
+          if (userAnswers[q.id] === q.ans) totalCorrect += 1;
+          else wrongIds.push(q.id);
         });
 
-        var score = (totalCorrect * 0.5).toFixed(1);
+        var scoreVal = totalCorrect * 0.5;
+        var scoreStr = scoreVal.toFixed(1);
         var banner = document.getElementById('quizResultBanner');
         banner.classList.remove('hidden');
-        document.getElementById('quizScoreLine').textContent = score + ' / 10 điểm (' + totalCorrect + '/20 câu đúng)';
+        document.getElementById('quizScoreLine').textContent = scoreStr + ' / 10 điểm (' + totalCorrect + '/20 câu đúng)';
 
         var msg = '';
         if (totalCorrect === 20) {
-          msg = 'Xuất sắc! Em đã đạt trọn vẹn 10/10 điểm và nắm rất vững cả Tiếng Việt lẫn Đọc hiểu Ngữ văn 6.';
+          msg = 'Xuất sắc! Khải đạt trọn vẹn 10/10 điểm và nắm rất vững cả Tiếng Việt lẫn Đọc hiểu Ngữ văn 6.';
         } else if (totalCorrect >= 16) {
-          msg = 'Rất tốt! Em chỉ còn ' + wrongIds.length + ' câu cần củng cố. Bấm nút làm lại câu sai để chạm mốc 10 điểm ngay nhé.';
+          msg = 'Rất tốt! Khải chỉ còn ' + wrongIds.length + ' câu cần củng cố. Bấm nút làm lại câu sai để chạm mốc 10 điểm ngay nhé.';
         } else {
-          msg = 'Em đúng ' + totalCorrect + '/20 câu. Hãy đọc kĩ phần giải thích bên dưới rồi bấm Làm lại các câu sai để ghi nhớ chắc chắn hơn.';
+          msg = 'Khải đúng ' + totalCorrect + '/20 câu. Hãy đọc kĩ phần giải thích bên dưới rồi bấm Chỉ làm lại câu sai để ghi nhớ chắc chắn hơn.';
         }
         document.getElementById('quizFeedbackLine').textContent = msg;
 
         var retryBtn = document.getElementById('retryWrongBtn');
         if (wrongIds.length > 0) {
           retryBtn.classList.remove('hidden');
-          retryBtn.textContent = '🔁 Làm lại ' + wrongIds.length + ' câu sai';
+          retryBtn.textContent = '🔁 Chỉ làm lại ' + wrongIds.length + ' câu sai';
         } else {
           retryBtn.classList.add('hidden');
         }
+
+        if (window.SubjectProgress && window.SubjectProgress.saveExamScore) {
+          window.SubjectProgress.saveExamScore('van6', scoreVal);
+        }
+        if (window.SubjectAtlas && window.SubjectAtlas.refresh) {
+          window.SubjectAtlas.refresh();
+        }
+        updateRankDashboard();
 
         renderQuiz();
         banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1850,7 +2541,7 @@
         activeQuestionIds = QUIZ_QUESTIONS.map(function (q) { return q.id; });
         document.getElementById('quizResultBanner').classList.add('hidden');
         document.getElementById('showAllQuizBtn').classList.add('hidden');
-        document.getElementById('quizBottomHint').textContent = 'Hoàn thành các câu đang hiển thị rồi bấm Nộp bài để xem thang điểm 10 và giải thích.';
+        document.getElementById('quizBottomHint').textContent = 'Hoàn thành các câu đang hiển thị rồi bấm Chấm điểm ngay để xem thang điểm 10 và giải thích.';
         renderQuiz();
       }
 
@@ -1862,51 +2553,112 @@
       });
 
       /* =====================================================================
-       * ĐIỀU KHIỂN 5 TAB CHÍNH & HỖ TRỢ THAM SỐ URL (?tab=tab2&branch=tho)
+       * ĐIỀU TUYẾN ATLAS v3.3.2 (Single-Tree Vertical Nav ↔ Chặng Nội Dung)
        * ===================================================================== */
-      var tabButtons = document.querySelectorAll('[role="tab"][data-tab]');
-      var tabPanels = {
-        tab1: document.getElementById('panel-tab1'),
-        tab2: document.getElementById('panel-tab2'),
-        tab3: document.getElementById('panel-tab3'),
-        tab4: document.getElementById('panel-tab4'),
-        tab5: document.getElementById('panel-tab5')
+      var PANELS = {
+        'tong-quan': document.getElementById('panel-tong-quan'),
+        'so-do': document.getElementById('panel-so-do'),
+        'tieng-viet': document.getElementById('panel-tieng-viet'),
+        'dan-y': document.getElementById('panel-dan-y'),
+        'bay-fc': document.getElementById('panel-bay-fc'),
+        'tu-luan': document.getElementById('panel-tu-luan'),
+        'thi-thu': document.getElementById('panel-thi-thu')
       };
 
-      function switchTab(tabId) {
-        if (!tabPanels[tabId]) tabId = 'tab1';
-        tabButtons.forEach(function (btn) {
-          btn.setAttribute('aria-selected', btn.getAttribute('data-tab') === tabId ? 'true' : 'false');
+      function showPanel(panelKey, subjectAttr) {
+        if (!PANELS[panelKey]) panelKey = 'tong-quan';
+        Object.keys(PANELS).forEach(function (k) {
+          if (PANELS[k]) PANELS[k].classList.toggle('hidden', k !== panelKey);
         });
-        Object.keys(tabPanels).forEach(function (key) {
-          tabPanels[key].classList.toggle('hidden', key !== tabId);
-        });
+        document.body.setAttribute('data-subject', subjectAttr || 'van6');
       }
 
-      tabButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          switchTab(btn.getAttribute('data-tab'));
-        });
-      });
+      function applyAtlasRoute(rawHash) {
+        var h = (rawHash || '#tong-quan').toLowerCase();
+        if (h === '' || h === '#tong-quan') {
+          showPanel('tong-quan', 'van6');
+        } else if (h === '#so-do' || h === '#tab1' || h === '#tab-1') {
+          showPanel('so-do', 'doc-hieu');
+        } else if (h.indexOf('#nhanh-') === 0) {
+          var branchKey = h.replace('#nhanh-', '');
+          showPanel('so-do', 'doc-hieu');
+          if (MINDMAP_DATA[branchKey]) renderBranchDetail(branchKey);
+        } else if (h === '#tieng-viet' || h === '#tab2' || h === '#tab-2') {
+          showPanel('tieng-viet', 'tieng-viet');
+          renderTvCards('all');
+        } else if (h === '#tv-tutu') {
+          showPanel('tieng-viet', 'tieng-viet');
+          renderTvCards('tutu');
+        } else if (h === '#tv-tuloai') {
+          showPanel('tieng-viet', 'tieng-viet');
+          renderTvCards('tuloai');
+        } else if (h === '#tv-cau') {
+          showPanel('tieng-viet', 'tieng-viet');
+          renderTvCards('cau');
+        } else if (h === '#tv-bay') {
+          showPanel('bay-fc', 'tieng-viet');
+        } else if (h === '#dan-y') {
+          showPanel('dan-y', 'viet-noi');
+        } else if (h.indexOf('#dany-') === 0) {
+          var outlineKey = h.replace('#dany-', '');
+          showPanel('dan-y', 'viet-noi');
+          var sel = document.getElementById('essayTypeSelect');
+          if (sel && ESSAY_OUTLINES[outlineKey]) {
+            sel.value = outlineKey;
+            renderOutlineBuilder();
+          }
+        } else if (h === '#bay-fc' || h === '#tab3' || h === '#tab-3') {
+          showPanel('bay-fc', 'van6');
+        } else if (h === '#tu-luan' || h === '#tab4' || h === '#tab-4') {
+          showPanel('tu-luan', 'doc-hieu');
+        } else if (h === '#thi-thu' || h === '#tab5' || h === '#tab-5') {
+          showPanel('thi-thu', 'van6');
+        } else {
+          showPanel('tong-quan', 'van6');
+        }
+      }
 
-      // Khởi tạo toàn bộ giao diện
+      window.onAtlasRoute = function (targetHash) {
+        applyAtlasRoute(targetHash);
+      };
+
+      /* Khởi tạo toàn bộ thành phần tương tác */
+      updateBlitzHud();
       renderBranchDetail('truyen');
+      renderPrinciples();
+      renderRhetoricStage();
       renderTvCards('all');
       renderQuickCompare();
       renderOutlineBuilder();
-      renderTraps();
+      renderTrapsTable();
+      renderGenreMatrix();
       renderFlashcards();
       renderEssayQuestions();
+      renderEssayFlashcard();
+      updateEssayMasteryLine();
       renderQuiz();
+      updateRankDashboard();
 
-      // Đọc tham số URL nếu điều hướng từ index.html
+      /* Tương thích ngược URL cũ (?tab=tabX&branch=Y) + Hash hiện tại */
+      var initHash = window.location.hash || '';
       try {
         var params = new URLSearchParams(window.location.search);
-        var initTab = params.get('tab');
-        var initBranch = params.get('branch');
-        if (initTab && tabPanels[initTab]) switchTab(initTab);
-        if (initBranch && MINDMAP_DATA[initBranch]) renderBranchDetail(initBranch);
+        var qTab = params.get('tab');
+        var qBranch = params.get('branch');
+        if (!initHash && (qTab || qBranch)) {
+          if (qBranch && MINDMAP_DATA[qBranch]) initHash = '#nhanh-' + qBranch;
+          else if (qTab === 'tab1') initHash = '#so-do';
+          else if (qTab === 'tab2') initHash = '#tieng-viet';
+          else if (qTab === 'tab3') initHash = '#bay-fc';
+          else if (qTab === 'tab4') initHash = '#tu-luan';
+          else if (qTab === 'tab5') initHash = '#thi-thu';
+          if (initHash && history.replaceState) {
+            history.replaceState(null, '', window.location.pathname + initHash);
+          }
+        }
       } catch (e) {}
+
+      applyAtlasRoute(initHash || '#tong-quan');
     })();
   </script>
 </body>

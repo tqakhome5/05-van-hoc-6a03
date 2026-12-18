@@ -11,7 +11,7 @@
 # 2. Chặn thư mục ảnh trang gốc SGK
 pages/
 
-# 3. Chặn toàn bộ thư mục & file .md trích xuất nội dung SGK / sách nâng cao
+# 3. Chặn toàn bộ thư mục & file .md trích xuất nội dung SGK / sách nâng cao / kho đề cương nội bộ
 00-mo-dau/
 chuong-*/
 chu-de-*/
@@ -22,6 +22,8 @@ tap-*/
 nang-cao/
 noi-bo/
 phu-luc/
+*-on-tap-de-cuong/
+on-tap-de-cuong/
 
 # 4. Thư mục skill thử nghiệm cục bộ, checkpoint & file rác hệ thống
 .agents/

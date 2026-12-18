@@ -5,33 +5,40 @@
 
 ---
 
-## DANH MỤC SẢN PHẨM ĐẦU RA (DELIVERABLES REGISTRY)
+## DANH MỤC SẢN PHẨM ĐẦU RA (DELIVERABLES REGISTRY — Atlas v3.3.2)
 
 | STT | Chủ đề / Phân môn | Tên sản phẩm / Bài học | File nguồn | Trạng thái | Ghi chú |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| 1 | Hạ tầng | Cổng Học Tập Ngữ văn 6 | [index.html](index.html) | ✅ Sẵn sàng | 3 khu vực (Tập 1, Tập 2, 40 phiếu NSHM), lọc nhanh, Dark Mode & TTS |
-| 2 | Tổng ôn | Trung tâm Tổng quan & Ôn thi 10 điểm Ngữ văn 6 | [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | ✅ Sẵn sàng | 5 Tab: Mind Map SVG, Tiếng Việt & Dàn ý, 6 Bẫy & 16 Flashcard, 8 Tự luận, 20 câu Thi thử |
-| 3 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + Share) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `ngu_van_6_theme`, TTS `< 170` ký tự, `#ttsBar` |
-| 4 | Hạ tầng | Quy tắc Fast-Path & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ & xuất bản (3 cuốn) |
+| 1 | Hạ tầng | Cổng Học Tập Ngữ văn 6 (Atlas v3.3.2) | [index.html](index.html) | ✅ Sẵn sàng | Sidebar liền mạch 100vh kéo giãn, Mindmap Stage Desktop/Mobile, Học tiếp `SubjectProgress`, 3 khu vực SGK & 40 phiếu NSHM |
+| 2 | Tổng ôn | Trung tâm Tổng quan & Ôn thi 10 điểm Ngữ văn 6 | [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | ✅ Sẵn sàng | Điều hướng 1 trục Atlas v3.3.2 · 7 chặng: Cấp bậc 4 hạng + Phản xạ 60s (24 câu), Mindmap Stage + 4 Nguyên lý Transfer Check, Xưởng soi 5 Tu từ Split-Workbench + 10 thẻ TV, Xưởng ghép Dàn ý 6 kiểu bài, 6 Bẫy & Ma trận (Che ô) + 16 Flashcard, 8 Tự luận (Danh sách ↔ Thẻ lật), 20 câu Thi thử |
+| 3 | Hạ tầng | Hệ giao diện Warm Interactive Lab v3.3.2 | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | Sidebar liền mạch `#EAEFF4`/`#0A0F16`, Active Path Beacon `#C83E2B`/`#F87171`, bảng màu ấm văn chương WCAG AA, bảo vệ `h1/h2/h3.text-white`, Mindmap Stage & Split-Workbench |
+| 4 | Hạ tầng | Dữ liệu Cây Tri Thức & Chỉ mục SGK Ngữ văn 6 | [assets/atlas-data.js](assets/atlas-data.js) | ✅ Sẵn sàng | `currentSlug: 'ngu-van-6'`, `storagePrefix: 'van6'`, cụm Ôn thi (`core`) + 3 mạch cốt lõi (`subjects`), `lessonsIndex` đủ 10 bài SGK 2 tập & 40 phiếu NSHM |
+| 5 | Hạ tầng | Động cơ Cây Tri Thức Atlas v3.3.2 dùng chung | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Resizable Sidebar `256–390px` (nhớ `localStorage`), Breadcrumb 4 tầng, Bottom Pager, Mobile Node Bar, Smart Search `Ctrl+K` |
+| 6 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + `SubjectProgress`) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `ngu_van_6_theme`, TTS `< 170` ký tự, `#ttsBar`, `SubjectProgress` v3.1+ (dấu `✓`, điểm thi, nguyên lý, Học tiếp) |
+| 7 | Hạ tầng | Quy tắc Fast-Path & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ, chuẩn Atlas v3.3.2, 9 Luật Thép & bảo vệ bản quyền |
 
 ### CODE MAP (Định vị mã nguồn cho các file HTML tổng hợp > 500 dòng)
 
 | File HTML | Khu vực / Section | Khoảng dòng (`StartLine–EndLine`) | Ghi chú nhanh |
 | :--- | :--- | :---: | :--- |
-| [index.html](index.html) | Head, Theme Tokens & CSS (`:root`, `html.dark`) | `1–175` | Hệ màu văn học, font `Be Vietnam Pro`, `common.js` |
-| [index.html](index.html) | Header 1 dòng, Masthead & Nút Trung tâm Ôn thi | `176–328` | Bộ lọc 3 khu vực, SVG 5 nhánh thể loại |
-| [index.html](index.html) | Khu vực 1: SGK Tập 1 (Bài 1–5 & Ôn tập HK1) | `329–440` | 6 mục liên kết trực tiếp tới Trung tâm Ôn thi |
-| [index.html](index.html) | Khu vực 2: SGK Tập 2 (Bài 6–10 & Ôn tập HK2) | `441–552` | 6 mục bao gồm Phụ lục 50 yếu tố Hán Việt |
-| [index.html](index.html) | Khu vực 3: 40 phiếu NSHM & Script render accordion | `553–765` | 10 chuyên đề × 4 phiếu + bộ lọc khu vực |
-| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Head, Theme Tokens, CSS & Header + Thanh 5 Tab | `1–306` | Màu văn học Light/Dark, không dùng `transition-all` |
-| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Tab 1: Mind Map SVG 5 thể loại + Tiếng Việt & 4 Nguyên lý | `307–445` | SVG click được (`#mindMapSvg`) + bảng chi tiết |
-| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Tab 2: Thẻ lật Tiếng Việt & Khung ghép Dàn ý | `446–571` | Bộ lọc Tiếng Việt, so sánh nhanh, ghép Mở–Thân–Kết |
-| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Tab 3: 6 Bẫy hay mất điểm & 16 Flashcard | `572–611` | Bảng đối chiếu Hay nhầm ↔ Nhớ chuẩn + 16 thẻ lật |
-| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Tab 4: 8 Câu Tự luận đọc hiểu – cảm thụ | `612–629` | Khung danh sách 8 câu tự luận ăn điểm 9–10 |
-| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Tab 5: Đề thi thử 20 câu (Thang 10) & Footer | `630–715` | Banner kết quả, làm lại câu sai, nộp bài |
-| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | JS Data & Logic: Tab 1 (Mind Map) & Tab 2 (TV + Dàn ý) | `716–1255` | `MINDMAP_DATA`, `TV_CARDS`, `QUICK_COMPARE`, `ESSAY_OUTLINES` |
-| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | JS Data & Logic: Tab 3 (Bẫy + 16 FC) & Tab 4 (8 Tự luận) | `1256–1531` | `TRAPS`, `FLASHCARDS`, `ESSAY_QUESTIONS` + `startTTS` |
-| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | JS Data & Logic: Tab 5 (20 câu Thi thử) & URL Tab Sync | `1532–1913` | `QUIZ_QUESTIONS`, chấm điểm thang 10, làm lại câu sai |
+| [index.html](index.html) | Head, `theme-warm-lab.css`, Atlas scripts & Header 1 dòng | `1–87` | Nạp `common.js`, `atlas-data.js`, `atlas-nav.js` |
+| [index.html](index.html) | Mở đầu, Thẻ `▶️ Học tiếp` & Mindmap Stage Desktop/Mobile | `88–300` | `.khtn-resume-card` + `.khtn-mindmap-stage` SVG ngang/dọc |
+| [index.html](index.html) | 3 Mạch cốt lõi & Bộ lọc 3 khu vực (`Segmented Control`) | `301–369` | Đọc hiểu · Tiếng Việt · Viết & Nói–Nghe |
+| [index.html](index.html) | Khu vực 1: SGK Tập 1 (Bài 1–5 & Ôn tập HK1) | `370–475` | 6 mục gắn thẳng hash Atlas tới Trung tâm Ôn thi |
+| [index.html](index.html) | Khu vực 2: SGK Tập 2 (Bài 6–10 & Ôn tập HK2 + Hán Việt) | `476–581` | 6 mục gắn thẳng hash Atlas tới Trung tâm Ôn thi |
+| [index.html](index.html) | Khu vực 3: 40 phiếu NSHM & Script Tiến độ + Accordion | `582–826` | `renderLiveProgress`, `NSHM_GROUPS` (10 chuyên đề × 4 phiếu) |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Head, Header, Hộp Nguyên lý gốc & Thanh Cấp bậc 4 hạng | `1–144` | `.van-principle-box`, `.khtn-rank-card` (0–100%) |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Chặng 1 (`#tong-quan`): Đấu Phản xạ 60s Combo Streak 🔥 | `145–251` | `.khtn-blitz-box`, HUD sống, bảng câu sai, 6 lối đi nhanh |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Chặng 2 (`#so-do`): Mindmap Stage Split-Workbench & 4 Nguyên lý | `252–366` | `.khtn-lab-split` + `.khtn-mindmap-stage` + `#principlesGrid` |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Chặng 3 (`#tieng-viet`): Xưởng soi 5 Tu từ + 10 Thẻ TV + 4 Cặp dễ nhầm | `367–427` | Split-Workbench soi 3 bước + bộ lọc Tiếng Việt |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Chặng 4 (`#dan-y`): Xưởng ghép Dàn ý 6 kiểu bài (Split-Workbench) | `428–505` | Khung Mở–Thân–Kết + 🔊 TTS + Copy + Tiêu chí |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Chặng 5 (`#bay-fc`): 6 Bẫy & Ma trận thể loại (Che ô) + 16 Flashcard | `506–589` | `.khtn-mask-bar`, `.khtn-mask-cell`, `#flashcardsGrid` |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Chặng 6 (`#tu-luan`): 8 Câu Tự luận (Danh sách ↔ Lật thẻ) | `590–630` | Song song Danh sách barem & `.khtn-essay-fc-card` |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Chặng 7 (`#thi-thu`): Đề thi thử 20 câu (Thang 10) & Footer | `631–705` | Chấm tự động, `SubjectProgress.saveExamScore`, Làm lại câu sai |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | JS Data & Logic: Cấp bậc + Phản xạ 60s (24 câu) + Mindmap + Nguyên lý | `706–1250` | `updateRankDashboard`, `BLITZ_QUESTIONS`, `MINDMAP_DATA`, `CORE_PRINCIPLES` |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | JS Data & Logic: Xưởng Tu từ + 10 Thẻ TV + Xưởng Dàn ý | `1251–1765` | `RHETORIC_LAB`, `TV_CARDS`, `QUICK_COMPARE`, `ESSAY_OUTLINES` |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | JS Data & Logic: 6 Bẫy Che ô + 16 FC + 8 Tự luận 2 chế độ | `1766–2219` | `TRAPS`, `GENRE_MATRIX`, `FLASHCARDS`, `ESSAY_QUESTIONS` |
+| [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | JS Data & Logic: 20 câu Thi thử & Định tuyến `window.onAtlasRoute` | `2220–2665` | `QUIZ_QUESTIONS`, `applyAtlasRoute`, tương thích ngược `?tab=` |
 
 ---
 
