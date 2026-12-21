@@ -5,28 +5,31 @@
 
 ---
 
-## DANH MỤC SẢN PHẨM ĐẦU RA (DELIVERABLES REGISTRY — Atlas v3.3.2)
+## DANH MỤC SẢN PHẨM ĐẦU RA (DELIVERABLES REGISTRY — Chuẩn Vàng v4.2 · Đồng nhất Toán 6)
 
 | STT | Chủ đề / Phân môn | Tên sản phẩm / Bài học | File nguồn | Trạng thái | Ghi chú |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| 1 | Hạ tầng | Cổng Học Tập Ngữ văn 6 (Atlas v3.3.2) | [index.html](index.html) | ✅ Sẵn sàng | Sidebar liền mạch 100vh kéo giãn, Mindmap Stage Desktop/Mobile, Học tiếp `SubjectProgress`, 3 khu vực SGK & 40 phiếu NSHM |
-| 2 | Tổng ôn | Trung tâm Tổng quan & Ôn thi 10 điểm Ngữ văn 6 | [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | ✅ Sẵn sàng | Điều hướng 1 trục Atlas v3.3.2 · 7 chặng: Cấp bậc 4 hạng + Phản xạ 60s (24 câu), Mindmap Stage + 4 Nguyên lý Transfer Check, Xưởng soi 5 Tu từ Split-Workbench + 10 thẻ TV, Xưởng ghép Dàn ý 6 kiểu bài, 6 Bẫy & Ma trận (Che ô) + 16 Flashcard, 8 Tự luận (Danh sách ↔ Thẻ lật), 20 câu Thi thử |
-| 3 | Hạ tầng | Hệ giao diện Warm Interactive Lab v3.3.2 | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | Sidebar liền mạch `#EAEFF4`/`#0A0F16`, Active Path Beacon `#C83E2B`/`#F87171`, bảng màu ấm văn chương WCAG AA, bảo vệ `h1/h2/h3.text-white`, Mindmap Stage & Split-Workbench |
-| 4 | Hạ tầng | Dữ liệu Cây Tri Thức & Chỉ mục SGK Ngữ văn 6 | [assets/atlas-data.js](assets/atlas-data.js) | ✅ Sẵn sàng | `currentSlug: 'ngu-van-6'`, `storagePrefix: 'van6'`, cụm Ôn thi (`core`) + 3 mạch cốt lõi (`subjects`), `lessonsIndex` đủ 10 bài SGK 2 tập & 40 phiếu NSHM |
-| 5 | Hạ tầng | Động cơ Cây Tri Thức Atlas v3.3.2 dùng chung | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Resizable Sidebar `256–390px` (nhớ `localStorage`), Breadcrumb 4 tầng, Bottom Pager, Mobile Node Bar, Smart Search `Ctrl+K` |
-| 6 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + `SubjectProgress`) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `ngu_van_6_theme`, TTS `< 170` ký tự, `#ttsBar`, `SubjectProgress` v3.1+ (dấu `✓`, điểm thi, nguyên lý, Học tiếp) |
-| 7 | Hạ tầng | Quy tắc Fast-Path & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ, chuẩn Atlas v3.3.2, 9 Luật Thép & bảo vệ bản quyền |
+| 1 | Hạ tầng | Cổng Học Tập Ngữ văn 6 (Goldilocks v4.2) | [index.html](index.html) | ✅ Sẵn sàng | Nút `⚡ Chọn nhanh 40 Mục`, thẻ `▶️ Học tiếp`, 4 chỉ số sống, Mindmap SVG 5 thể loại / 10 Bài, Lưới Tập 1 (25⭐) & Tập 2 (25⭐), Băng 10 CĐ Nâng cao 9–10đ (40 chiêu NSHM) |
+| 2 | Tổng ôn | Trung tâm Tổng quan & Ôn thi 10 điểm Ngữ văn 6 | [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | ✅ Sẵn sàng | Nhánh `core` · 7 chặng: Cấp bậc 4 hạng + Phản xạ 60s (24 câu), Mindmap + 4 Nguyên lý, Xưởng 5 Tu từ + 10 thẻ TV, Xưởng Dàn ý 6 kiểu bài, 6 Bẫy (Che ô) + 16 FC, 8 Tự luận (Danh sách ↔ Thẻ lật), 20 câu Thi thử |
+| 3 | Tập 1 | Bài 1. Tôi và các bạn (Truyện đồng thoại) | [bai-01-toi-va-cac-ban.html](bai-01-toi-va-cac-ban.html) | ✅ Sẵn sàng | 4 Mục Ôn 5p (`b01-data.js`) · Lab Trục truyện đồng thoại & Từ ghép/láy · 4 chiêu Nâng cao Phiếu 01–04 (`adv/b01-adv.js`) · Quiz 5⭐ |
+| 4 | Tập 1 | Bài 2. Gõ cửa trái tim (Thơ tự sự–miêu tả) | [bai-02-go-cua-trai-tim.html](bai-02-go-cua-trai-tim.html) | ✅ Sẵn sàng | 4 Mục Ôn 5p (`b02-data.js`) · Lab Xưởng Ẩn dụ 2 tầng & Điệp ngữ · 4 chiêu Nâng cao Phiếu 05–08 (`adv/b02-adv.js`) · Quiz 5⭐ |
+| 5 | Tập 1 | Bài 3. Yêu thương và chia sẻ (Truyện ngắn) | [bai-03-yeu-thuong-va-chia-se.html](bai-03-yeu-thuong-va-chia-se.html) | ✅ Sẵn sàng | 4 Mục Ôn 5p (`b03-data.js`) · Lab Máy mở rộng Cụm từ (CDT/CĐT/CTT) · 4 chiêu Nâng cao Phiếu 09–12 (`adv/b03-adv.js`) · Quiz 5⭐ |
+| 6 | Tập 1 | Bài 4. Quê hương yêu dấu (Thơ lục bát) | [bai-04-que-huong-yeu-dau.html](bai-04-que-huong-yeu-dau.html) | ✅ Sẵn sàng | 4 Mục Ôn 5p (`b04-data.js`) · Lab Kiểm định Luật Lục bát (6–8) & Hoán dụ · 4 chiêu Nâng cao Phiếu 13–16 (`adv/b04-adv.js`) · Quiz 5⭐ |
+| 7 | Tập 1 | Bài 5. Những nẻo đường xứ sở (Kí & Du kí) | [bai-05-nhung-neo-duong-xu-so.html](bai-05-nhung-neo-duong-xu-so.html) | ✅ Sẵn sàng | 4 Mục Ôn 5p (`b05-data.js`) · Lab Bản đồ Du kí & 4 công dụng Ngoặc kép · 4 chiêu Nâng cao Phiếu 17–20 (`adv/b05-adv.js`) · Quiz 5⭐ |
+| 8 | Tập 2 | Bài 6. Chuyện kể về những người anh hùng (Truyền thuyết) | [bai-06-chuyen-ke-ve-nhung-nguoi-anh-hung.html](bai-06-chuyen-ke-ve-nhung-nguoi-anh-hung.html) | ✅ Sẵn sàng | 4 Mục Ôn 5p (`b06-data.js`) · Lab Trục 3 chặng Truyền thuyết & Dấu chấm phẩy · 4 chiêu Nâng cao Phiếu 21–24 (`adv/b06-adv.js`) · Quiz 5⭐ |
+| 9 | Tập 2 | Bài 7. Thế giới cổ tích (Truyện cổ tích) | [bai-07-the-gioi-co-tich.html](bai-07-the-gioi-co-tich.html) | ✅ Sẵn sàng | 4 Mục Ôn 5p (`b07-data.js`) · Lab Cán cân Nhân–Quả & Đóng vai Ngôi 1 · 4 chiêu Nâng cao Phiếu 25–28 (`adv/b07-adv.js`) · Quiz 5⭐ |
+| 10 | Tập 2 | Bài 8. Khác biệt và gần gũi (Văn bản nghị luận) | [bai-08-khac-biet-va-gan-gui.html](bai-08-khac-biet-va-gan-gui.html) | ✅ Sẵn sàng | 4 Mục Ôn 5p (`b08-data.js`) · Lab Tháp Nghị luận 3 tầng & Đảo Trạng ngữ · 4 chiêu Nâng cao Phiếu 29–32 (`adv/b08-adv.js`) · Quiz 5⭐ |
+| 11 | Tập 2 | Bài 9. Trái Đất – ngôi nhà chung (Văn bản thông tin) | [bai-09-trai-dat-ngoi-nha-chung.html](bai-09-trai-dat-ngoi-nha-chung.html) | ✅ Sẵn sàng | 4 Mục Ôn 5p (`b09-data.js`) · Lab Giải phẫu Đa phương thức & Chuỗi Nhân–Quả · 4 chiêu Nâng cao Phiếu 33–36 (`adv/b09-adv.js`) · Quiz 5⭐ |
+| 12 | Tập 2 | Bài 10. Cuốn sách tôi yêu (Dự án sách & Tổng ôn) | [bai-10-cuon-sach-toi-yeu.html](bai-10-cuon-sach-toi-yeu.html) | ✅ Sẵn sàng | 4 Mục Ôn 5p (`b10-data.js`) · Lab Xưởng Pô-xtơ Sách & La bàn 5 thể loại · 4 chiêu Nâng cao Phiếu 37–40 (`adv/b10-adv.js`) · Quiz 5⭐ |
+| 13 | Hạ tầng | Động cơ Chương v4.2 + Dữ liệu 10 Bài & 10 CĐ Nâng cao | [assets/chapter-engine.js](assets/chapter-engine.js) | ✅ Sẵn sàng | `chapter-engine.js` v4.2 + `assets/data/b01..b10-data.js` (40 Mục Ôn 5p) + `assets/data/adv/b01..b10-adv.js` (40 chiêu 9–10đ NSHM) |
+| 14 | Hạ tầng | Hệ giao diện Warm Interactive Lab v4.2 (Ngữ văn) | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | Chuẩn v4.2 (ChapterEngine, Picker Modal, Nâng cao) + bảo lưu 100% biến `--van-*`, `--mm-truyen..tt-*` & class riêng của `van-tong-quan-on-thi.html` |
+| 15 | Hạ tầng | Cây Tri Thức & Động cơ Atlas v4.2 + `common.js` | [assets/atlas-data.js](assets/atlas-data.js) | ✅ Sẵn sàng | `atlas-data.js` (3 Nhánh Sống: Ôn thi 10đ · Tập 1/Tập 2 · Nâng cao 10 CĐ · 40 Mục `lessonsIndex`), `atlas-nav.js` v4.2 (Quick Picker), `common.js` (`ngu_van_6_theme`) |
+| 16 | Hạ tầng | Quy tắc Fast-Path & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ, chuẩn v4.2 đồng nhất Toán 6, 9 Luật Thép & bảo vệ bản quyền |
 
 ### CODE MAP (Định vị mã nguồn cho các file HTML tổng hợp > 500 dòng)
 
 | File HTML | Khu vực / Section | Khoảng dòng (`StartLine–EndLine`) | Ghi chú nhanh |
 | :--- | :--- | :---: | :--- |
-| [index.html](index.html) | Head, `theme-warm-lab.css`, Atlas scripts & Header 1 dòng | `1–87` | Nạp `common.js`, `atlas-data.js`, `atlas-nav.js` |
-| [index.html](index.html) | Mở đầu, Thẻ `▶️ Học tiếp` & Mindmap Stage Desktop/Mobile | `88–300` | `.khtn-resume-card` + `.khtn-mindmap-stage` SVG ngang/dọc |
-| [index.html](index.html) | 3 Mạch cốt lõi & Bộ lọc 3 khu vực (`Segmented Control`) | `301–369` | Đọc hiểu · Tiếng Việt · Viết & Nói–Nghe |
-| [index.html](index.html) | Khu vực 1: SGK Tập 1 (Bài 1–5 & Ôn tập HK1) | `370–475` | 6 mục gắn thẳng hash Atlas tới Trung tâm Ôn thi |
-| [index.html](index.html) | Khu vực 2: SGK Tập 2 (Bài 6–10 & Ôn tập HK2 + Hán Việt) | `476–581` | 6 mục gắn thẳng hash Atlas tới Trung tâm Ôn thi |
-| [index.html](index.html) | Khu vực 3: 40 phiếu NSHM & Script Tiến độ + Accordion | `582–826` | `renderLiveProgress`, `NSHM_GROUPS` (10 chuyên đề × 4 phiếu) |
 | [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Head, Header, Hộp Nguyên lý gốc & Thanh Cấp bậc 4 hạng | `1–144` | `.van-principle-box`, `.khtn-rank-card` (0–100%) |
 | [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Chặng 1 (`#tong-quan`): Đấu Phản xạ 60s Combo Streak 🔥 | `145–251` | `.khtn-blitz-box`, HUD sống, bảng câu sai, 6 lối đi nhanh |
 | [van-tong-quan-on-thi.html](van-tong-quan-on-thi.html) | Chặng 2 (`#so-do`): Mindmap Stage Split-Workbench & 4 Nguyên lý | `252–366` | `.khtn-lab-split` + `.khtn-mindmap-stage` + `#principlesGrid` |

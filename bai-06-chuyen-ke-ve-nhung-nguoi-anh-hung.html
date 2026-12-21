@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="ngu_van_6_theme" />
+  <title>Bài 6 · Chuyện kể về những người anh hùng · Ngữ văn 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <style>
+    .b6-stage { cursor: pointer; transition: opacity 150ms var(--ease-out); }
+    .b6-stage:hover { opacity: 0.92; }
+    .b6-semi-mark { padding: 0.08rem 0.45rem; border-radius: 8px; font-weight: 800; border: 1.5px solid var(--page-accent); background-color: var(--page-accent-soft); color: var(--page-accent); }
+    .b6-clause { padding: 0.08rem 0.35rem; border-radius: 6px; background-color: var(--surface); border: 1px solid var(--border); }
+    .b6-pill { min-height: 44px; padding: 0.45rem 0.85rem; border-radius: 10px; border: 1.5px solid var(--border); background-color: var(--surface); color: var(--ink); font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+    .b6-pill:hover { border-color: var(--page-accent); }
+    .b6-pill.is-active { background-color: var(--page-accent); border-color: var(--page-accent); color: #FFFFFF; }
+    html.dark .b6-pill.is-active { color: #0E151E; }
+  </style>
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/b06-data.js"></script>
+  <script src="assets/data/adv/b06-adv.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="tap-2">
+  <header class="khtn-header">
+    <div class="khtn-header-inner mx-auto max-w-6xl px-4 sm:px-6">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">📖</span>
+        <span class="text-base font-extrabold tracking-tight">Ngữ văn 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép đường dẫn bài học"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 sm:px-6 pt-5 pb-16 space-y-6">
+    <section class="khtn-surface p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4" style="border-top: 3px solid var(--page-accent);">
+      <div class="space-y-1.5 min-w-0">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">📗 Tập 2 · Bài 6 · SGK tr. 4–23 · Nguyên lý Truyền thuyết &amp; Dấu chấm phẩy (;)</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Bài 6. Chuyện kể về những người anh hùng</h1>
+        <p class="text-base khtn-muted">Giải mã Thánh Gióng, Sơn Tinh – Thuỷ Tinh, Hội Gióng, Bánh chưng – bánh giầy; làm chủ dấu chấm phẩy (;), từ Hán Việt và bài Thuyết minh sự kiện 9–10đ.</p>
+      </div>
+      <div class="shrink-0">
+        <span id="chStarStatus" class="inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-extrabold khtn-nums" style="background-color: var(--page-accent-soft); color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+      </div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-5"><div id="chTheoryMount" class="space-y-5"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-6">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 Xưởng Tương Tác Bài 6 · Adaptive Dual-Axis</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Trục 3 Chặng Truyền Thuyết &amp; Máy Soi Dấu Chấm Phẩy (;)</h2>
+        <p class="text-base khtn-muted">Chọn từng truyền thuyết và bấm trực tiếp vào 3 chặng trên sơ đồ SVG để soi Lõi lịch sử – Hào quang kì ảo – Dấu tích hôm nay; sau đó thử Máy soi Dấu chấm phẩy (;) bên dưới.</p>
+      </div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-surface p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold" style="color: var(--page-accent);">🏛️ Sơ đồ 3 Chặng Tuyến Tính (Chạm từng chặng)</span>
+            <span id="b6LegendBadge" class="text-sm font-bold khtn-muted">Thánh Gióng · Chặng 1</span>
+          </div>
+          <div class="khtn-svg-canvas p-2">
+            <svg id="b6LegendSvg" viewBox="0 0 420 265" width="100%" role="img" aria-label="Sơ đồ tương tác 3 chặng truyền thuyết Thân thế, Chiến công và Dấu tích">
+              <rect x="6" y="6" width="408" height="253" rx="16" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <text id="svgLegendTitle" x="210" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="var(--page-accent)">THÁNH GIÓNG · ANH HÙNG ĐÁNH GIẶC</text>
+              <line x1="80" y1="108" x2="340" y2="108" stroke="var(--border-strong)" stroke-width="3" stroke-dasharray="6 4"/>
+              <g id="stage-0" class="b6-stage" data-stage="0" tabindex="0" role="button" aria-label="Chặng 1 Thân thế và thử thách">
+                <rect id="box-0" x="20" y="54" width="116" height="106" rx="14" fill="var(--van-indigo-soft)" stroke="var(--van-indigo)" stroke-width="3"/>
+                <circle cx="78" cy="76" r="14" fill="var(--van-indigo)"/>
+                <text x="78" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="var(--surface)">1</text>
+                <text x="78" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="var(--van-indigo)">THÂN THẾ</text>
+                <text id="svgS0a" x="78" y="128" text-anchor="middle" font-size="10.5" fill="var(--ink)">Ướm vết chân to</text>
+                <text id="svgS0b" x="78" y="144" text-anchor="middle" font-size="10" fill="var(--muted)">3 tuổi đòi đánh giặc</text>
+              </g>
+              <g id="stage-1" class="b6-stage" data-stage="1" tabindex="0" role="button" aria-label="Chặng 2 Chiến công phi thường">
+                <rect id="box-1" x="152" y="54" width="116" height="106" rx="14" fill="var(--surface)" stroke="var(--van-ochre)" stroke-width="1.8"/>
+                <circle cx="210" cy="76" r="14" fill="var(--van-ochre)"/>
+                <text x="210" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="var(--surface)">2</text>
+                <text x="210" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="var(--van-ochre)">CHIẾN CÔNG</text>
+                <text id="svgS1a" x="210" y="128" text-anchor="middle" font-size="10.5" fill="var(--ink)">Góp gạo lớn bổng</text>
+                <text id="svgS1b" x="210" y="144" text-anchor="middle" font-size="10" fill="var(--muted)">Roi sắt &amp; tre ngà</text>
+              </g>
+              <g id="stage-2" class="b6-stage" data-stage="2" tabindex="0" role="button" aria-label="Chặng 3 Kết cục và dấu tích">
+                <rect id="box-2" x="284" y="54" width="116" height="106" rx="14" fill="var(--surface)" stroke="var(--van-jade)" stroke-width="1.8"/>
+                <circle cx="342" cy="76" r="14" fill="var(--van-jade)"/>
+                <text x="342" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="var(--surface)">3</text>
+                <text x="342" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="var(--van-jade)">DẤU TÍCH</text>
+                <text id="svgS2a" x="342" y="128" text-anchor="middle" font-size="10.5" fill="var(--ink)">Bay trời núi Sóc</text>
+                <text id="svgS2b" x="342" y="144" text-anchor="middle" font-size="10" fill="var(--muted)">Hội Gióng · Tre vàng</text>
+              </g>
+              <rect x="20" y="176" width="380" height="68" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.4"/>
+              <text x="34" y="198" font-size="11" font-weight="800" fill="var(--page-accent)">DẤU TÍCH LỊCH SỬ – VĂN HOÁ CÒN ĐẾN HÔM NAY:</text>
+              <text id="svgTrace1" x="34" y="218" font-size="11" font-weight="700" fill="var(--ink)">Đền Phù Đổng · Hội Gióng mồng 9/4 · Bụi tre đằng ngà Gia Bình</text>
+              <text id="svgTrace2" x="34" y="234" font-size="10.5" fill="var(--muted)">Lõi sự thật: Tinh thần toàn dân đoàn kết chống giặc ngoại xâm thời Văn Lang</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="khtn-surface p-5 space-y-4">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn truyền thuyết để phân tích">
+            <button type="button" class="b6-pill is-active" data-legend="giong">🐎 Thánh Gióng</button>
+            <button type="button" class="b6-pill" data-legend="sontinh">⛰️ Sơn Tinh – Thuỷ Tinh</button>
+            <button type="button" class="b6-pill" data-legend="banhchung">🟩 Bánh chưng, bánh giầy</button>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn chặng cốt truyện">
+            <button type="button" class="b6-pill is-active" data-stage-btn="0">1. Thân thế</button>
+            <button type="button" class="b6-pill" data-stage-btn="1">2. Chiến công</button>
+            <button type="button" class="b6-pill" data-stage-btn="2">3. Dấu tích</button>
+          </div>
+          <div id="b6LegendReadout" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="khtn-surface p-5 sm:p-6 space-y-4" style="border-top: 2.5px solid var(--page-accent);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🔎 Máy Soi Tương Tác · Ranh Giới Vế Của Dấu Chấm Phẩy (;)</div>
+            <h3 class="text-lg sm:text-xl font-extrabold">Bấm từng mẫu câu để tách khung từng vế và xem vì sao cần dấu chấm phẩy</h3>
+          </div>
+          <span class="text-sm font-bold khtn-muted">Vách ngăn lớn (;) vs Vách ngăn nhỏ (,)</span>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn mẫu câu soi dấu chấm phẩy">
+          <button type="button" class="b6-pill is-active" data-semi="list">1. Chuỗi liệt kê lễ hội</button>
+          <button type="button" class="b6-pill" data-semi="clause">2. Hai vế tài năng đối xứng</button>
+          <button type="button" class="b6-pill" data-semi="school">3. Liệt kê hoạt động lớp 6A03</button>
+        </div>
+        <div id="b6SemiReadout" class="khtn-surface-soft p-4 sm:p-5 rounded-2xl space-y-2.5"></div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-5"><div id="chEssayMount" class="space-y-5"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+
+    <footer class="pt-4 border-t khtn-divider flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="khtn-cta-subtle min-h-[44px]">🏠 Về Bản đồ tổng Ngữ văn 6</a>
+      <a href="bai-07-the-gioi-co-tich.html" class="khtn-cta min-h-[44px]">Sang Bài 7 · Thế giới cổ tích →</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var LEGENDS = {
+        giong: {
+          name: 'Thánh Gióng', svgTitle: 'THÁNH GIÓNG · ANH HÙNG ĐÁNH GIẶC',
+          trace1: 'Đền Phù Đổng · Hội Gióng mồng 9/4 · Bụi tre đằng ngà Gia Bình',
+          trace2: 'Lõi lịch sử: Toàn dân đoàn kết chống giặc ngoại xâm thời Hùng Vương',
+          sSvg: [['Ướm vết chân to', '3 tuổi đòi đánh giặc'], ['Góp gạo lớn bổng', 'Roi sắt & tre ngà'], ['Bay trời núi Sóc', 'Hội Gióng · Tre vàng']],
+          stages: [
+            { title: 'Chặng 1 · Thân thế kì lạ & Tiếng nói yêu nước', core: 'Con nhà nghèo phúc đức làng Phù Đổng; mẹ ướm vết chân lạ sinh ra; 3 tuổi chẳng cười nói nhưng nghe giặc Ân liền cất tiếng đòi ngựa sắt, áo giáp sắt, roi sắt.', magic: 'Ướm vết chân kì lạ, cất tiếng nói đĩnh đạc lúc 3 tuổi — khẳng định lòng yêu nước tiềm ẩn bùng lên khi Tổ quốc lâm nguy.' },
+            { title: 'Chặng 2 · Sức mạnh cộng đồng & Chiến công phi thường', core: 'Dân làng góp gạo nuôi lớn; vươn vai hoá tráng sĩ cưỡi ngựa phun lửa phá tan giặc Ân; roi sắt gãy liền nhổ cụm tre bên đường quật giặc tan vỡ.', magic: 'Lớn nhanh như thổi, ngựa sắt phun lửa — tôn vinh sức mạnh toàn dân và tinh thần cả cỏ cây quê hương cùng giữ nước.' },
+            { title: 'Chặng 3 · Cởi giáp bay về trời & Dấu tích bất tử', core: 'Đuổi giặc tới núi Ninh Sóc, cởi giáp sắt rồi cả người lẫn ngựa bay lên trời; vua phong Phù Đổng Thiên Vương và lập đền thờ.', magic: 'Không màng công danh, trở thành bất tử; để lại đền Phù Đổng, bụi tre đằng ngà, dãy hồ ao, làng Cháy và Hội Gióng tháng Tư.' }
+          ]
+        },
+        sontinh: {
+          name: 'Sơn Tinh, Thuỷ Tinh', svgTitle: 'SƠN TINH, THUỶ TINH · ANH HÙNG TRỊ THUỶ',
+          trace1: 'Núi Tản Viên (Ba Vì) · Thành Phong Châu · Hiện tượng bão lũ hằng năm',
+          trace2: 'Lõi lịch sử: Công cuộc đắp đê trị thuỷ, bảo vệ mùa màng vùng sông Hồng',
+          sSvg: [['Vua Hùng kén rể', 'Hai vị thần so tài'], ['Hô mưa dâng lũ', 'Dời núi chặn nước'], ['Lũ rút hằng năm', 'Núi Tản Viên vững']],
+          stages: [
+            { title: 'Chặng 1 · Kén rể & Hai vị thần ngang tài', core: 'Hùng Vương thứ 18 kén chồng cho Mị Nương; Sơn Tinh (chúa non cao) và Thuỷ Tinh (chúa nước thẳm) cùng có phép lạ; vua ra sính lễ vùng cạn.', magic: 'Vẫy tay nổi cồn bãi – đồi núi; hô mưa gọi gió — nhân hoá hai lực lượng thiên nhiên vĩ đại của nước Việt cổ.' },
+            { title: 'Chặng 2 · Giao tranh khốc liệt ngăn dòng nước lũ', core: 'Sơn Tinh đến trước rước Mị Nương; Thuỷ Tinh nổi giận dâng nước ngập đồng ruộng; Sơn Tinh bình tĩnh bốc đồi, dời núi dựng luỹ đất chặn lũ.', magic: 'Nước dâng bao nhiêu, đồi núi cao lên bấy nhiêu — biểu tượng bất khuất cho ý chí đắp đê trị thuỷ của cha ông.' },
+            { title: 'Chặng 3 · Giải thích bão lụt & Chiến thắng bền bỉ', core: 'Thuỷ Tinh kiệt sức rút quân nhưng hằng năm vẫn dâng nước trả thù và năm nào cũng thua trước Thần Núi vững vàng.', magic: 'Lí giải mùa mưa bão hằng năm ở đồng bằng Bắc Bộ và gửi gắm niềm tin con người luôn chế ngự được thiên tai.' }
+          ]
+        },
+        banhchung: {
+          name: 'Bánh chưng, bánh giầy', svgTitle: 'BÁNH CHƯNG, BÁNH GIẦY · ANH HÙNG VĂN HOÁ',
+          trace1: 'Tục gói bánh chưng, làm bánh giầy thờ cúng tổ tiên mỗi dịp Tết',
+          trace2: 'Lõi lịch sử: Nền văn minh lúa nước và đạo lí kính trọng tổ tiên người Việt',
+          sSvg: [['Vua chọn nối ngôi', 'Lang Liêu chăm nông'], ['Thần mộng hạt gạo', 'Bánh vuông & tròn'], ['Vua truyền ngôi', 'Tục làm bánh Tết']],
+          stages: [
+            { title: 'Chặng 1 · Thử thách chọn người nối ngôi', core: 'Hùng Vương về già muốn tìm người nối chí nhân lễ Tiên vương; các anh tìm sơn hào hải vị, còn Lang Liêu thiệt thòi chỉ chăm lo trồng lúa khoai.', magic: 'Đặt hoàn cảnh giản dị, gần gũi với nhân dân để tôn bật phẩm chất hiền hậu, cần cù của người anh hùng văn hoá.' },
+            { title: 'Chặng 2 · Giấc mộng thần nhân & Sáng tạo hai thứ bánh', core: 'Được thần báo mộng "không gì quý bằng hạt gạo", Lang Liêu lấy gạo nếp, đỗ xanh, thịt lợn, lá dong làm bánh chưng vuông và giã gạo nặn bánh giầy tròn.', magic: 'Giấc mộng thần nhân khẳng định giá trị thiêng liêng của hạt gạo do chính sức lao động con người làm ra.' },
+            { title: 'Chặng 3 · Triết lí Trời – Đất & Phong tục ngày Tết', core: 'Vua Hùng cảm phục chọn bánh tế Trời Đất, truyền ngôi cho Lang Liêu; từ đó dân ta chăm nghề nông và có tục làm bánh ngày Tết.', magic: 'Bánh giầy tròn tượng Trời, bánh chưng vuông tượng Đất, lá ngoài bọc nhân trong ngụ ý đùm bọc gắn kết dân tộc.' }
+          ]
+        }
+      };
+      var SEMIS = {
+        list: { badge: 'Mẫu 1 · Ngăn chuỗi liệt kê phức tạp (đã có dấu phẩy bên trong)', html: 'Lễ hội quê em gồm nhiều phần hấp dẫn: <span class="b6-clause">phần Lễ có rước kiệu, dâng hương, đọc chúc văn</span> <span class="b6-semi-mark">;</span> <span class="b6-clause">phần Hội tổ chức kéo co, thổi cơm thi và hát dân ca</span> <span class="b6-semi-mark">;</span> <span class="b6-clause">buổi tối khép lại bằng màn thả đèn hoa đăng rực rỡ</span>.', why: 'Trong bộ phận thứ nhất và thứ hai đã dùng dấu phẩy (,) để tách các nghi thức nhỏ, nên bắt buộc dùng dấu chấm phẩy (;) để tách ranh giới 3 mảng lớn (Lễ – Hội – Tối).' },
+        clause: { badge: 'Mẫu 2 · Ngăn 2 vế câu ghép đối xứng có dấu phẩy bên trong', html: 'Tài năng của hai vị thần thật đáng nể: <span class="b6-clause">Thần Núi vẫy tay về phía đông, cồn bãi lập tức nhô cao</span> <span class="b6-semi-mark">;</span> <span class="b6-clause">Thần Nước hô gió gọi mưa, sóng cuộn dâng tràn khắp bãi</span>.', why: 'Mỗi vế lớn đều đã có dấu phẩy (,) chia nhịp hành động → kết quả. Dấu chấm phẩy (;) đứng chính giữa tạo thế cân xứng rõ rệt giữa hai nhân vật.' },
+        school: { badge: 'Mẫu 3 · Ứng dụng trực tiếp vào bài Thuyết minh lớp 6A03', html: 'Chuẩn bị cho Ngày hội đọc sách, các tổ lớp 6A03 phối hợp rất ăn ý: <span class="b6-clause">tổ Một xếp sách theo chủ đề lịch sử, khoa học, văn học</span> <span class="b6-semi-mark">;</span> <span class="b6-clause">tổ Hai vẽ áp phích giới thiệu truyền thuyết Thánh Gióng</span> <span class="b6-semi-mark">;</span> <span class="b6-clause">tổ Ba luyện tập tiết mục kể chuyện minh hoạ</span>.', why: 'Cấu trúc liệt kê theo 3 tổ giúp câu văn dài trong bài thuyết minh giữ được tầng bậc rành mạch, ăn trọn điểm diễn đạt 9–10đ.' }
+      };
+
+      function initLab() {
+        var curLegend = 'giong', curStage = 0;
+        var badge = document.getElementById('b6LegendBadge'), readout = document.getElementById('b6LegendReadout'), semiBox = document.getElementById('b6SemiReadout');
+        function renderLegend() {
+          var L = LEGENDS[curLegend] || LEGENDS.giong, S = L.stages[curStage];
+          if (badge) badge.textContent = L.name + ' · Chặng ' + (curStage + 1);
+          document.getElementById('svgLegendTitle').textContent = L.svgTitle;
+          document.getElementById('svgTrace1').textContent = L.trace1;
+          document.getElementById('svgTrace2').textContent = L.trace2;
+          [0, 1, 2].forEach(function (i) {
+            document.getElementById('svgS' + i + 'a').textContent = L.sSvg[i][0];
+            document.getElementById('svgS' + i + 'b').textContent = L.sSvg[i][1];
+            var box = document.getElementById('box-' + i);
+            var softs = ['var(--van-indigo-soft)', 'var(--van-ochre-soft)', 'var(--van-jade-soft)'];
+            if (box) { box.setAttribute('fill', i === curStage ? softs[i] : 'var(--surface)'); box.setAttribute('stroke-width', i === curStage ? '3' : '1.6'); }
+          });
+          document.querySelectorAll('[data-legend]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-legend') === curLegend); });
+          document.querySelectorAll('[data-stage-btn]').forEach(function (b) { b.classList.toggle('is-active', Number(b.getAttribute('data-stage-btn')) === curStage); });
+          if (readout) readout.innerHTML = '<h3 class="text-lg font-extrabold" style="color: var(--page-accent);">' + S.title + '</h3><div class="khtn-lab-readout"><strong>📜 Diễn biến &amp; Lõi lịch sử:</strong> ' + S.core + '</div><div class="khtn-surface-soft p-3.5 rounded-xl text-base"><strong>✨ Hào quang kì ảo &amp; Ý nghĩa:</strong> ' + S.magic + '</div>';
+        }
+        function renderSemi(key) {
+          var d = SEMIS[key] || SEMIS.list;
+          document.querySelectorAll('[data-semi]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-semi') === key); });
+          if (semiBox) semiBox.innerHTML = '<div class="text-sm font-extrabold" style="color: var(--page-accent);">' + d.badge + '</div><div class="text-base sm:text-lg font-bold leading-loose">' + d.html + '</div><div class="text-base"><strong>📌 Vì sao dùng dấu chấm phẩy (;)?</strong> ' + d.why + '</div>';
+        }
+        document.querySelectorAll('[data-legend]').forEach(function (el) { el.addEventListener('click', function () { curLegend = el.getAttribute('data-legend'); renderLegend(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b06', true); }); });
+        document.querySelectorAll('[data-stage], [data-stage-btn]').forEach(function (el) { el.addEventListener('click', function () { curStage = Number(el.getAttribute('data-stage') || el.getAttribute('data-stage-btn')); renderLegend(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b06', true); }); });
+        document.querySelectorAll('[data-semi]').forEach(function (el) { el.addEventListener('click', function () { renderSemi(el.getAttribute('data-semi')); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b06', true); }); });
+        renderLegend();
+        renderSemi('list');
+        if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b06', true);
+      }
+
+      window.ChapterEngine.init({
+        id: 'b06',
+        bridge: {
+          prev: { href: 'bai-05-nhung-neo-duong-xu-so.html', label: 'Bài 5 · Những nẻo đường xứ sở' },
+          next: { href: 'bai-07-the-gioi-co-tich.html', label: 'Bài 7 · Thế giới cổ tích' },
+          why: 'Khởi đầu Tập 2 sau hành trình du kí non sông Bài 5, Bài 6 đưa em ngược dòng thời gian gặp những người anh hùng giữ nước, trị thuỷ, dựng văn hoá trong Truyền thuyết — tạo bước đệm để so sánh với thế giới Cổ tích ở Bài 7.'
+        },
+        code: 'Bài 6',
+        title: 'Chuyện kể về những người anh hùng',
+        principleTitle: 'Truyền thuyết = Lõi lịch sử cộng đồng + Hào quang kì ảo tôn vinh anh hùng',
+        principle: 'Mọi truyền thuyết đều đi theo <strong>trục tuyến tính 3 chặng</strong> (Thân thế → Chiến công → Kết cục &amp; dấu tích), dùng yếu tố kì ảo để lí tưởng hoá sức mạnh cộng đồng; còn <strong>văn bản thuyết minh sự kiện</strong> giữ mạch <strong>trình tự thời gian khách quan</strong> cùng <strong>dấu chấm phẩy (;)</strong> tách rõ các chuỗi liệt kê phức tạp.',
+        ttsSummary: 'Bài 6 Chuyện kể về những người anh hùng. Nguyên lý gốc: Truyền thuyết kết hợp lõi lịch sử với yếu tố kì ảo để tôn vinh người anh hùng mang sức mạnh cộng đồng qua ba chặng thân thế, chiến công và dấu tích. Bốn trọng tâm: Thánh Gióng đánh giặc cứu nước; Sơn Tinh Thuỷ Tinh trị thuỷ, Ai ơi mồng 9 tháng 4 thuật lại Hội Gióng và Bánh chưng bánh giầy tôn vinh hạt gạo; Thực hành Tiếng Việt với dấu chấm phẩy, yếu tố Hán Việt giả và thuỷ, phân biệt từ ghép và từ láy; cùng cách viết bài thuyết minh thuật lại một sự kiện theo trình tự thời gian.',
+        lessons: window.VAN6_CHAPTER_LESSONS.b06,
+        formulaHeading: '🙈 Bảng Chốt Nhanh Bài 6 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Trọng tâm Bài 6', 'Bản chất & Dấu hiệu chuẩn', 'Mẹo áp dụng nhanh'],
+        formulaTable: [
+          ['Thể loại Truyền thuyết', 'Liên quan lịch sử/phong tục; mạch tuyến tính 3 chặng; nhân vật anh hùng cộng đồng; giàu yếu tố kì ảo.', 'Bóc đủ 2 lớp: Lõi lịch sử/khát vọng + Hào quang kì ảo tôn vinh.'],
+          ['Văn bản thông tin sự kiện', 'Cung cấp thông tin xác thực về lễ hội/sinh hoạt văn hoá theo trình tự thời gian, có nghi thức biểu trưng.', 'Khác truyền thuyết: ưu tiên mốc thời gian, không gian, quy mô và ý nghĩa văn hoá.'],
+          ['Dấu chấm phẩy (;) &amp; Từ vựng', 'Ngăn các bộ phận liệt kê phức tạp hoặc vế câu ghép đã có dấu phẩy; Hán Việt giả (người), thuỷ (nước).', 'Trong vế đã có dấu phẩy (,) → dùng (;) tách vế lớn; 2 tiếng có nghĩa → Từ ghép.'],
+          ['Thuyết minh sự kiện 9–10đ', 'Mở (tên–giờ–nơi–mục đích) → Thân (chuẩn bị, khai mạc, điểm nhấn theo mốc giờ) → Kết (ý nghĩa, cảm nghĩ).', 'Giữ thống nhất 1 ngôi tường thuật; lồng số liệu thực tế &amp; 1 câu dùng dấu chấm phẩy.']
+        ],
+        trapsHeading: '⚠️ 3 Bẫy hay mất điểm ở Bài 6',
+        traps: [
+          { title: '1. Xếp nhầm Ai ơi mồng 9 tháng 4 là Truyền thuyết', wrong: 'Thấy có chữ "Gióng" liền gọi bài Ai ơi mồng 9 tháng 4 là truyền thuyết.', right: 'Đây là <strong>văn bản thông tin thuật lại một sự kiện</strong> (lễ hội Gióng theo mốc ngày mồng 6–12/4 âm lịch).' },
+          { title: '2. Nhầm Từ ghép trùng âm đầu thành Từ láy', wrong: 'Gọi "gom góp, mặt mũi, đền đáp" là từ láy vì hai tiếng cùng phụ âm đầu.', right: 'Kiểm tra nghĩa từng tiếng trước: cả 2 tiếng đều có nghĩa rõ ràng → chắc chắn là <strong>từ ghép</strong>.' },
+          { title: '3. Dùng dấu chấm phẩy sai vị trí hoặc viết hoa sau dấu (;)', wrong: 'Đặt dấu chấm phẩy thay dấu chấm cuối câu hoặc tách 2 từ đơn giản.', right: 'Dấu chấm phẩy chỉ nằm <strong>giữa câu</strong> (không viết hoa sau nó) để phân ranh giới chuỗi liệt kê/vế phức tạp.' }
+        ],
+        essaysHeading: '✍️ Tự luận chuẩn Barem Bài 6 (SGK &amp; Nâng cao 9–10đ)',
+        essays: [
+          {
+            id: 'b06-es1', level: 'basic', badge: 'Chuẩn SGK · Đoạn cảm thụ 5–7 câu',
+            title: 'Viết đoạn văn (5–7 câu) nêu cảm nhận về hình ảnh Thánh Gióng vươn vai hoá tráng sĩ, mặc áo giáp sắt và nhổ tre đánh tan giặc Ân.',
+            hint: 'Giới thiệu ấn tượng mạnh mẽ về khoảnh khắc Gióng vươn vai → phân tích sức mạnh từ sự góp gạo của dân làng và chi tiết nhổ tre khi roi sắt gãy → chốt niềm tự hào truyền thống yêu nước.',
+            steps: [
+              '<strong>Bước 1 (Mở đoạn):</strong> Trong truyền thuyết Thánh Gióng, hình ảnh chú bé làng Phù Đổng vùng dậy vươn vai hoá thành tráng sĩ oai phong rồi nhổ tre đánh giặc đã để lại trong em ấn tượng sâu sắc nhất.',
+              '<strong>Bước 2 (Phân tích ý nghĩa):</strong> Cái vươn vai kì diệu ấy không chỉ biểu trưng cho sức lớn phi thường được nuôi dưỡng bằng cơm gạo của toàn dân mà còn thể hiện ý chí quật cường của dân tộc mỗi khi Tổ quốc lâm nguy. Khi roi sắt gãy, hành động nhanh trí nhổ những cụm tre bên đường quật vào quân thù càng khẳng định tinh thần quyết chiến với mọi vũ khí của quê hương.',
+              '<strong>Bước 3 (Kết đoạn):</strong> Hình tượng tráng sĩ cưỡi ngựa phun lửa rực sáng ấy mãi khơi dậy trong em lòng tự hào lịch sử và khát vọng rèn luyện để góp sức xây dựng đất nước.'
+            ]
+          },
+          {
+            id: 'b06-es2', level: 'adv', badge: 'Nâng cao 9–10đ · Thuyết minh sự kiện có dấu (;)',
+            title: 'Viết đoạn văn (6–8 câu) thuyết minh lại diễn biến chính của Ngày hội gói bánh chưng hoặc Ngày hội đọc sách tại trường em (có dùng 1 dấu chấm phẩy, gạch chân và chú thích rõ).',
+            hint: 'Dùng ngôi thứ nhất thống nhất, mở bằng mốc thời gian rõ ràng, liệt kê 3 phần việc bằng dấu chấm phẩy và chốt bằng ý nghĩa văn hoá.',
+            steps: [
+              '<strong>Bước 1 (Mốc giờ &amp; khai mạc):</strong> "Sáng thứ Bảy cuối tháng Tư, sân trường em rộn ràng bước vào Ngày hội đọc sách với sự tham gia của toàn thể thầy cô và học sinh. Đúng 8 giờ, sau lời phát biểu khai mạc ngắn gọn của thầy Hiệu trưởng, các khu vực trải nghiệm đồng loạt mở cửa đón bạn đọc."',
+              '<strong>Bước 2 (Diễn biến dùng dấu chấm phẩy):</strong> "Không khí sôi nổi lan toả khắp các gian trưng bày: khu vực khối Sáu giới thiệu sách truyền thuyết, cổ tích và tranh minh hoạ tự vẽ; khu vực khối Bảy tổ chức trò chơi đố vui theo trang sách; còn góc sân khấu chính diễn ra phần kể chuyện lịch sử đầy hào hứng."',
+              '<strong>Bước 3 (Chú thích ăn điểm 10):</strong> Kết thúc bằng 1 câu chốt ý nghĩa lan toả văn hoá đọc; gạch chân dấu chấm phẩy (;) và chú thích rõ: <em>đánh dấu ranh giới giữa các bộ phận trong chuỗi liệt kê phức tạp (bộ phận đầu đã có dấu phẩy)</em>.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Lõi truyền thuyết', q: 'Chi tiết bà con làng Phù Đổng vui lòng gom góp gạo thóc nuôi Thánh Gióng thể hiện sâu sắc nhất ý nghĩa nào?', opts: ['Gia đình Gióng không biết nấu ăn', 'Sức mạnh của người anh hùng được nuôi dưỡng từ sự đoàn kết, chung lòng của cả cộng đồng', 'Làng Phù Đổng năm đó thu hoạch quá thừa thóc gạo', 'Sứ giả nhà vua ra lệnh cho hàng xóm phải đóng góp'], ans: 1, exp: 'Gióng lớn lên bằng cơm gạo toàn dân là biểu tượng rực rỡ cho sức mạnh đại đoàn kết dân tộc.' },
+          { tag: 'Phân biệt thể loại', q: 'Trong 4 văn bản học ở Bài 6, văn bản nào thuộc loại Văn bản thông tin thuật lại một sự kiện?', opts: ['Thánh Gióng', 'Sơn Tinh, Thuỷ Tinh', 'Ai ơi mồng 9 tháng 4', 'Bánh chưng, bánh giầy'], ans: 2, exp: 'Ai ơi mồng 9 tháng 4 (Anh Thư) cung cấp thông tin xác thực về không gian và tiến trình lễ hội Gióng theo thời gian.' },
+          { tag: 'Dấu chấm phẩy', q: 'Vì sao trong câu "Đội văn nghệ lớp 6A03 chuẩn bị rất kĩ: nhóm hát luyện giai điệu, nhịp phách, lời ca; nhóm múa chỉnh đội hình quạt lụa; nhóm hậu cần sắp xếp đạo cụ" ta cần dùng dấu chấm phẩy (;)?', opts: ['Để báo hiệu lời nói trực tiếp của lớp trưởng', 'Để ngăn cách các bộ phận trong chuỗi liệt kê phức tạp mà bên trong đã có dấu phẩy', 'Để tạo cảm giác hồi hộp như dấu chấm lửng', 'Để thay thế hoàn toàn dấu chấm cuối câu'], ans: 1, exp: 'Bộ phận đầu đã chứa dấu phẩy (giai điệu, nhịp phách, lời ca) nên dấu chấm phẩy giúp tách rõ ranh giới giữa 3 nhóm.' },
+          { tag: 'Hán Việt & Từ ghép', q: 'Cặp từ nào sau đây vừa có một từ Hán Việt chứa yếu tố "thuỷ" (= nước), vừa có một từ ghép (không phải từ láy)?', opts: ['thuỷ triều — gom góp', 'thuỷ chung — vội vàng', 'thuỷ lợi — long lanh', 'thuỷ thủ — hoảng hốt'], ans: 0, exp: '"Thuỷ triều" (nước biển lên xuống) dùng thuỷ = nước; "gom góp" có cả 2 tiếng đều mang nghĩa rõ ràng nên là từ ghép.' },
+          { tag: 'Thuyết minh sự kiện', q: 'Khi viết bài thuyết minh thuật lại lễ hội Trung thu ở khu phố, cách triển khai nào chuẩn xác nhất?', opts: ['Sáng tạo thêm nhân vật phù thuỷ xuất hiện giữa lễ hội cho kịch tính', 'Giới thiệu bối cảnh, mục đích rồi thuật lại diễn biến theo trình tự thời gian với ngôi tường thuật thống nhất và nêu ý nghĩa văn hoá', 'Chỉ miêu tả chiếc đèn ông sao của riêng em từ đầu đến cuối', 'Đổi ngôi kể từ "tôi" sang "cậu ấy" ở giữa thân bài'], ans: 1, exp: 'Thuyết minh sự kiện cần thông tin xác thực, ngôi tường thuật nhất quán, trình tự thời gian rõ và làm nổi bật giá trị văn hoá chung.' }
+        ],
+        onLabInit: initLab
+      });
+    })();
+  </script>
+</body>
+</html>

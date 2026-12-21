@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="ngu_van_6_theme" />
+  <title>Bài 7 · Thế giới cổ tích · Ngữ văn 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <style>
+    .b7-pill { min-height: 44px; padding: 0.45rem 0.85rem; border-radius: 10px; border: 1.5px solid var(--border); background-color: var(--surface); color: var(--ink); font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+    .b7-pill:hover { border-color: var(--page-accent); }
+    .b7-pill.is-active { background-color: var(--page-accent); border-color: var(--page-accent); color: #FFFFFF; }
+    html.dark .b7-pill.is-active { color: #0E151E; }
+    .b7-mark { padding: 0.1rem 0.42rem; border-radius: 8px; font-weight: 800; border: 1.5px solid var(--page-accent); background-color: var(--page-accent-soft); color: var(--page-accent); }
+    #b7ScaleBeam { transition: transform 280ms var(--ease-out); transform-origin: 210px 118px; }
+    .b7-pan { cursor: pointer; transition: opacity 150ms var(--ease-out); }
+    .b7-pan:hover { opacity: 0.9; }
+  </style>
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/b07-data.js"></script>
+  <script src="assets/data/adv/b07-adv.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="tap-2">
+  <header class="khtn-header">
+    <div class="khtn-header-inner mx-auto max-w-6xl px-4 sm:px-6">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">📖</span>
+        <span class="text-base font-extrabold tracking-tight">Ngữ văn 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép đường dẫn bài học"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 sm:px-6 pt-5 pb-16 space-y-6">
+    <section class="khtn-surface p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4" style="border-top: 3px solid var(--page-accent);">
+      <div class="space-y-1.5 min-w-0">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">📗 Tập 2 · Bài 7 · SGK tr. 24–51 · Nguyên lý Cổ tích &amp; Đóng vai Ngôi 1</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Bài 7. Thế giới cổ tích</h1>
+        <p class="text-base khtn-muted">Khám phá Thạch Sanh, Cây khế, Vua chích choè, Sọ Dừa; làm chủ suy đoán nghĩa từ, thành ngữ – điệp ngữ và đóng vai nhân vật kể truyện cổ tích 9–10đ.</p>
+      </div>
+      <div class="shrink-0">
+        <span id="chStarStatus" class="inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-extrabold khtn-nums" style="background-color: var(--page-accent-soft); color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+      </div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-5"><div id="chTheoryMount" class="space-y-5"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-6">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 Xưởng Tương Tác Bài 7 · Adaptive Dual-Axis</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Cán cân Nhân–Quả Cổ tích &amp; Máy chuyển Ngôi kể 3 → 1</h2>
+        <p class="text-base khtn-muted">Chọn 1 trong 3 truyện cổ tích và chạm trực tiếp vào hai đĩa cân SVG để soi tuyến Chính diện – Phản diện cùng kho vật thần kì; sau đó bật công tắc chuyển Ngôi 3 sang Ngôi 1 ngay bên dưới.</p>
+      </div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-surface p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold" style="color: var(--page-accent);">⚖️ Cán cân Nhân–Quả Cổ tích (Chạm đĩa cân SVG)</span>
+            <span id="b7ScaleBadge" class="text-sm font-bold khtn-muted">Đang soi: Thạch Sanh</span>
+          </div>
+          <div class="khtn-svg-canvas p-2">
+            <svg id="b7ScaleSvg" viewBox="0 0 420 300" width="100%" role="img" aria-label="Cán cân Nhân Quả Cổ tích đối chiếu tuyến Chính diện, Phản diện và Vật thần kì">
+              <rect x="6" y="6" width="408" height="288" rx="16" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <text x="210" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--page-accent)">TOÀ ÁN CÔNG LÍ DÂN GIAN · Ở HIỀN GẶP LÀNH</text>
+              <line x1="210" y1="62" x2="210" y2="212" stroke="var(--border-strong)" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="154,224 266,224 248,208 172,208" fill="var(--surface-soft)" stroke="var(--border-strong)" stroke-width="1.8"/>
+              <circle cx="210" cy="60" r="10" fill="var(--page-accent)"/>
+              <g id="b7ScaleBeam" transform="rotate(-8 210 118)">
+                <line x1="88" y1="118" x2="332" y2="118" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="210" cy="118" r="7" fill="var(--van-ochre)" stroke="var(--surface)" stroke-width="2"/>
+                <g id="b7PanGood" class="b7-pan" data-side="good" tabindex="0" role="button" aria-label="Soi đĩa cân Chính diện">
+                  <line x1="94" y1="118" x2="66" y2="162" stroke="var(--van-jade)" stroke-width="1.8"/>
+                  <line x1="94" y1="118" x2="122" y2="162" stroke="var(--van-jade)" stroke-width="1.8"/>
+                  <rect id="b7GoodBox" x="28" y="160" width="132" height="58" rx="12" fill="var(--van-jade-soft)" stroke="var(--van-jade)" stroke-width="2.5"/>
+                  <text x="94" y="179" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--van-jade)">CHÍNH DIỆN (THIỆN)</text>
+                  <text id="b7GoodName" x="94" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Thạch Sanh</text>
+                  <text id="b7GoodEnd" x="94" y="211" text-anchor="middle" font-size="10" fill="var(--van-jade)">Làm vua · Hạnh phúc</text>
+                </g>
+                <g id="b7PanBad" class="b7-pan" data-side="bad" tabindex="0" role="button" aria-label="Soi đĩa cân Phản diện">
+                  <line x1="326" y1="118" x2="298" y2="162" stroke="var(--van-wrong)" stroke-width="1.8"/>
+                  <line x1="326" y1="118" x2="354" y2="162" stroke="var(--van-wrong)" stroke-width="1.8"/>
+                  <rect id="b7BadBox" x="260" y="160" width="132" height="58" rx="12" fill="var(--van-wrong-soft)" stroke="var(--van-wrong)" stroke-width="1.8"/>
+                  <text x="326" y="179" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--van-wrong)">PHẢN DIỆN (ÁC)</text>
+                  <text id="b7BadName" x="326" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Mẹ con Lý Thông</text>
+                  <text id="b7BadEnd" x="326" y="211" text-anchor="middle" font-size="10" fill="var(--van-wrong)">Bị sét đánh trừng phạt</text>
+                </g>
+              </g>
+              <rect x="24" y="236" width="372" height="46" rx="12" fill="var(--van-ochre-soft)" stroke="var(--van-ochre)" stroke-width="1.6"/>
+              <text x="210" y="255" text-anchor="middle" font-size="11" font-weight="800" fill="var(--van-ochre)">✨ KHO VẬT &amp; NHÂN VẬT THẦN KÌ MỞ NÚT THẮT</text>
+              <text id="b7MagicText" x="210" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Cung tên vàng · Cây đàn thần · Niêu cơm ăn hết lại đầy</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="khtn-surface p-5 space-y-4">
+          <div class="space-y-2">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">1. Chọn truyện cổ tích để đặt lên cán cân:</div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn truyện cổ tích">
+              <button type="button" class="b7-pill is-active" data-story="thachsanh">⚔️ Thạch Sanh</button>
+              <button type="button" class="b7-pill" data-story="caykhe">🌳 Cây khế</button>
+              <button type="button" class="b7-pill" data-story="sodua">🥥 Sọ Dừa</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn góc nghiêng cán cân">
+            <button type="button" class="b7-pill is-active" data-tilt="good">🛡️ Trọng lượng Thiện</button>
+            <button type="button" class="b7-pill" data-tilt="both">⚖️ Đối chiếu 2 tuyến</button>
+            <button type="button" class="b7-pill" data-tilt="bad">⚡ Cảnh tỉnh Ác</button>
+          </div>
+          <div id="b7StoryReadout" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="khtn-surface p-5 sm:p-6 space-y-4" style="border-top: 2.5px solid var(--page-accent);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🎙️ Máy Chuyển Ngôi Kể 3 → 1 · Kĩ thuật Đóng vai Nhân vật</div>
+            <h3 class="text-lg sm:text-xl font-extrabold">Bật công tắc để thấy câu chuyện gốc biến hoá khi nhập vai xưng "tôi / ta"</h3>
+          </div>
+          <span id="b7PovStoryLabel" class="text-sm font-bold khtn-muted">Truyện đang chọn: Thạch Sanh</span>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Chuyển đổi ngôi kể">
+          <button type="button" class="b7-pill" data-pov="3">👁️ Ngôi thứ 3 (Truyện gốc)</button>
+          <button type="button" class="b7-pill is-active" data-pov="1">🎭 Ngôi thứ 1 (Đóng vai nhân vật)</button>
+        </div>
+        <div id="b7PovReadout" class="khtn-surface-soft p-4 sm:p-5 rounded-2xl space-y-2.5"></div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-5"><div id="chEssayMount" class="space-y-5"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+
+    <footer class="pt-4 border-t khtn-divider flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="khtn-cta-subtle min-h-[44px]">🏠 Về Bản đồ tổng Ngữ văn 6</a>
+      <a href="bai-08-khac-biet-va-gan-gui.html" class="khtn-cta min-h-[44px]">Sang Bài 8 · Khác biệt và gần gũi →</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var STORIES = {
+        thachsanh: {
+          label: 'Thạch Sanh',
+          goodName: 'Thạch Sanh', goodEnd: 'Làm vua · Hạnh phúc',
+          badName: 'Mẹ con Lý Thông', badEnd: 'Bị sét đánh trừng phạt',
+          magic: 'Cung tên vàng · Cây đàn thần · Niêu cơm ăn hết lại đầy',
+          goodDesc: 'Mồ côi, thật thà, dũng cảm diệt trăn tinh và đại bàng, cứu công chúa lẫn Thái tử Thuỷ Tề; sẵn lòng tha tội cho kẻ hại mình.',
+          badDesc: 'Mưu mô gạ kết nghĩa để lợi dụng, đẩy em đi chết thay, cướp công rồi lấp hang đá hòng bịt đầu mối.',
+          lesson: 'Khẳng định niềm tin "ở hiền gặp lành", lòng vị tha và khát vọng hoà bình nhân ái.',
+          pov3: 'Trong ngục tối, <span class="b7-mark">Thạch Sanh</span> lấy cây đàn của vua Thuỷ Tề ra gảy. Tiếng đàn vang tới hoàng cung giúp công chúa khỏi câm và đưa sự thật ra ánh sáng.',
+          pov1: 'Ngồi giữa ngục tối lạnh lẽo, <span class="b7-mark">ta</span> khẽ ôm cây đàn vua Thuỷ Tề ban tặng, lòng dâng trào nỗi oan ức lẫn thương nhớ gốc đa xưa. Khi <span class="b7-mark">ta</span> gảy từng cung đàn giãi bày, chẳng ngờ tiếng nhạc ấy lại sưởi ấm trái tim công chúa và mở đường cho công lí!',
+          povTip: 'Nhập vai Thạch Sanh sau khi lên ngôi vua xưng "ta", thêm cảm giác lạnh lẽo trong ngục và nỗi oan ức nội tâm.'
+        },
+        caykhe: {
+          label: 'Cây khế',
+          goodName: 'Vợ chồng người em', goodEnd: 'Giàu có · Bình yên',
+          badName: 'Vợ chồng người anh', badEnd: 'Chìm cùng vàng xuống biển',
+          magic: 'Chim phượng hoàng biết nói · Túi ba gang · Đảo vàng ngũ sắc',
+          goodDesc: 'Chăm chỉ làm lụng, nhận gian nhà lụp xụp không than vãn, biết đủ làm đúng lời dặn may túi ba gang.',
+          badDesc: 'Lười biếng chiếm hết ruộng vườn, thấy em giàu liền gạ đổi gia sản, may tay nải to gấp ba và nhét đầy vàng.',
+          lesson: 'Răn dạy đạo lí trung thực, biết đủ và cảnh tỉnh thói tham lam mù quáng ("tham thì thâm").',
+          pov3: '<span class="b7-mark">Người em</span> nghe lời chim thần may chiếc túi đúng ba gang, ra đảo chỉ dám nhặt ít vàng ở ngoài cửa hang rồi trở về sống giàu có.',
+          pov1: 'Nhớ lời chim thần dặn, vợ chồng <span class="b7-mark">tôi</span> cẩn thận cắt vải may chiếc túi vừa khít ba gang tay. Đặt chân lên hòn đảo lấp lánh châu báu, <span class="b7-mark">tôi</span> thấy lòng rộn ràng nhưng tự nhủ chỉ lấy vừa đủ dùng rồi xin chim đưa về mái nhà thân thương.',
+          povTip: 'Nhập vai người em nông dân xưng "tôi", giọng mộc mạc, bồi đắp tâm lí tự nhủ "biết đủ" trước kho báu.'
+        },
+        sodua: {
+          label: 'Sọ Dừa',
+          goodName: 'Sọ Dừa và Cô em út', goodEnd: 'Trạng nguyên · Đoàn tụ',
+          badName: 'Hai cô chị kiêu kì', badEnd: 'Xấu hổ bỏ đi biệt xứ',
+          magic: 'Tiếng sáo trúc · Con dao · Đá lửa · Đôi trứng gà nở gà báo tin',
+          goodDesc: 'Sọ Dừa dị hình nhưng tài hoa, đỗ Trạng nguyên, chu đáo lo xa; cô em út hiền lành biết nhìn người qua tấm lòng.',
+          badDesc: 'Kiêu kì hắt hủi Sọ Dừa, khi thấy em làm bà trạng lại sinh lòng ghen ghét, nhẫn tâm xô em xuống biển.',
+          lesson: 'Không đánh giá con người qua vẻ bề ngoài; đức hạnh và sự nhân hậu sẽ vượt qua mọi hiểm nguy.',
+          pov3: 'Nghe tiếng gà trống gáy vang trên đảo hoang, <span class="b7-mark">quan trạng</span> cho thuyền ghé vào và mừng rỡ đón <span class="b7-mark">người vợ</span> hiền lành trở về.',
+          pov1: 'Những ngày đơn độc trên đảo hoang, <span class="b7-mark">tôi</span> vẫn vững tin vào ba vật phòng thân chồng trao. Sáng ấy nghe chú gà trống vỗ cánh gáy vang gọi thuyền quan trạng, <span class="b7-mark">tôi</span> chạy ùa ra bãi cát, nước mắt hạnh phúc rơi lã chã khi thấy bóng chồng thân thương!',
+          povTip: 'Nhập vai cô em út xưng "tôi", khắc hoạ nghị lực bám đảo và khoảnh khắc vỡ oà cảm xúc lúc đoàn tụ.'
+        }
+      };
+
+      var curStory = 'thachsanh', curTilt = 'good', curPov = '1';
+      function initLab() {
+        var beam = document.getElementById('b7ScaleBeam'), badge = document.getElementById('b7ScaleBadge');
+        var readout = document.getElementById('b7StoryReadout'), povReadout = document.getElementById('b7PovReadout'), povLbl = document.getElementById('b7PovStoryLabel');
+        function renderLab() {
+          var s = STORIES[curStory] || STORIES.thachsanh;
+          var deg = curTilt === 'good' ? -9 : (curTilt === 'bad' ? 9 : 0);
+          if (beam) beam.setAttribute('transform', 'rotate(' + deg + ' 210 118)');
+          if (badge) badge.textContent = 'Đang soi: ' + s.label;
+          if (povLbl) povLbl.textContent = 'Truyện đang chọn: ' + s.label;
+          var m = { b7GoodName: s.goodName, b7GoodEnd: s.goodEnd, b7BadName: s.badName, b7BadEnd: s.badEnd, b7MagicText: s.magic };
+          Object.keys(m).forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = m[id]; });
+          var gBox = document.getElementById('b7GoodBox'), bBox = document.getElementById('b7BadBox');
+          if (gBox) gBox.setAttribute('stroke-width', curTilt === 'bad' ? '1.6' : '2.8');
+          if (bBox) bBox.setAttribute('stroke-width', curTilt === 'good' ? '1.6' : '2.8');
+          document.querySelectorAll('[data-story]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-story') === curStory); });
+          document.querySelectorAll('[data-tilt]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tilt') === curTilt); });
+          document.querySelectorAll('[data-pov]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-pov') === curPov); });
+          if (readout) readout.innerHTML = '<div class="khtn-lab-readout"><strong>🛡️ Tuyến Chính diện (' + s.goodName + '):</strong> ' + s.goodDesc + '</div><div class="khtn-lab-readout"><strong>⚡ Tuyến Phản diện (' + s.badName + '):</strong> ' + s.badDesc + '</div><div class="khtn-surface-soft p-3 text-base"><strong>⚖️ Luật Nhân–Quả &amp; Bài học:</strong> ' + s.lesson + '</div>';
+          if (povReadout) {
+            var isFirst = curPov === '1';
+            povReadout.innerHTML = '<div class="text-sm font-extrabold" style="color: var(--page-accent);">' + (isFirst ? '🎭 Chế độ Đóng vai Ngôi thứ 1 (Có đại từ tôi/ta + cảm xúc nội tâm)' : '👁️ Chế độ Truyện gốc Ngôi thứ 3 (Người kể giấu mình)') + '</div><div class="text-lg font-bold leading-relaxed">' + (isFirst ? s.pov1 : s.pov3) + '</div><div class="text-base khtn-muted"><strong>💡 Điểm nâng cấp 9–10đ:</strong> ' + s.povTip + '</div>';
+          }
+        }
+        function bind(sel, fn) { document.querySelectorAll(sel).forEach(function (el) { el.addEventListener('click', function () { fn(el); renderLab(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b07', true); }); }); }
+        bind('[data-story]', function (el) { curStory = el.getAttribute('data-story'); });
+        bind('[data-tilt]', function (el) { curTilt = el.getAttribute('data-tilt'); });
+        bind('[data-side]', function (el) { curTilt = el.getAttribute('data-side'); });
+        bind('[data-pov]', function (el) { curPov = el.getAttribute('data-pov'); });
+        renderLab();
+        if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b07', true);
+      }
+
+      window.ChapterEngine.init({
+        id: 'b07',
+        bridge: {
+          prev: { href: 'bai-06-chuyen-ke-ve-nhung-nguoi-anh-hung.html', label: 'Bài 6 · Chuyện kể về những người anh hùng' },
+          next: { href: 'bai-08-khac-biet-va-gan-gui.html', label: 'Bài 8 · Khác biệt và gần gũi' },
+          why: 'Từ truyền thuyết tôn vinh anh hùng lịch sử ở Bài 6, Bài 7 mở ra thế giới cổ tích với số phận cá nhân và luật nhân quả, làm bước đệm cho tư duy đối thoại về sự khác biệt ở Bài 8.'
+        },
+        code: 'Bài 7',
+        title: 'Thế giới cổ tích',
+        principleTitle: 'Truyện cổ tích = 2 tuyến Thiện–Ác + Yếu tố kì ảo + Ước mơ công bằng',
+        principle: 'Mọi truyện cổ tích đều vận hành quanh <strong>cán cân nhân quả</strong>: đặt nhân vật lương thiện vào thử thách trước tuyến phản diện, dùng <strong>vật/nhân vật kì ảo</strong> mở nút thắt để khẳng định chân lí "ở hiền gặp lành" và trao bài học làm người cho mọi thế hệ.',
+        ttsSummary: 'Bài 7 Thế giới cổ tích. Nguyên lý gốc: Truyện cổ tích kể về số phận cá nhân qua hai tuyến chính diện và phản diện, dùng yếu tố kì ảo để khẳng định luật nhân quả và ước mơ công bằng. Bốn trọng tâm cần nhớ: đặc trưng truyện cổ tích và Thạch Sanh; bài học từ Cây khế, Vua chích choè và Sọ Dừa; cách suy đoán nghĩa từ, thành ngữ cổ tích và điệp ngữ; và kĩ năng đóng vai nhân vật xưng ngôi thứ nhất kể lại truyện cổ tích.',
+        lessons: window.VAN6_CHAPTER_LESSONS.b07,
+        formulaHeading: '🙈 Bảng Chốt Nhanh Bài 7 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Trọng tâm Bài 7', 'Bản chất & Dấu hiệu chuẩn', 'Mẹo áp dụng nhanh'],
+        formulaTable: [
+          ['5 đặc trưng Cổ tích', 'Chủ đề số phận cá nhân · 2 tuyến Thiện–Ác · Yếu tố kì ảo · Cốt truyện tuyến tính nhân quả · Mở đầu phiếm chỉ.', 'Phân biệt với Truyền thuyết: Cổ tích không gắn triều đại/di tích lịch sử.'],
+          ['Vật kì ảo &amp; 4 truyện', 'Đàn thần, niêu cơm (Thạch Sanh) · Chim thần, túi 3 gang (Cây khế) · Thử thách lao động (Vua chích choè) · 3 vật phòng thân (Sọ Dừa).', 'Nêu đủ 2 tầng: tác dụng gỡ nút thắt cốt truyện + ước mơ đạo đức của nhân dân.'],
+          ['Suy đoán nghĩa từ &amp; Tu từ', 'Cách 1: ghép yếu tố (gia-, nhân-, công-) · Cách 2: soi ngữ cảnh đối lập · Điệp ngữ lặp từ nhấn nhịp &amp; mức độ.', 'Giải thích thành ngữ luôn đủ 2 lớp: nghĩa đen gốc truyện → nghĩa bóng đời sống.'],
+          ['Đóng vai kể Cổ tích', 'Ngôi 1 nhất quán (tôi/ta) · Giữ đúng cốt truyện gốc · Bồi đắp nội tâm, đối thoại, miêu tả cảnh &amp; chi tiết kì ảo.', 'Xong bài khoanh tròn toàn bộ từ xưng hô để chắc chắn 0 lỗi trượt ngôi 3.']
+        ],
+        trapsHeading: '⚠️ 3 Bẫy hay mất điểm ở Bài 7',
+        traps: [
+          { title: '1. Xếp nhầm Cổ tích sang Truyền thuyết', wrong: 'Thấy Thạch Sanh có phép lạ đánh quái vật liền gọi là truyền thuyết giống Thánh Gióng.', right: 'Truyền thuyết gắn với <strong>sự kiện lịch sử, di tích cộng đồng</strong>; Cổ tích mở đầu phiếm chỉ và tập trung <strong>số phận cá nhân – đạo lí thiện ác</strong>.' },
+          { title: '2. Giải thích nghĩa từ Hán Việt máy móc không soi ngữ cảnh', wrong: 'Thấy tiếng "gia" trong mọi từ đều đoán là "nhà", hoặc giải thích thành ngữ chỉ dừng ở nghĩa đen.', right: 'Luôn kiểm chứng yếu tố ghép bằng ngữ cảnh câu; với thành ngữ phải bật ra được <strong>nghĩa bóng khái quát</strong>.' },
+          { title: '3. Đóng vai kể chuyện nhưng bị trượt ngược về ngôi thứ 3', wrong: 'Đoạn đầu xưng "ta/tôi", đến đoạn cao trào lại viết "Thạch Sanh rút búa..." hay "Sọ Dừa chăn bò...".', right: 'Giữ nhất quán <strong>100% ngôi thứ nhất</strong> và thêm cảm xúc, suy nghĩ riêng của nhân vật ở mỗi biến cố.' }
+        ],
+        essaysHeading: '✍️ Tự luận chuẩn Barem Bài 7 (SGK &amp; Nâng cao 9–10đ)',
+        essays: [
+          {
+            id: 'b07-es1', level: 'basic', badge: 'Chuẩn SGK · Đoạn phân tích 5–7 câu',
+            title: 'Viết đoạn văn (5–7 câu) nêu ý nghĩa của hình ảnh cây đàn thần và niêu cơm thần trong truyện cổ tích Thạch Sanh.',
+            hint: 'Mở đoạn giới thiệu hai vật kì ảo tiêu biểu → phân tích cây đàn (giải oan, công lí, cảm hoá quân giặc) → phân tích niêu cơm (nhân đạo, hoà bình, no ấm) → chốt ước mơ nhân dân.',
+            steps: [
+              '<strong>Bước 1 (Câu mở đoạn):</strong> Trong truyện cổ tích Thạch Sanh, cây đàn thần và niêu cơm ăn hết lại đầy là hai chi tiết kì ảo đặc sắc kết tinh vẻ đẹp tâm hồn người Việt xưa.',
+              '<strong>Bước 2 (Phân tích cây đàn thần):</strong> Tiếng đàn không chỉ vạch trần tội ác Lý Thông, chữa bệnh câm cho công chúa mà còn cảm hoá quân sĩ mười tám nước chư hầu phải tự nguyện rút lui mà không đổ máu.',
+              '<strong>Bước 3 (Phân tích niêu cơm &amp; kết đoạn):</strong> Niêu cơm bé xíu nuôi no mấy vạn kẻ thua trận càng tỏa sáng tấm lòng nhân đạo bao dung và ước mơ về cuộc sống ấm no, hoà bình bền vững của nhân dân lao động.'
+            ]
+          },
+          {
+            id: 'b07-es2', level: 'adv', badge: 'Nâng cao 9–10đ · Đóng vai Ngôi 1',
+            title: 'Lập dàn ý nhanh và viết đoạn Mở bài + một biến cố cao trào khi đóng vai người em trong truyện Cây khế kể lại câu chuyện của mình.',
+            hint: 'Xưng "tôi" mộc mạc, giữ đúng mạch chia gia tài → chim ăn khế → ra đảo vàng; bồi đắp cảm xúc bất ngờ, biết đủ và lòng thương người anh.',
+            steps: [
+              '<strong>Bước 1 (Dàn ý nhanh):</strong> Mở bài: giới thiệu tôi là người em năm xưa bên gốc khế ngọt. Thân bài: cảnh chia gia tài → chăm cây khế → gặp chim thần may túi ba gang ra đảo vàng → anh trai gạ đổi gia sản và cái kết đau lòng. Kết bài: nhắc bài học biết đủ, sống lương thiện.',
+              '<strong>Bước 2 (Đoạn Mở bài &amp; Cao trào mẫu):</strong> "Xin chào các bạn nhỏ! Hôm nay ngồi dưới bóng cây khế trĩu quả, tôi muốn kể lại câu chuyện kì lạ đã đổi thay cả cuộc đời hai vợ chồng tôi. Sau ngày chia gia tài, tôi chẳng hề oán trách mà chỉ chăm chút gốc khế ngọt trước túp lều tranh. Sáng hôm chim lớn rạp cánh cõng tôi bay vút qua biển xanh tới hòn đảo đá ngũ sắc, tôi choáng ngợp trước hang vàng lấp lánh nhưng vẫn tự nhủ giữ đúng lời hẹn, chỉ nhặt vừa gọn chiếc túi ba gang rồi trở về."',
+              '<strong>Bước 3 (Chốt 3 điểm cộng 9–10đ):</strong> Nhất quán ngôi thứ nhất ("tôi"), giữ trọn sự kiện gốc, lồng tả cảnh thiên nhiên kì ảo cùng tiếng nói nội tâm biết đủ chân thật.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Cổ tích vs Truyền thuyết', q: 'Chi tiết nào khẳng định câu chuyện về một cậu bé nghèo nhặt được hạt giống thần kì biến thành vườn quả cứu dân làng thuộc thể loại Truyện cổ tích chứ không phải Truyền thuyết?', opts: ['Truyện có yếu tố hạt giống kì ảo', 'Truyện mở đầu bằng "Ngày xửa ngày xưa", kể số phận cá nhân lương thiện được đền đáp mà không gắn mốc lịch sử hay di tích cụ thể', 'Truyện được người lớn kể lại cho trẻ em nghe', 'Nhân vật chính là một người rất dũng cảm'], ans: 1, exp: 'Tính phiếm chỉ về thời gian – không gian, số phận cá nhân và luật nhân quả đạo đức là ranh giới rõ nhất của truyện cổ tích.' },
+          { tag: 'Ý nghĩa vật kì ảo', q: 'Trong Thạch Sanh, việc chàng dùng niêu cơm bé xíu ăn mãi không hết đãi quân sĩ mười tám nước chư hầu thể hiện tư tưởng nào nổi bật nhất?', opts: ['Khoa trương tài nấu ăn khéo léo trong hoàng cung', 'Tấm lòng nhân đạo, yêu chuộng hoà bình và ước mơ cuộc sống ấm no của nhân dân', 'Muốn thử thách xem quân giặc ăn khoẻ đến đâu', 'Chứng minh niêu cơm quý giá hơn cây đàn thần'], ans: 1, exp: 'Chi tiết niêu cơm thần gói trọn tinh thần nhân ái bao dung và khát vọng hoà bình, đủ đầy của người lao động xưa.' },
+          { tag: 'Chủ đề Vua chích choè', q: 'Bài học sâu sắc nhất rút ra từ hành trình thay đổi của nàng công chúa trong truyện cổ tích Vua chích choè là gì?', opts: ['Chỉ cần xinh đẹp thì không cần tôn trọng ai', 'Cần biết sống khiêm tốn, trân trọng mọi người và quý trọng giá trị của lao động chân chính', 'Không bao giờ nên tham gia các bữa tiệc trong cung', 'Người hát rong luôn giàu có hơn các vị vua'], ans: 1, exp: 'Qua lao động vất vả, công chúa từ bỏ thói kiêu ngạo, nhận ra lỗi lầm và biết sống khiêm nhường, nhân ái.' },
+          { tag: 'Nghĩa từ & Thành ngữ', q: 'Dựa vào yếu tố gốc "gia" (nhà), cách giải thích nào ĐÚNG cho từ "gia truyền" và thành ngữ "niêu cơm Thạch Sanh"?', opts: ['Gia truyền là kể chuyện trong nhà; niêu cơm Thạch Sanh là cái nồi đất nhỏ', 'Gia truyền là truyền nối qua nhiều đời trong gia đình; niêu cơm Thạch Sanh chỉ nguồn của cải, tài nguyên dồi dào dùng mãi không cạn', 'Gia truyền là tham gia lễ hội; niêu cơm Thạch Sanh là bữa cơm đạm bạc', 'Cả hai đều chỉ đồ dùng nấu bếp cổ xưa'], ans: 1, exp: 'Ghép đúng yếu tố "gia" (nhà) + "truyền" (truyền lại) và hiểu đúng nghĩa bóng khái quát của thành ngữ.' },
+          { tag: 'Đóng vai Ngôi 1', q: 'Một bạn học sinh đóng vai Sọ Dừa viết: "Tôi lăn theo đàn bò lên đồi. Thấy cô út hiền lành, Sọ Dừa bèn hiện nguyên hình thổi sáo." Câu văn mắc lỗi gì cần sửa ngay?', opts: ['Lỗi dùng quá nhiều biện pháp điệp ngữ', 'Lỗi trượt ngôi kể từ ngôi thứ nhất ("Tôi") sang ngôi thứ ba ("Sọ Dừa")', 'Lỗi kể sai tên nhân vật trong Cây khế', 'Không có lỗi nào cần sửa'], ans: 1, exp: 'Đã đóng vai Sọ Dừa thì toàn bộ câu văn phải nhất quán xưng "tôi" (thay "Sọ Dừa" bằng "tôi").' }
+        ],
+        onLabInit: initLab
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# GEMINI.md — Quy Tắc Fast-Path Dự Án Ngữ văn 6 (Lớp 6A03 · Atlas v3.3.2)
+# GEMINI.md — Quy Tắc Fast-Path Dự Án Ngữ văn 6 (Lớp 6A03 · Chuẩn Vàng v4.2)
 
 Dự án xây dựng học liệu tương tác môn **Ngữ văn 6 (Kết nối tri thức với cuộc sống)** cho **Lớp 6A03 (Khải · 11 tuổi · Ngôi Sao Hoàng Mai)**. Mọi agent làm việc trên workspace này **BẮT BUỘC** tuân thủ 6 quy tắc tối ưu tốc độ, sư phạm & bản quyền sau:
 
@@ -19,12 +19,12 @@ Dự án xây dựng học liệu tương tác môn **Ngữ văn 6 (Kết nối 
 - Với các file `.html` dài hơn 500 dòng, **CẤM** đọc từ đầu đến cuối.
 - Bắt buộc tra **Code Map** trong `INDEX.md` hoặc dùng `Select-String` tìm số dòng chính xác rồi gọi `read_file(StartLine, EndLine)`.
 
-## Quy tắc 5: Chuẩn Hoá Sản Phẩm Với Global Skill `sgk-to-web` v3.3, Atlas v3.3.2 & 9 Luật Thép
-- Bắt buộc áp dụng Global Skill `sgk-to-web` v3.3 + `gemini-frontend-design` (Hiến chương **9 Luật Thép Nghiệm Thu**):
-  - **Luật #0 (Atlas v3.3.2):** Sidebar 1 khối liền mạch `100vh` (Light `#EAEFF4` / `#E2E8F0` · Dark `#0A0F16` / `#070B11`) có tay kéo giãn `#atlasResizeHandle` (`256–390px`, mặc định `280px`, nhớ `localStorage`, ẩn trên Mobile), dây dẫn dọc mảnh `1px` thuần khiết (`0` gạch ngang `├─`), Active Path Beacon đỏ trầm (`#C83E2B` / `#F87171`), `0` thanh sticky tab ngang trùng lặp; Sân khấu Nội dung `Adaptive Dual-Axis` (đọc cảm thụ & tự luận: cột dọc `≤ 65ch`, `16px`; Xưởng soi Tu từ / Mindmap Stage / Xưởng ghép Dàn ý: ngang 2 cột Split-Workbench `.khtn-lab-split` trên Desktop, xếp dọc mượt trên Mobile).
-  - **Luật #1–#8:** Nguyên lý gốc đi đầu + Transfer Check; Typography thân bài chính `16px` (`text-base`), `0` chữ `< 13.5px` ở cả HTML tĩnh lẫn JS động; `≤ 45` chữ/thẻ & Visual-First; 3 Lớp Gây Hứng Thú Tuổi 11 (*Cấp bậc 4 hạng · Phản xạ 60s Combo Streak · Che ô & Tự luận 2 chế độ Danh sách/Flashcard*) giữ nguyên 100% chi tiết barem; `SubjectProgress` v3.1+ bền vững; `0` lỗi thô (`*(...)*`, backtick trong `<main>`, `font-mono`, Base64, `transition-all`); giọng đồng hành lớp 6.
-- Bắt buộc nhúng `<link rel="stylesheet" href="assets/theme-warm-lab.css" />`, `<script src="assets/common.js"></script>`, `<script src="assets/atlas-data.js"></script>`, `<script src="assets/atlas-nav.js"></script>` cùng `<meta name="subject-theme-key" content="ngu_van_6_theme" />` cho mọi trang HTML mới.
-- **CẤM** viết lặp lại logic Dark Mode, TTS (`#ttsBar`), `copyShareLink`, `SubjectProgress` hay Sidebar Cây Tri Thức trong từng file HTML.
+## Quy tắc 5: Chuẩn Hoá Sản Phẩm Với Global Skill `sgk-to-web` v4.2, Atlas v4.2, `ChapterEngine` v4.2 & 9 Luật Thép
+- Bắt buộc áp dụng Global Skill `sgk-to-web` v4.2 + `gemini-frontend-design` (Hiến chương **9 Luật Thép Nghiệm Thu**):
+  - **Luật #0 (Atlas v4.2 + 3 Nhánh Sống):** Sidebar 1 khối liền mạch `100vh` (Light `#EAEFF4` / `#E2E8F0` · Dark `#0A0F16` / `#070B11`) có tay kéo giãn `#atlasResizeHandle` (`256–390px`, mặc định `280px`, nhớ `localStorage`, ẩn trên Mobile), nút `⚡ Chọn nhanh 40 Mục` (`openLessonPicker`), dây dẫn dọc mảnh `1px` thuần khiết (`0` gạch ngang `├─`), Active Path Beacon đỏ trầm (`#C83E2B` / `#F87171`), `0` thanh sticky tab ngang trùng lặp; 10 trang Bài học (`bai-01..10-*.html`, `< 290` dòng/trang) dùng chung `assets/chapter-engine.js` v4.2 với 4 chặng bất biến (`#ly-thuyet` Ôn 5p 5 mảnh · `#lab` Split-Workbench SVG · `#tu-luan`/`#nang-cao` 3 chế độ lọc + 40 chiêu NSHM · `#quiz` 5⭐), dữ liệu tách sạch tại `assets/data/b01..b10-data.js` & `assets/data/adv/b01..b10-adv.js`.
+  - **Luật #1–#8:** Nguyên lý gốc đi đầu + Transfer Check; Typography thân bài chính `16px` (`text-base`), `0` chữ `< 13.5px` ở cả HTML tĩnh lẫn JS động; `≤ 45` chữ/thẻ & Visual-First; 3 Lớp Gây Hứng Thú Tuổi 11 (*Cấp bậc 4 hạng · Phản xạ 60s Combo Streak · Che ô & Tự luận 2 chế độ Danh sách/Flashcard*) giữ nguyên 100% chi tiết barem; `SubjectProgress` v3.2+ bền vững; `0` lỗi thô (`*(...)*`, backtick trong `<main>`, `font-mono`, Base64, `transition-all`); giọng đồng hành lớp 6.
+- Bắt buộc nhúng `<link rel="stylesheet" href="assets/theme-warm-lab.css" />`, `<script src="assets/common.js"></script>`, `<script src="assets/atlas-data.js"></script>`, `<script src="assets/atlas-nav.js"></script>` (và `<script src="assets/chapter-engine.js"></script>` cho trang Bài) cùng `<meta name="subject-theme-key" content="ngu_van_6_theme" />` cho mọi trang HTML mới.
+- **CẤM** viết lặp lại logic Dark Mode, TTS (`#ttsBar`), `copyShareLink`, `SubjectProgress`, `ChapterEngine` hay Sidebar Cây Tri Thức trong từng file HTML.
 - Chỉ coi là "Hoàn thành" sau khi chạy kiểm định tự động `audit_pedagogy.ps1` đạt 100% (`EXIT=0`) và kiểm thử trực quan trình duyệt Desktop (`1280×800`) & Mobile (`390×844`) ở cả Light & Dark Mode.
 - Sau khi tạo hoặc cập nhật sản phẩm mới, **LUÔN** cập nhật đồng bộ bảng sản phẩm + Code Map trong `INDEX.md`, cấu hình Cây & `lessonsIndex` trong `assets/atlas-data.js` và gắn liên kết trên `index.html`.
 

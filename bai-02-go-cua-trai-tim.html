@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="ngu_van_6_theme" />
+  <title>Bài 2. Gõ cửa trái tim · Ngữ văn 6 · Lớp 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/b02-data.js"></script>
+  <script src="assets/data/adv/b02-adv.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="tho">
+  <header class="khtn-header">
+    <div class="khtn-header-inner mx-auto max-w-6xl px-4 sm:px-6">
+      <a href="index.html" class="khtn-back-link"><span>←</span><span>Bản đồ Ngữ văn 6</span></a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="text-sm font-extrabold khtn-nums px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface-soft)]">Chưa làm Quiz (0/5 ⭐)</span>
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép liên kết bài học"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 pb-16 pt-6 sm:px-6 space-y-6">
+    <section class="space-y-1.5">
+      <div class="text-sm font-extrabold" style="color: var(--page-accent);">📘 Tập 1 · Bài 2 (SGK tr. 38–58) · Thơ tự sự–miêu tả &amp; Tình cảm gia đình</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Bài 2. Gõ cửa trái tim</h1>
+      <p class="text-base khtn-muted max-w-[65ch]">Nắm trọn Nguyên lý gốc của thơ tự sự–miêu tả, mở từng mục Ôn nhanh 5 phút, soi cơ chế Ẩn dụ–Điệp ngữ trên Lab SVG và rèn 4 chiêu Nâng cao 9–10đ.</p>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5" aria-label="Phòng Lab SVG Soi Ẩn dụ 2 tầng và Nhịp Điệp ngữ">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 PHÒNG LAB TƯƠNG TÁC SVG · NGUYÊN LÝ CẬN KỀ KHÔNG GIAN</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Xưởng soi Ẩn dụ 2 tầng (A ↔ Tương đồng ↔ B) &amp; Nhịp Điệp ngữ</h2>
+        <p class="text-base khtn-muted">Bấm chọn từng hình ảnh thơ bên phải để thắp sáng cầu nối 2 tầng nghĩa trên sơ đồ SVG và xem ngay khung 3 bước ăn trọn điểm barem.</p>
+      </div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-surface p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="labModeBadge" class="text-sm font-extrabold" style="color: var(--page-accent);">🔍 Chế độ: Cầu nối Ẩn dụ 2 tầng</span>
+            <span id="labSourceBadge" class="text-sm font-semibold khtn-muted">SGK Ngữ văn 6 · Bài 2</span>
+          </div>
+          <div class="khtn-svg-canvas">
+            <svg id="b02LabSvg" viewBox="0 0 540 300" width="100%" height="auto" role="img" aria-label="Sơ đồ tương tác Ẩn dụ 2 tầng và Nhịp Điệp ngữ">
+              <rect x="4" y="4" width="532" height="292" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" />
+              <rect x="20" y="18" width="500" height="44" rx="10" fill="var(--page-accent-soft)" stroke="var(--page-accent)" stroke-width="1.5" />
+              <text id="svgQuote" x="270" y="45" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">Ánh nắng chảy đầy vai</text>
+              <line id="svgBridgeLeft" x1="176" y1="138" x2="206" y2="138" stroke="var(--page-accent)" stroke-width="3" stroke-dasharray="5 4" />
+              <line id="svgBridgeRight" x1="334" y1="138" x2="364" y2="138" stroke="var(--page-accent)" stroke-width="3" stroke-dasharray="5 4" />
+              <g id="svgNodeB">
+                <rect x="20" y="84" width="156" height="108" rx="12" fill="var(--van-indigo-soft)" stroke="var(--van-indigo)" stroke-width="2" />
+                <text id="svgBHead" x="98" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="var(--van-indigo)">TẦNG B · HÌNH ẢNH</text>
+                <text id="svgBTitle" x="98" y="138" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">Từ "chảy"</text>
+                <text id="svgBSub" x="98" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">Chuyển động chất lỏng</text>
+              </g>
+              <g id="svgNodeMid">
+                <rect x="206" y="92" width="128" height="92" rx="12" fill="var(--page-accent)" stroke="var(--page-accent)" stroke-width="2" />
+                <text id="svgMidHead" x="270" y="117" text-anchor="middle" font-size="12" font-weight="800" fill="var(--surface)">CẦU TƯƠNG ĐỒNG</text>
+                <text id="svgMidTitle" x="270" y="143" text-anchor="middle" font-size="13" font-weight="800" fill="var(--surface)">Tràn trề, mềm mại</text>
+                <text id="svgMidSub" x="270" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="var(--surface)">Lan tỏa liên tục</text>
+              </g>
+              <g id="svgNodeA">
+                <rect x="364" y="84" width="156" height="108" rx="12" fill="var(--van-jade-soft)" stroke="var(--van-jade)" stroke-width="2" />
+                <text id="svgAHead" x="442" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="var(--van-jade)">TẦNG A · NGHĨA ẨN</text>
+                <text id="svgATitle" x="442" y="138" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">Ánh nắng ban mai</text>
+                <text id="svgASub" x="442" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">Phủ ấm vai cha con</text>
+              </g>
+              <rect id="svgEffectBox" x="20" y="212" width="500" height="68" rx="12" fill="var(--van-ochre-soft)" stroke="var(--van-ochre)" stroke-width="1.8" />
+              <text id="svgEffectHead" x="270" y="236" text-anchor="middle" font-size="12" font-weight="800" fill="var(--van-ochre)">🎯 GỢI CẢM &amp; THÔNG ĐIỆP (BƯỚC 3 BAREM)</text>
+              <text id="svgEffectText" x="270" y="261" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Gợi không gian biển sớm ấm áp và tình cha con chan hòa</text>
+            </svg>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-focus-step="1" class="ch-jump-pill is-active">① Soi Tầng B / Từ lặp</button>
+            <button type="button" data-focus-step="2" class="ch-jump-pill">② Thắp Cầu tương đồng / Nhịp</button>
+            <button type="button" data-focus-step="3" class="ch-jump-pill">③ Chốt Nghĩa ẩn &amp; Cảm xúc</button>
+          </div>
+        </div>
+
+        <div class="khtn-surface p-4 sm:p-5 space-y-4">
+          <div class="space-y-2">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">Chọn ngữ liệu để soi trên sơ đồ:</div>
+            <div id="labPresetList" class="grid gap-2"></div>
+          </div>
+          <div id="b02LabReadout" class="space-y-2.5"></div>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <button type="button" id="labTtsBtn" class="khtn-cta-subtle min-h-[44px]">🔊 Nghe phân tích 3 bước</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-6"><div id="chQuizMount" class="space-y-6"></div></section>
+  </main>
+
+  <footer class="mx-auto max-w-5xl px-4 pb-10 sm:px-6">
+    <div class="khtn-surface p-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="khtn-cta-subtle min-h-[44px] inline-flex items-center">🏠 Về Bản đồ Ngữ văn 6</a>
+      <a href="bai-03-yeu-thuong-va-chia-se.html" class="khtn-cta min-h-[44px] inline-flex items-center">Sang Bài 3 · Yêu thương và chia sẻ →</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var LAB_PRESETS = [
+        {
+          id: 'nang-chay', mode: '🔍 Cầu nối Ẩn dụ 2 tầng (Chuyển đổi cảm giác)', source: 'Hoàng Trung Thông · Những cánh buồm',
+          label: '☀️ Ẩn dụ: "Ánh nắng chảy đầy vai"', quote: '“Ánh nắng chảy đầy vai”',
+          bHead: 'TẦNG B · ĐỘNG TỪ', bTitle: 'Từ "chảy"', bSub: 'Chuyển động chất lỏng',
+          midHead: 'CẦU TƯƠNG ĐỒNG', midTitle: 'Tràn trề, mềm mại', midSub: 'Lan tỏa không ngừng',
+          aHead: 'TẦNG A · NGHĨA ẨN', aTitle: 'Ánh nắng ban mai', aSub: 'Phủ đầy vai cha con',
+          effectHead: '🎯 GỢI CẢM & THÔNG ĐIỆP (BƯỚC 3 BAREM)', effectText: 'Gợi khung cảnh biển sớm ấm áp và tình cha con chan hòa yêu thương',
+          s1: '<strong>Bước 1 (Gọi tên + Chỉ ra):</strong> Biện pháp <strong>ẩn dụ chuyển đổi cảm giác</strong> ở động từ <em>chảy</em> (lấy cảm giác dòng nước tả ánh nắng).',
+          s2: '<strong>Bước 2 (Gợi hình):</strong> Gợi ánh nắng vàng rực như dòng suối nhẹ nhàng tràn trề phủ kín bờ vai hai cha con.',
+          s3: '<strong>Bước 3 (Gợi cảm):</strong> Lan tỏa không khí buổi sớm thanh bình, tôn vinh tình cảm cha con ấm áp, gắn bó.'
+        },
+        {
+          id: 'mat-troi-me', mode: '🔍 Cầu nối Ẩn dụ 2 tầng (Phẩm chất)', source: 'Nguyễn Khoa Điềm · Dẫn chứng SGK tr. 47',
+          label: '🌞 Ẩn dụ: "Mặt trời của mẹ, em nằm trên lưng"', quote: '“Mặt trời của mẹ, em nằm trên lưng”',
+          bHead: 'TẦNG B · HÌNH ẢNH', bTitle: '“Mặt trời”', bSub: 'Nguồn sáng & sự sống',
+          midHead: 'CẦU TƯƠNG ĐỒNG', midTitle: 'Tỏa sáng, sưởi ấm', midSub: 'Truyền sức mạnh sống',
+          aHead: 'TẦNG A · NGHĨA ẨN', aTitle: 'Em bé trên lưng mẹ', aSub: 'Niềm tin & hi vọng',
+          effectHead: '🎯 GỢI CẢM & THÔNG ĐIỆP (BƯỚC 3 BAREM)', effectText: 'Khẳng định tình yêu con vô bờ bến: con là nguồn sáng rạng ngời của đời mẹ',
+          s1: '<strong>Bước 1 (Gọi tên + Chỉ ra):</strong> Biện pháp <strong>ẩn dụ</strong> ở hình ảnh <em>Mặt trời</em> trong dòng thơ thứ hai (không dùng từ so sánh).',
+          s2: '<strong>Bước 2 (Gợi hình):</strong> Mặt trời chiếu sáng muôn loài, tương đồng với em bé đem lại niềm vui và hơi ấm cho cuộc đời mẹ.',
+          s3: '<strong>Bước 3 (Gợi cảm):</strong> Bộc lộ <strong>tình mẫu tử thiêng liêng, tha thiết</strong> và niềm hi vọng lớn lao người mẹ gửi nơi con.'
+        },
+        {
+          id: 'may-va-song', mode: '🔍 Cầu nối Ẩn dụ 2 tầng (Biểu tượng)', source: 'R. Ta-go · Mây và sóng',
+          label: '🌊 Ẩn dụ: Hình ảnh "Mây" và "Sóng"', quote: '“Người trên mây” và “Người trong sóng”',
+          bHead: 'TẦNG B · THIÊN NHIÊN', bTitle: '“Mây” & “Sóng”', bSub: 'Bầu trời & biển rộng',
+          midHead: 'CẦU TƯƠNG ĐỒNG', midTitle: 'Rộng lớn, lung linh', midSub: 'Đầy sức mời gọi',
+          aHead: 'TẦNG A · NGHĨA ẨN', aTitle: 'Thú vui, cám dỗ đẹp', aSub: 'Thế giới bên ngoài',
+          effectHead: '🎯 GỢI CẢM & THÔNG ĐIỆP (BƯỚC 3 BAREM)', effectText: 'Khẳng định tình yêu mẹ sâu nặng vượt qua mọi cuộc chơi hấp dẫn ngoài kia',
+          s1: '<strong>Bước 1 (Gọi tên + Chỉ ra):</strong> Hình ảnh <strong>ẩn dụ</strong> <em>mây</em> và <em>sóng</em> cùng những người mời gọi em bé đi chơi.',
+          s2: '<strong>Bước 2 (Gợi hình):</strong> Gợi liên tưởng tới những trò chơi, ước mơ phiêu lưu và sức hút mênh mông của thế giới bên ngoài.',
+          s3: '<strong>Bước 3 (Gợi cảm):</strong> Làm nổi bật sức mạnh của <strong>tình mẫu tử bền chặt</strong>: hạnh phúc lớn nhất vẫn là ở bên mẹ.'
+        },
+        {
+          id: 'diep-tu', mode: '🎵 Nhịp Điệp ngữ ngân vang (Đầu dòng)', source: 'Xuân Quỳnh · Chuyện cổ tích về loài người',
+          label: '🎵 Điệp ngữ: "Từ cái hoa... Từ cánh cò..."', quote: '“Từ cái hoa rất thơm / Từ cánh cò rất trắng / Từ vị gừng rất đắng...”',
+          bHead: 'NHỊP 1 · TỪ LẶP', bTitle: 'Điệp từ “Từ” (7 lần)', bSub: 'Lặp ở đầu dòng thơ',
+          midHead: 'CẦU NHỊP ĐIỆU', midTitle: 'Nhịp 2/3 tha thiết', midSub: 'Ngân vang như lời ru',
+          aHead: 'NỘI DUNG NHẤN MẠNH', aTitle: 'Cội nguồn lời ru mẹ', aSub: 'Thiên nhiên & tảo tần',
+          effectHead: '🎯 GỢI CẢM & THÔNG ĐIỆP (BƯỚC 3 BAREM)', effectText: 'Khắc sâu tình yêu thương bao la và nỗi nhọc nhằn mẹ chắt chiu vào lời ru',
+          s1: '<strong>Bước 1 (Gọi tên + Chỉ ra):</strong> Biện pháp <strong>điệp ngữ</strong> lặp lại từ <em>Từ</em> (7 lần) cùng cấu trúc <em>Từ ... rất ...</em>.',
+          s2: '<strong>Bước 2 (Tạo nhịp & nhấn mạnh):</strong> Tạo âm điệu ngọt ngào như tiếng ru đong đưa, nhấn mạnh nguồn cội phong phú của lời hát mẹ mang về.',
+          s3: '<strong>Bước 3 (Gợi cảm):</strong> Gợi niềm <strong>xúc động, biết ơn sâu sắc</strong> trước tình yêu và sự tảo tần của mẹ.'
+        },
+        {
+          id: 'diep-lan', mode: '🎵 Nhịp Điệp ngữ nối tiếp (Liên hoàn)', source: 'R. Ta-go · Mây và sóng',
+          label: '🎵 Điệp ngữ: "Con lăn, lăn, lăn mãi..."', quote: '“Con lăn, lăn, lăn mãi rồi sẽ cười vang vỡ tan vào lòng mẹ”',
+          bHead: 'NHỊP 1 · ĐỘNG TỪ LẶP', bTitle: '“lăn, lăn, lăn mãi”', bSub: 'Lặp 3 lần liên tiếp',
+          midHead: 'CẦU NHỊP ĐIỆU', midTitle: 'Dồn dập, rộn ràng', midSub: 'Sóng nối sóng xô bờ',
+          aHead: 'NỘI DUNG NHẤN MẠNH', aTitle: 'Niềm vui hồn nhiên', aSub: 'Sa vào vòng tay mẹ',
+          effectHead: '🎯 GỢI CẢM & THÔNG ĐIỆP (BƯỚC 3 BAREM)', effectText: 'Diễn tả hạnh phúc trọn vẹn, hồn nhiên khi em bé được hòa tan vào lòng mẹ',
+          s1: '<strong>Bước 1 (Gọi tên + Chỉ ra):</strong> Biện pháp <strong>điệp ngữ nối tiếp</strong> lặp động từ <em>lăn</em> ba lần liền nhau (<em>lăn, lăn, lăn mãi</em>).',
+          s2: '<strong>Bước 2 (Tạo nhịp & nhấn mạnh):</strong> Gợi nhịp sóng biển cuộn trào liên tiếp và cử chỉ nũng nịu, tinh nghịch đầy sức sống của em bé.',
+          s3: '<strong>Bước 3 (Gợi cảm):</strong> Tôn vinh <strong>niềm hạnh phúc ngọt ngào, bình yên</strong> của đứa con trong vòng tay bao dung của mẹ.'
+        }
+      ];
+
+      var activePresetIdx = 0;
+      var activeStepFocus = 1;
+      function setTxt(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; }
+
+      function renderLab() {
+        var p = LAB_PRESETS[activePresetIdx];
+        if (!p) return;
+        setTxt('labModeBadge', p.mode); setTxt('labSourceBadge', p.source); setTxt('svgQuote', p.quote);
+        setTxt('svgBHead', p.bHead); setTxt('svgBTitle', p.bTitle); setTxt('svgBSub', p.bSub);
+        setTxt('svgMidHead', p.midHead); setTxt('svgMidTitle', p.midTitle); setTxt('svgMidSub', p.midSub);
+        setTxt('svgAHead', p.aHead); setTxt('svgATitle', p.aTitle); setTxt('svgASub', p.aSub);
+        setTxt('svgEffectHead', p.effectHead); setTxt('svgEffectText', p.effectText);
+        var nB = document.getElementById('svgNodeB'), nM = document.getElementById('svgNodeMid'), nA = document.getElementById('svgNodeA'), nE = document.getElementById('svgEffectBox');
+        if (nB) nB.setAttribute('opacity', activeStepFocus === 1 ? '1' : '0.78');
+        if (nM) nM.setAttribute('opacity', activeStepFocus === 2 ? '1' : '0.82');
+        if (nA) nA.setAttribute('opacity', activeStepFocus === 3 ? '1' : '0.78');
+        if (nE) nE.setAttribute('stroke-width', activeStepFocus === 3 ? '2.8' : '1.6');
+
+        var listEl = document.getElementById('labPresetList');
+        if (listEl) {
+          listEl.innerHTML = LAB_PRESETS.map(function (item, idx) {
+            return '<button type="button" data-lab-preset="' + idx + '" class="' + (idx === activePresetIdx ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] w-full text-left justify-start">' + item.label + '</button>';
+          }).join('');
+          listEl.querySelectorAll('[data-lab-preset]').forEach(function (btn) {
+            btn.addEventListener('click', function () { activePresetIdx = parseInt(btn.getAttribute('data-lab-preset'), 10); renderLab(); });
+          });
+        }
+        document.querySelectorAll('[data-focus-step]').forEach(function (btn) {
+          btn.classList.toggle('is-active', parseInt(btn.getAttribute('data-focus-step'), 10) === activeStepFocus);
+        });
+        var ro = document.getElementById('b02LabReadout');
+        if (ro) ro.innerHTML = '<div class="khtn-lab-readout">' + p.s1 + '</div><div class="khtn-lab-readout">' + p.s2 + '</div><div class="khtn-lab-readout">' + p.s3 + '</div>';
+      }
+
+      window.ChapterEngine.init({
+        id: 'b02',
+        bridge: {
+          prev: { href: 'bai-01-toi-va-cac-ban.html', label: 'Bài 1 · Tôi và các bạn' },
+          next: { href: 'bai-03-yeu-thuong-va-chia-se.html', label: 'Bài 3 · Yêu thương và chia sẻ' },
+          why: 'Từ thế giới truyện đồng thoại nhìn ra bạn bè (Bài 1), Bài 2 mở cánh cửa thơ ca và lòng nhân hậu để gắn kết mái ấm gia đình, làm nền cho truyện ngắn giàu tình người ở Bài 3.'
+        },
+        code: 'Bài 2', title: 'Gõ cửa trái tim',
+        principleTitle: 'Thơ gửi gắm tình cảm qua hình ảnh cô đọng, nhịp điệu và chi tiết kể–tả',
+        principle: 'Nguyên lý gốc của Bài 2: Thơ dùng ngôn ngữ giàu nhạc điệu, ẩn dụ, điệp ngữ và các yếu tố tự sự–miêu tả làm cầu nối để đánh thức tình yêu thương gia đình trong trái tim người đọc.',
+        ttsSummary: 'Bài 2 Gõ cửa trái tim. Nguyên lý gốc: Thơ dùng hình ảnh cô đọng, nhịp điệu, ẩn dụ, điệp ngữ và yếu tố tự sự miêu tả để bộc lộ tình yêu thương gia đình chân thành qua bốn văn bản Chuyện cổ tích về loài người, Mây và sóng, Bức tranh của em gái tôi và Những cánh buồm.',
+        lessons: window.VAN6_CHAPTER_LESSONS.b02,
+        formulaHeading: '🙈 Bảng đối chiếu cốt lõi Bài 2 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Nội dung trọng tâm', 'Bản chất & Dấu hiệu chuẩn SGK', 'Mẹo nhớ & Áp dụng 10đ'],
+        formulaTable: [
+          ['Thơ có yếu tố tự sự – miêu tả', 'Có câu chuyện, nhân vật, cảnh vật nhưng tất cả nhằm bộc lộ tình cảm, cảm xúc', 'Không nhầm với truyện ngắn; luôn hỏi: chi tiết kể–tả này gửi gắm tình cảm gì?'],
+          ['Ẩn dụ vs So sánh', 'Ẩn dụ gọi tên A bằng B nhờ nét tương đồng, KHÔNG có từ so sánh (như, tựa, là)', 'Phân tích đủ 3 bước: Gọi tên + Chỉ từ → Gợi hình tương đồng → Gợi cảm'],
+          ['Điệp ngữ & Sắc thái từ', 'Điệp ngữ lặp từ/cụm từ có chủ ý; từ đắt gợi dáng vẻ sống động (nhô khác lên)', 'Gắn nhịp lặp với cảm xúc nhấn mạnh; không thay "bọn tớ" bằng "chúng ta"'],
+          ['Đoạn văn cảm xúc thơ', '1 đoạn liền không xuống dòng (7–10 câu): Mở (bài, tác giả) → Thân (kể–tả, nghệ thuật) → Kết', 'Đan cảm xúc thật với chi tiết tiêu biểu; tuyệt đối không chỉ tóm tắt xuôi']
+        ],
+        trapsHeading: '⚠️ 3 Bẫy hay mất điểm ở Bài 2',
+        traps: [
+          { title: 'Bẫy 1 · Gọi "Mây và sóng" là truyện ngắn vì không gieo vần', wrong: 'Nhìn dòng dài ngắn không bằng nhau liền cho rằng tác phẩm là truyện kể.', right: 'Là <strong>thơ văn xuôi</strong>: chứa đựng cảm xúc mãnh liệt, hình ảnh kì ảo và nhịp lặp giàu nhạc điệu.' },
+          { title: 'Bẫy 2 · Phân tích Ẩn dụ / Điệp ngữ viết chung chung 1 câu', wrong: 'Chỉ ghi "làm câu thơ thêm hay, sinh động và giàu hình ảnh".', right: 'Viết đủ <strong>3 bước barem</strong>: Gọi tên & trích từ → Gợi hình/tạo nhịp cụ thể → Gợi cảm & thông điệp.' },
+          { title: 'Bẫy 3 · Tách đoạn văn cảm xúc thành 3 đoạn xuống dòng', wrong: 'Cứ hết Mở đoạn và Thân đoạn lại xuống dòng lùi đầu dòng như bài văn.', right: '<strong>Đoạn văn</strong> chỉ lùi đầu dòng 1 lần duy nhất và kết thúc bằng 1 dấu chấm câu.' }
+        ],
+        essaysHeading: '✍️ Tự luận chuẩn Barem (SGK & Nâng cao 9–10đ)',
+        essays: [
+          {
+            id: 'b02-e1', badge: 'Chuẩn SGK · Đọc hiểu', level: 'basic',
+            title: 'Vì sao trong "Bức tranh của em gái tôi", người anh lại nói thầm: "Không phải con đâu. Đấy là tâm hồn và lòng nhân hậu của em gái con đấy"?',
+            hint: 'Đối chiếu cách người anh từng đối xử với em và cách Kiều Phương vẽ anh trong bức tranh giải Nhất.',
+            steps: [
+              '<strong>Bước 1 — Nêu bối cảnh:</strong> Trước cuộc thi, người anh từng tự ti, ghen tị và nhiều lần gắt gỏng, đẩy em gái ra xa.',
+              '<strong>Bước 2 — Soi bức tranh:</strong> Thế nhưng bé Kiều Phương vẫn chọn vẽ anh trai với ánh sáng đẹp đẽ, suy tư, mơ mộng vì xem anh là người thân thuộc nhất.',
+              '<strong>Bước 3 — Chốt ý nghĩa lời nói thầm:</strong> Người anh xấu hổ nhận ra vẻ đẹp hoàn hảo trong tranh chính là tấm gương phản chiếu <strong>tâm hồn trong sáng, bao dung và lòng nhân hậu</strong> của em gái — qua đó nhân vật thực sự thức tỉnh.'
+            ]
+          },
+          {
+            id: 'b02-e2', badge: 'Nâng cao 9–10đ · Viết đoạn văn', level: 'adv',
+            title: 'Lập dàn ý 4 nhịp cho đoạn văn (khoảng 150–200 chữ) ghi lại cảm xúc về bài thơ "Mây và sóng" của R. Ta-go.',
+            hint: 'Giữ chặt cấu trúc 1 đoạn liền mạch: Mở (tác giả–cảm xúc) → Thân (lời thoại & trò chơi + nghệ thuật lặp biến hóa) → Kết (tình mẫu tử).',
+            steps: [
+              '<strong>Mở đoạn (1–2 câu):</strong> Bài thơ <em>Mây và sóng</em> của nhà thơ Ấn Độ R. Ta-go đã để lại trong em niềm xúc động sâu sắc về tình mẫu tử thiêng liêng.',
+              '<strong>Thân đoạn — Chi tiết kể & tả (3–4 câu):</strong> Ấn tượng với lời mời gọi hấp dẫn của người "trên mây", "trong sóng" khiến em bé tò mò, nhưng em vẫn kiên quyết từ chối để ở bên mẹ; yêu nhất trò chơi sáng tạo biến mẹ thành vầng trăng, bến bờ kì lạ và mái nhà thành bầu trời xanh thẳm.',
+              '<strong>Thân đoạn — Đánh giá nghệ thuật (1–2 câu):</strong> Giọng kể hồn nhiên, lời thoại tự nhiên, cấu trúc lặp có biến hóa cùng hình ảnh ẩn dụ lung linh giúp tình cảm mẹ con hiện lên vừa kì diệu vừa gần gũi.',
+              '<strong>Kết đoạn (1–2 câu):</strong> Khép lại bài thơ, em càng thấm thía rằng không có thế giới thần tiên nào hạnh phúc bằng vòng tay yêu thương của mẹ.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Chuyển đổi bối cảnh · Thể thơ', q: 'Đọc đoạn thơ mới: "Đèn khuya mẹ vẫn thức / Đan áo ấm cho con / Mũi len đều khe khẽ / Trăng ngoài hiên đã tròn." Nhận xét nào ĐÚNG nhất?', opts: ['Đây là truyện ngắn vì có nhân vật mẹ và hoạt động đan áo', 'Đây là bài thơ năm chữ dùng chi tiết kể–tả để bộc lộ tình mẹ ấm áp', 'Đây là văn bản thông tin hướng dẫn kĩ thuật đan áo len', 'Đây là thơ lục bát vì có bốn dòng ngắn'], ans: 1, exp: 'Mỗi dòng có đúng 5 tiếng (thơ năm chữ), vần chân "con – tròn", mượn chi tiết mẹ thức khuya đan áo để gửi gắm tình thương sâu nặng.' },
+          { tag: 'Chuyển đổi bối cảnh · Ẩn dụ vs So sánh', q: 'Câu văn nào dưới đây sử dụng biện pháp tu từ ẨN DỤ (không phải So sánh)?', opts: ['Lời khuyên của bố dịu dàng như làn gió mát mùa hạ', 'Mái ấm gia đình là điểm tựa vững chắc nhất của mỗi người', 'Những hạt giống yêu thương bà gieo từ thuở nhỏ đã nở hoa trong lòng cháu', 'Ngôi nhà nhỏ bên triền đê sáng rực ánh đèn mỗi buổi tối'], ans: 2, exp: '"Hạt giống yêu thương... nở hoa" giấu hoàn toàn từ so sánh, lấy hình ảnh hạt giống nảy nở để ẩn dụ cho những bài học nhân ái lớn dần trong tâm hồn.' },
+          { tag: 'Chuyển đổi bối cảnh · Sắc thái từ', q: 'Trong câu "Ngọn lửa nhỏ bập bùng sưởi ấm gian bếp chiều đông", vì sao dùng "bập bùng" tinh tế hơn từ "cháy"?', opts: ['Vì "bập bùng" gợi cả ánh sáng lúc tỏ lúc mờ lẫn cảm giác ấm áp, sinh động hơn từ "cháy" chung chung', 'Vì từ "cháy" không phải là động từ tiếng Việt', 'Vì "bập bùng" là danh từ chỉ củi khô', 'Vì dùng "bập bùng" làm câu ngắn đi một nửa'], ans: 0, exp: 'Từ láy "bập bùng" tạo hình ảnh ánh lửa nhảy múa sống động và hơi ấm quây quần, giàu sức gợi hơn hẳn từ trung tính "cháy".' },
+          { tag: 'Chuyển đổi bối cảnh · Biện pháp Điệp ngữ', q: 'Trong hai dòng: "Về nhà nghe tiếng cười giòn / Về nhà thấy bữa cơm ngon mẹ chờ", điệp ngữ "Về nhà" có tác dụng nổi bật nhất là gì?', opts: ['Kể lại quãng đường từ trường về nhà rất xa', 'Tạo nhịp điệu tha thiết và nhấn mạnh niềm mong mỏi, hạnh phúc bình yên khi trở về tổ ấm', 'Giải thích cách nấu một bữa cơm ngon cho gia đình', 'Cho thấy nhân vật quên mang theo chìa khóa cửa'], ans: 1, exp: 'Lặp cụm từ "Về nhà" ở đầu hai dòng tạo nhạc điệu rộn ràng và khắc sâu cảm giác ấm áp, mong ngóng mái ấm.' },
+          { tag: 'Chuyển đổi bối cảnh · Kỹ năng Viết đoạn văn', q: 'Khải viết một đoạn văn cảm xúc bài thơ gồm 9 câu nhưng tách ra thành 3 đoạn nhỏ (Mở, Thân, Kết) để nhìn cho thoáng. Cách trình bày này mắc lỗi gì?', opts: ['Không mắc lỗi gì, càng tách nhiều đoạn càng được điểm cộng', 'Sai hình thức đoạn văn: đoạn văn bắt buộc viết liền 1 khối, chỉ lùi đầu dòng 1 lần duy nhất', 'Thiếu số thứ tự 1, 2, 3 ở đầu mỗi đoạn nhỏ', 'Đoạn văn chỉ được phép dài tối đa đúng 3 câu'], ans: 1, exp: 'Yêu cầu viết ĐOẠN VĂN bắt buộc trình bày trong 1 khối liền mạch (không xuống dòng), vẫn bảo đảm đủ 3 phần Mở – Thân – Kết bên trong.' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('[data-focus-step]').forEach(function (btn) {
+            btn.addEventListener('click', function () { activeStepFocus = parseInt(btn.getAttribute('data-focus-step'), 10); renderLab(); });
+          });
+          var ttsBtn = document.getElementById('labTtsBtn');
+          if (ttsBtn) {
+            ttsBtn.addEventListener('click', function () {
+              var p = LAB_PRESETS[activePresetIdx];
+              if (p && window.startTTS) window.startTTS('b02-lab-tts-' + p.id, p.label, p.label + '. ' + [p.s1, p.s2, p.s3].join(' ').replace(/<[^>]+>/g, ''));
+            });
+          }
+          renderLab();
+          if (window.SubjectProgress && window.SubjectProgress.markTaskDone) window.SubjectProgress.markTaskDone('lab-b02', true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

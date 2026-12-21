@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="ngu_van_6_theme" />
+  <title>Bài 4: Quê hương yêu dấu — Ngữ văn 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/b04-data.js"></script>
+  <script src="assets/data/adv/b04-adv.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="tho">
+  <header class="khtn-header">
+    <div class="max-w-6xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html" class="khtn-back-link"><span>←</span><span>Bản đồ Ngữ văn 6</span></a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="hidden sm:inline text-sm font-extrabold khtn-nums mr-1" style="color: var(--sub-nangcao);"></span>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn"><span>🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6 flex-1">
+    <div class="space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-extrabold">🌾 Bài 4 · Quê hương yêu dấu (SGK Tập 1 · tr. 88–107)</h1>
+      <p class="text-base khtn-muted">Thơ lục bát &amp; biến thể · Ca dao, Chuyện cổ nước mình, Cây tre Việt Nam · Đồng âm, Đa nghĩa, Hoán dụ · Tập làm thơ &amp; Viết đoạn cảm xúc.</p>
+    </div>
+
+    <!-- CHẶNG 1: NGUYÊN LÝ GỐC & LÝ THUYẾT CỐT LÕI -->
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <!-- CHẶNG 2: PHÒNG LAB SVG SPLIT-WORKBENCH -->
+    <section id="panel-lab" class="hidden space-y-5">
+      <article class="khtn-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold">🧪 Xưởng kiểm định Luật thơ Lục bát (6–8) &amp; Biến thể</h2>
+            <p class="text-base khtn-muted">Chuyển 3 mẫu thơ để xem lưới tiếng tự bật thanh Bằng (B) / Trắc (T) tại vị trí 2–4–6–8, cung vần 6→6→8 và đối thanh Huyền ↔ Ngang!</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="lbBtn0" onclick="selectLbPreset(0)" class="toan-preset-btn">Mẫu 1: Chuẩn (6 Huyền ↔ 8 Ngang)</button>
+            <button type="button" id="lbBtn1" onclick="selectLbPreset(1)" class="toan-preset-btn">Mẫu 2: Chuẩn (6 Ngang ↔ 8 Huyền)</button>
+            <button type="button" id="lbBtn2" onclick="selectLbPreset(2)" class="toan-preset-btn">Mẫu 3: Lục bát biến thể</button>
+          </div>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="lbSvg" viewBox="0 0 620 278" class="w-full h-auto" role="img" aria-label="Sơ đồ lưới tiếng kiểm định luật bằng trắc và vần lưng thơ lục bát"></svg>
+          </div>
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface-soft p-4 space-y-2.5">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">🎛️ Bật / Tắt lớp soi trên lưới thơ:</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="togTone" onclick="toggleLbLayer('tone')" class="khtn-cta min-h-[44px]">✓ Thanh 2–4–6–8</button>
+                <button type="button" id="togRhyme" onclick="toggleLbLayer('rhyme')" class="khtn-cta min-h-[44px]">✓ Cung vần 6→6→8</button>
+                <button type="button" id="togContrast" onclick="toggleLbLayer('contrast')" class="khtn-cta min-h-[44px]">✓ Đối Huyền↔Ngang</button>
+              </div>
+            </div>
+            <div id="lbReadout" class="khtn-lab-readout space-y-2"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="khtn-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-extrabold">🔍 Máy phân loại nhanh: Từ đồng âm · Từ đa nghĩa · Hoán dụ</h3>
+            <p class="text-base khtn-muted">Chạm từng thẻ tình huống rồi chọn đúng loại để xem phép thử phân biệt tức thì!</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectTvCase(0)" class="toan-preset-btn">1. Đường lên / Đường mía</button>
+            <button type="button" onclick="selectTvCase(1)" class="toan-preset-btn">2. Cổ cò / Cổ bình</button>
+            <button type="button" onclick="selectTvCase(2)" class="toan-preset-btn">3. Áo chàm / Mái nhà tranh</button>
+          </div>
+        </div>
+        <div id="tvLabBox" class="space-y-3"></div>
+      </article>
+    </section>
+
+    <!-- CHẶNG 3: BẪY & TỰ LUẬN 9-10Đ -->
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+
+    <!-- CHẶNG 4: QUIZ 5 SAO -->
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <footer class="border-t khtn-divider mt-8" style="background-color: var(--surface);">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-sm khtn-muted">
+      <div>Bài 4 · Ngữ văn 6 (Lớp 6A03)</div>
+      <a href="bai-05-nhung-neo-duong-xu-so.html" class="font-bold hover:underline" style="color: var(--accent);">Sang Bài 5: Những nẻo đường xứ sở →</a>
+    </div>
+  </footer>
+
+  <script>
+    const LB_PRESETS = [
+      {
+        title: 'Lục bát chuẩn — Ca dao Thăng Long (6 Huyền ↔ 8 Ngang)', kind: 'Lục bát chuẩn (6 – 8 – 6)',
+        rhythm: 'Nhịp chẵn 2/2/2 và 4/4 — êm ái, ngân vang',
+        contrast: 'Tiếng 6 dòng bát “gà” (B-huyền) ↔ Tiếng 8 “Xương” (B-ngang): ĐẠT chuẩn đối thanh!',
+        rhymeNote: 'Vần lưng “đà” (6) → “gà” (6) [vần -a] · Vần nối “Xương” (8) → “sương” (6) [vần -ương].',
+        lines: [
+          { tag: '6', words: [['Gió','T'],['đưa','B'],['cành','B'],['trúc','T'],['la','B'],['đà','B·h']], rIdx: [5] },
+          { tag: '8', words: [['Tiếng','T'],['chuông','B'],['Trấn','T'],['Võ','T'],['canh','B'],['gà','B·h'],['Thọ','T'],['Xương','B·n']], rIdx: [5,7], contrastOk: true },
+          { tag: '6', words: [['Mịt','T'],['mù','B'],['khói','T'],['toả','T'],['ngàn','B'],['sương','B·n']], rIdx: [5] }
+        ],
+        arcs: [{ r1: 0, c1: 5, r2: 1, c2: 5, lbl: 'Vần 6→6 (-a)' }, { r1: 1, c1: 7, r2: 2, c2: 5, lbl: 'Vần 8→6 (-ương)' }]
+      },
+      {
+        title: 'Lục bát chuẩn — Tự sáng tác về quê hương (6 Ngang ↔ 8 Huyền)', kind: 'Lục bát chuẩn (6 – 8 – 6)',
+        rhythm: 'Nhịp chẵn 2/2/2 và 4/4 — dịu nhẹ, tròn vành',
+        contrast: 'Tiếng 6 dòng bát “nga” (B-ngang) ↔ Tiếng 8 “làng” (B-huyền): ĐẠT chuẩn đảo chiều đối thanh!',
+        rhymeNote: 'Vần lưng “la” (6) → “nga” (6) [vần -a] · Vần nối “làng” (8) → “vàng” (6) [vần -àng].',
+        lines: [
+          { tag: '6', words: [['Đồng','B'],['quê','B'],['nắng','T'],['trải','T'],['bao','B'],['la','B·n']], rIdx: [5] },
+          { tag: '8', words: [['Tiếng','T'],['hò','B'],['êm','B'],['ái','T'],['ngân','B'],['nga','B·n'],['xóm','T'],['làng','B·h']], rIdx: [5,7], contrastOk: true },
+          { tag: '6', words: [['Chiều','B'],['thu','B'],['óng','T'],['ả','T'],['lúa','T'],['vàng','B·h']], rIdx: [5] }
+        ],
+        arcs: [{ r1: 0, c1: 5, r2: 1, c2: 5, lbl: 'Vần 6→6 (-a)' }, { r1: 1, c1: 7, r2: 2, c2: 5, lbl: 'Vần 8→6 (-àng)' }]
+      },
+      {
+        title: 'Lục bát biến thể — Ca dao xứ Huế (Đổi số tiếng 8–8–6 & vị trí vần)', kind: 'Lục bát biến thể (8 – 8 – 6)',
+        rhythm: 'Nhịp linh hoạt 4/4 kéo dài, gợi con đò lướt êm trên sông Hương',
+        contrast: 'Biến thể thanh: Dòng 2 tiếng 6 là “ngã” (Trắc!), tiếng 7 “ba” (ngang) ↔ tiếng 8 “Sình” (huyền).',
+        rhymeNote: 'Vần biến thể “Ba” (4) → “qua” (6) → “ba” (7 dòng 2) · Vần thông “Sình” (8) → “chênh” (6 dòng 3).',
+        lines: [
+          { tag: '8*', words: [['Đò','B'],['từ','B'],['Đông','B'],['Ba','B·n'],['đò','B'],['qua','B·n'],['Đập','T'],['Đá','T']], rIdx: [3,5] },
+          { tag: '8*', words: [['Đò','B'],['về','B'],['Vĩ','T'],['Dạ','T'],['thẳng','T'],['ngã','T*'],['ba','B·n'],['Sình','B·h']], rIdx: [6,7], contrastOk: false },
+          { tag: '6', words: [['Lờ','B'],['đờ','B'],['bóng','T'],['ngả','T'],['trăng','B'],['chênh','B·n']], rIdx: [5] }
+        ],
+        arcs: [{ r1: 0, c1: 5, r2: 1, c2: 6, lbl: 'Biến thể 6→7 (-a)' }, { r1: 1, c1: 7, r2: 2, c2: 5, lbl: 'Vần thông 8→6' }]
+      }
+    ];
+    const TV_CASES = [
+      { prompt: '“Đường lên xứ Lạng bao xa?” vs “Mía là nguyên liệu để làm đường.”', ans: 0, exp: 'Từ đồng âm! “Đường” (lối đi) và “đường” (chất ngọt) giống vỏ âm nhưng nghĩa hoàn toàn tách rời, không liên hệ gì.' },
+      { prompt: '“Con cò có cái cổ cao.” vs “Chiếc bình gốm cổ cao.”', ans: 1, exp: 'Từ đa nghĩa! Cùng có sợi dây nghĩa gốc chỉ phần thắt nhỏ nối giữa đầu và thân của vật (cơ thể → đồ vật).' },
+      { prompt: '“Áo chàm đưa buổi phân li” & “Tre giữ mái nhà tranh, giữ đồng lúa chín.”', ans: 2, exp: 'Hoán dụ! Dựa trên quan hệ gần gũi thực tế (trang phục chỉ người Việt Bắc; mái nhà, đồng lúa chỉ cuộc sống yên bình).' }
+    ];
+    let lbIdx = 0, tvIdx = 0, tvPicked = -1;
+    const lbLayers = { tone: true, rhyme: true, contrast: true };
+    function selectLbPreset(i) { lbIdx = i; renderLbLab(); }
+    function toggleLbLayer(k) { lbLayers[k] = !lbLayers[k]; renderLbLab(); }
+    function renderLbLab() {
+      const p = LB_PRESETS[lbIdx], colX = c => 58 + c * 68, rowY = r => 46 + r * 82;
+      [0,1,2].forEach(i => { const b = document.getElementById('lbBtn' + i); if (b) b.style.borderColor = i === lbIdx ? 'var(--active-beacon)' : ''; });
+      [['tone','togTone','Thanh 2–4–6–8'],['rhyme','togRhyme','Cung vần 6→6→8'],['contrast','togContrast','Đối Huyền↔Ngang']].forEach(it => {
+        const el = document.getElementById(it[1]);
+        if (el) { el.className = (lbLayers[it[0]] ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px]'; el.textContent = (lbLayers[it[0]] ? '✓ ' : '○ ') + it[2]; }
+      });
+      let svg = `<text x="310" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--page-accent)">${p.title}</text>`;
+      p.lines.forEach((ln, r) => {
+        const y = rowY(r);
+        svg += `<text x="26" y="${y + 27}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--muted)">${ln.tag}</text>`;
+        ln.words.forEach((w, c) => {
+          const x = colX(c), pos = c + 1, isKey = [2,4,6,8].includes(pos), isR = lbLayers.rhyme && ln.rIdx.includes(c), isB = w[1].startsWith('B');
+          let fill = 'var(--surface-soft)', stroke = 'var(--border)', txt = 'var(--ink)';
+          if (lbLayers.tone && isKey) { fill = isB ? 'var(--sub-doc-hieu-soft)' : 'var(--sub-viet-noi-soft)'; stroke = isB ? 'var(--sub-doc-hieu)' : 'var(--sub-viet-noi)'; txt = stroke; }
+          if (isR) { fill = 'var(--page-accent-soft)'; stroke = 'var(--active-beacon)'; txt = 'var(--active-beacon)'; }
+          svg += `<rect x="${x}" y="${y}" width="60" height="44" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${isR ? 2.4 : 1.5}" />` +
+            `<text x="${x + 30}" y="${y + 20}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${txt}">${w[0]}</text>` +
+            `<text x="${x + 30}" y="${y + 37}" text-anchor="middle" font-size="11" font-weight="700" fill="${lbLayers.tone && isKey ? txt : 'var(--muted)'}">${pos}·${w[1]}</text>`;
+        });
+      });
+      if (lbLayers.rhyme) {
+        p.arcs.forEach((a, ai) => {
+          const x1 = colX(a.c1) + 30, y1 = rowY(a.r1) + 45, x2 = colX(a.c2) + 30, y2 = rowY(a.r2) - 2, cx = ai === 0 ? x1 + 26 : Math.max(x1, x2) + 18, cy = (y1 + y2) / 2, clr = ai === 0 ? 'var(--active-beacon)' : 'var(--sub-tieng-viet)';
+          svg += `<path d="M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${clr}" stroke-width="2.6" stroke-dasharray="5 3" /><text x="${cx + (ai === 0 ? 4 : -14)}" y="${cy + 4}" font-size="11.5" font-weight="800" fill="${clr}">${a.lbl}</text>`;
+        });
+      }
+      if (lbLayers.contrast) {
+        const ok = p.lines[1].contrastOk, xA = colX(5) + 30, xB = colX(7) + 30, yC = rowY(1) - 6, cCol = ok ? 'var(--ok)' : 'var(--active-beacon)';
+        svg += `<path d="M ${xA} ${yC} Q ${(xA + xB) / 2} ${yC - 18} ${xB} ${yC}" fill="none" stroke="${cCol}" stroke-width="2.2" /><text x="${(xA + xB) / 2}" y="${yC - 16}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${cCol}">${ok ? 'Đối 6↔8 ✓' : 'Biến thể !'}</text>`;
+      }
+      document.getElementById('lbSvg').innerHTML = svg;
+      document.getElementById('lbReadout').innerHTML =
+        `<div><strong>Thể loại:</strong> <span style="color: var(--page-accent); font-weight: 800;">${p.kind}</span></div>` +
+        `<div><strong>Vần lưng &amp; nối:</strong> ${p.rhymeNote}</div>` +
+        `<div><strong>Kiểm định đối thanh 6–8:</strong> ${p.contrast}</div><div><strong>Nhịp ngắt:</strong> ${p.rhythm}</div>`;
+    }
+    function selectTvCase(i) { tvIdx = i; tvPicked = -1; renderTvLab(); }
+    function pickTvOpt(o) { tvPicked = o; renderTvLab(); }
+    function renderTvLab() {
+      const c = TV_CASES[tvIdx], opts = ['Từ đồng âm', 'Từ đa nghĩa', 'Hoán dụ'];
+      document.getElementById('tvLabBox').innerHTML =
+        `<div class="khtn-surface-soft p-4 text-base font-bold">${c.prompt}</div>` +
+        `<div class="flex flex-wrap gap-2">${opts.map((o, i) => `<button type="button" onclick="pickTvOpt(${i})" class="${tvPicked === -1 ? 'khtn-cta-subtle' : (i === c.ans ? 'khtn-cta' : 'khtn-cta-subtle')} min-h-[44px]">${o}</button>`).join('')}</div>` +
+        (tvPicked !== -1 ? `<div class="khtn-lab-readout"><strong>${tvPicked === c.ans ? '✅ Chuẩn xác!' : '❌ Nhìn lại phép thử nhé:'}</strong> ${c.exp}</div>` : '');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      window.ChapterEngine.init({
+        id: 'b04',
+        bridge: {
+          prev: { href: 'bai-03-yeu-thuong-va-chia-se.html', label: 'Bài 3 · Yêu thương và chia sẻ' },
+          next: { href: 'bai-05-nhung-neo-duong-xu-so.html', label: 'Bài 5 · Những nẻo đường xứ sở' },
+          why: 'Từ tình yêu thương con người (Bài 3) mở rộng sang tình yêu quê hương qua thơ lục bát, làm cầu nối bước sang những chuyến du kí khám phá đất nước (Bài 5).'
+        },
+        code: 'Bài 4',
+        title: 'Quê hương yêu dấu',
+        principleTitle: 'Lục bát ngân bằng vần 6–6–8 & đối thanh — Tiếng Việt soi bằng gốc nghĩa & quan hệ gần',
+        principle: 'Thơ <strong>lục bát (6–8)</strong> truyền tình yêu quê hương nhờ nhịp chẵn, vần lưng <strong>6 → 6 → 8</strong> và đối thanh <strong>Huyền ↔ Ngang</strong> ở tiếng 6–8 (phá lệ khi cần nhấn cảm xúc = <em>lục bát biến thể</em>). Trong Tiếng Việt, tách nghĩa rời nhau là <strong>đồng âm</strong>, nối chung nghĩa gốc là <strong>đa nghĩa</strong>, còn gọi tên qua sự gần gũi thực tế là <strong>hoán dụ</strong>.',
+        ttsSummary: 'Bài 4: Quê hương yêu dấu. Nguyên lý gốc: Thơ lục bát nối dòng 6 và dòng 8 bằng vần lưng 6, 6, 8, thanh Bằng Trắc nhịp nhàng và đối thanh huyền ngang ở tiếng 6 và 8 dòng bát. Qua chùm ca dao quê hương, Chuyện cổ nước mình, Cây tre Việt Nam và Hành trình của bầy ong, ta cảm nhận sâu sắc vẻ đẹp và cốt cách Việt Nam. Trong Tiếng Việt, phân biệt từ đồng âm đứt nghĩa với từ đa nghĩa chung gốc, và nhận diện hoán dụ qua quan hệ gần gũi thực tế.',
+        lessons: window.VAN6_CHAPTER_LESSONS.b04,
+        formulaHeading: '🙈 Bảng Quy tắc Bài 4 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Kiến thức cốt lõi', 'Quy tắc / Công thức nhận diện', 'Mẹo nhớ nhanh 5 giây'],
+        formulaTable: [
+          ['Thơ lục bát chuẩn', 'Cặp 6–8 tiếng · Vần 6→6→8 · Thanh 2(B)–4(T)–6(B)–8(B)', 'Tiếng 6 & 8 dòng bát bắt buộc đối Huyền ↔ Ngang'],
+          ['Lục bát biến thể', 'Đổi số tiếng (VD: 8–8), đổi vị trí vần, phối thanh hoặc nhịp ngắt', 'Khác chuẩn 6–8 nhưng vẫn giữ hơi điệu lục bát'],
+          ['Đồng âm vs Đa nghĩa', 'Đồng âm: nghĩa đứt lìa · Đa nghĩa: chung sợi dây nghĩa gốc', 'Đường đi ≠ đường mía · Cổ cò ↔ cổ bình'],
+          ['Hoán dụ vs Ẩn dụ', 'Hoán dụ: quan hệ tương cận (gần gũi thực tế) · Ẩn dụ: tương đồng', 'Áo chàm, mái nhà tranh = Hoán dụ · Mặt gương = Ẩn dụ']
+        ],
+        trapsHeading: '⚠️ 3 Bẫy hay mất điểm ở Bài 4',
+        traps: [
+          { title: 'Bẫy 1: Thấy 6 và 8 cùng thanh Bằng là chốt đúng luật lục bát', wrong: 'Viết dòng bát có tiếng 6 và 8 cùng thanh ngang (hoặc cùng thanh huyền).', right: 'Phải <strong>đối thanh</strong>: 6 huyền ↔ 8 ngang hoặc 6 ngang ↔ 8 huyền câu thơ mới êm tai!' },
+          { title: 'Bẫy 2: Nhầm Hoán dụ với Ẩn dụ vì cả hai đều không có từ “như”', wrong: 'Gọi “áo chàm” hay “mái nhà tranh” là ẩn dụ.', right: 'Kiểm tra phép thử: <strong>giống nhau</strong> → Ẩn dụ; <strong>đi liền thực tế</strong> (người mặc áo chàm) → Hoán dụ.' },
+          { title: 'Bẫy 3: Viết đoạn văn cảm xúc nhưng tách thành 3 đoạn hoặc quên nghệ thuật', wrong: 'Xuống dòng chia Mở–Thân–Kết riêng và chỉ kể lại nội dung bài thơ.', right: 'Viết liền <strong>1 đoạn duy nhất</strong>, dùng ngôi “em”, vừa nêu cảm xúc nội dung vừa phân tích vần, nhịp, hình ảnh, tu từ.' }
+        ],
+        essaysHeading: '✍️ Tự luận chuẩn Barem Bài 4 (SGK & Nâng cao 9–10đ)',
+        essays: [
+          {
+            id: 'b4-e1', level: 'basic', badge: 'SGK Chuẩn · 8 điểm',
+            title: 'Chỉ ra biện pháp tu từ và nêu tác dụng trong hai câu: “Tre giữ làng, giữ nước, giữ mái nhà tranh, giữ đồng lúa chín.”',
+            hint: 'Câu văn kết hợp đồng thời 3 biện pháp: nhân hóa, điệp ngữ và hoán dụ — gọi đúng tên từng phép rồi gộp tác dụng gợi hình, gợi cảm.',
+            steps: [
+              '<strong>Bước 1 (Gọi tên biện pháp):</strong> Nhân hóa (<em>tre giữ</em> như chiến sĩ), điệp ngữ (lặp từ <em>giữ</em> 4 lần), liệt kê &amp; hoán dụ (<em>mái nhà tranh, đồng lúa chín</em> chỉ cuộc sống bình yên, thành quả lao động của nhân dân).',
+              '<strong>Bước 2 (Tác dụng nghệ thuật):</strong> Tạo nhịp văn dồn dập, hùng tráng, giàu âm hưởng ngợi ca.',
+              '<strong>Bước 3 (Tác dụng nội dung):</strong> Khẳng định công lao to lớn và đức tính trung kiên, gắn bó máu thịt của cây tre trong sự nghiệp bảo vệ quê hương.'
+            ]
+          },
+          {
+            id: 'b4-e2', level: 'adv', badge: '🚀 Nâng cao 9–10đ (NSHM)',
+            title: 'Viết đoạn văn (khoảng 150 chữ) nêu cảm xúc về 4 dòng thơ lục bát: “Đời cha ông với đời tôi / Như con sông với chân trời đã xa / Chỉ còn chuyện cổ thiết tha / Cho tôi nhận mặt ông cha của mình.”',
+            hint: 'Dùng ngôi thứ nhất “em”, bám đủ Mở–Thân–Kết trong 1 đoạn: nhấn phép so sánh “như con sông với chân trời”, từ láy “thiết tha” và ý nghĩa “nhận mặt ông cha”.',
+            steps: [
+              '<strong>Mở đoạn (Ngôi thứ nhất + Giới thiệu):</strong> Bốn dòng thơ trích trong <em>Chuyện cổ nước mình</em> của nhà thơ Lâm Thị Mỹ Dạ đã để lại trong em niềm xúc động sâu lắng về sợi dây gắn kết giữa các thế hệ.',
+              '<strong>Thân đoạn — Nội dung &amp; Nghệ thuật:</strong> Phép so sánh “đời cha ông với đời tôi” tựa “con sông với chân trời đã xa” gợi ra khoảng cách mênh mông của thời gian, khiến em cảm nhận rõ sự xa cách ngàn đời. Thế nhưng, chỉ nhờ những câu chuyện cổ “thiết tha”, khoảng cách ấy được thu hẹp để mỗi người con cháu hôm nay “nhận mặt ông cha” — nhận ra tấm lòng nhân hậu, công bằng và trí tuệ của tổ tiên. Thể thơ lục bát quen thuộc cùng vần lưng “xa – tha” dịu dàng làm lời thơ ngân vang như tiếng tâm tình thầm thì của quá khứ.',
+              '<strong>Kết đoạn (Chốt thông điệp):</strong> Đoạn thơ nhắc em luôn nâng niu kho tàng truyện cổ dân gian để thêm yêu cội nguồn và sống xứng đáng với truyền thống ông cha.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Luật lục bát', q: 'Để hoàn chỉnh dòng bát đúng luật sau câu lục “Chiều quê nắng nhuộm sân trường”, tiếng thứ 6 và thứ 8 nào phù hợp nhất?', opts: ['Tiếng 6: hương (ngang) – Tiếng 8: xanh (ngang)', 'Tiếng 6: thương (ngang) – Tiếng 8: chiều (huyền)', 'Tiếng 6: sương (ngang) – Tiếng 8: nắng (sắc)', 'Tiếng 6: đường (huyền) – Tiếng 8: làng (huyền)'], ans: 1, exp: '“trường” (-ương) vần với “thương” (tiếng 6, B-ngang) và đối thanh với “chiều” (tiếng 8, B-huyền) ⇒ đúng trọn vẹn luật 6–8!' },
+          { tag: 'Đồng âm – Đa nghĩa', q: 'Trong câu “Bác thợ mộc kê lại chân tủ để đặt chậu hoa dưới chân cầu thang”, hai từ “chân” có quan hệ gì?', opts: ['Từ đồng âm vì hai vật hoàn toàn khác nhau', 'Từ đa nghĩa vì cùng chỉ phần dưới cùng nâng đỡ hoặc tiếp giáp', 'Từ trái nghĩa', 'Từ mượn Hán Việt'], ans: 1, exp: '“Chân tủ” và “chân cầu thang” đều giữ sợi dây nghĩa gốc chỉ phần dưới cùng ⇒ từ đa nghĩa.' },
+          { tag: 'Hoán dụ', q: 'Câu văn nào dưới đây có sử dụng biện pháp tu từ HOÁN DỤ?', opts: ['Mặt hồ phẳng lặng như tấm gương khổng lồ.', 'Cả lớp 6A03 vỗ tay vang dội chúc mừng đội văn nghệ.', 'Ông mặt trời thức dậy sau lũy tre làng.', 'Cánh đồng lúa chín vàng rực rỡ.'], ans: 1, exp: '“Cả lớp 6A03” lấy vật chứa/tập thể (lớp) để gọi toàn bộ học sinh bên trong ⇒ hoán dụ (vật chứa – vật được chứa).' },
+          { tag: 'Biểu tượng văn học', q: 'Điểm gặp gỡ sâu sắc nhất giữa “Chuyện cổ nước mình”, “Cây tre Việt Nam” và “Hành trình của bầy ong” là gì?', opts: ['Cả ba đều viết bằng văn xuôi kể chuyện', 'Đều ca ngợi vẻ đẹp bình dị, phẩm chất tốt đẹp và truyền thống quê hương đất nước', 'Đều tả cảnh biển đảo vào mùa hè', 'Đều sử dụng thể thơ năm chữ'], ans: 1, exp: 'Dù khác thể loại (thơ lục bát và lời bình phim), cả ba văn bản đều tôn vinh cốt cách, văn hóa và tình yêu quê hương Việt Nam.' },
+          { tag: 'Kĩ năng Viết', q: 'Khi tự rà soát đoạn văn cảm xúc bài thơ lục bát, lỗi nào sau đây cần sửa NGAY để không bị trừ điểm hình thức?', opts: ['Có trích ngắn 2 cụm từ trong bài thơ đặt trong ngoặc kép', 'Dùng ngôi thứ nhất “em” để bày tỏ rung động', 'Tách phần Mở đoạn, Thân đoạn, Kết đoạn thành 3 đoạn xuống dòng riêng biệt', 'Nhắc tới nhịp chẵn và biện pháp điệp ngữ của bài thơ'], ans: 2, exp: 'Đoạn văn bắt buộc viết liền 1 khối duy nhất (1 lần lùi đầu dòng), không được tách thành nhiều đoạn nhỏ.' }
+        ],
+        onLabInit: function () { renderLbLab(); renderTvLab(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b04', true); }
+      });
+    });
+  </script>
+</body>
+</html>

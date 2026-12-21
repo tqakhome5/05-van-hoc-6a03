@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="ngu_van_6_theme" />
+  <title>Bài 1: Tôi và các bạn — Ngữ văn 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/b01-data.js"></script>
+  <script src="assets/data/adv/b01-adv.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="tap-1">
+  <header class="khtn-header">
+    <div class="max-w-6xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html" class="khtn-back-link"><span>←</span><span>Bản đồ Ngữ văn 6</span></a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="hidden sm:inline text-sm font-extrabold khtn-nums mr-1" style="color: var(--sub-nangcao);"></span>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn"><span>🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6 flex-1">
+    <div class="space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-extrabold">📖 Bài 1 · Tôi và các bạn (SGK Tập 1 · tr. 10–37)</h1>
+      <p class="text-base khtn-muted">Truyện đồng thoại, ngôi kể thứ nhất, từ đơn – từ phức (ghép/láy), so sánh và kể lại một trải nghiệm đáng nhớ.</p>
+    </div>
+
+    <!-- CHẶNG 1: NGUYÊN LÝ GỐC & LÝ THUYẾT CỐT LÕI -->
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <!-- CHẶNG 2: PHÒNG LAB SVG SPLIT-WORKBENCH -->
+    <section id="panel-lab" class="hidden space-y-5">
+      <article class="khtn-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold">🔬 Xưởng 1 · Phòng soi Trục truyện đồng thoại &amp; Kính 2 lớp Nhân vật</h2>
+            <p class="text-base khtn-muted">Bấm từng chặng cốt truyện <em>Bài học đường đời đầu tiên</em> để xem đồ thị tâm lí và 2 lớp đặc trưng đồng thoại biến chuyển ra sao!</p>
+          </div>
+          <div id="arcBtnGroup" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="arcSvg" viewBox="0 0 600 250" class="w-full h-auto" role="img" aria-label="Đồ thị trục cốt truyện đồng thoại và diễn biến tâm lí Dế Mèn"></svg>
+          </div>
+          <div class="khtn-lab-controls">
+            <div id="arcReadout" class="khtn-lab-readout space-y-2"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="khtn-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold">⚙️ Xưởng 2 · Máy phân loại Từ đơn / Từ ghép / Từ láy &amp; Bẫy láy giả</h2>
+            <p class="text-base khtn-muted">Chọn một từ rồi bấm đúng thùng phân loại — xem cột SVG tăng live và soi ngay mẹo phá bẫy láy giả!</p>
+          </div>
+          <button type="button" onclick="resetWordLab()" class="khtn-cta-subtle min-h-[44px]">↺ Xếp lại 8 từ</button>
+        </div>
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="wordSvg" viewBox="0 0 600 230" class="w-full h-auto" role="img" aria-label="Sơ đồ 3 thùng phân loại Từ đơn, Từ ghép và Từ láy"></svg>
+          </div>
+          <div class="khtn-lab-controls space-y-3">
+            <div id="wordPool" class="flex flex-wrap gap-2"></div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="classifyWord('don')" class="toan-preset-btn min-h-[44px]">Từ đơn</button>
+              <button type="button" onclick="classifyWord('ghep')" class="toan-preset-btn min-h-[44px]">Từ ghép</button>
+              <button type="button" onclick="classifyWord('lay')" class="toan-preset-btn min-h-[44px]">Từ láy</button>
+            </div>
+            <div id="wordFeedback" class="khtn-lab-readout"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- CHẶNG 3: BẪY & TỰ LUẬN 9-10Đ -->
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+
+    <!-- CHẶNG 4: QUIZ 5 SAO -->
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <footer class="border-t khtn-divider mt-8" style="background-color: var(--surface);">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-sm khtn-muted">
+      <div>Bài 1 · Ngữ văn 6 (Lớp 6A03)</div>
+      <a href="bai-02-go-cua-trai-tim.html" class="font-bold hover:underline" style="color: var(--accent);">Sang Bài 2: Gõ cửa trái tim →</a>
+    </div>
+  </footer>
+
+  <script>
+    const ARC_STAGES = [
+      { code: '1. Mở đầu', label: 'Tự đắc', x: 85, y: 120, species: 'Càng mẫm bóng, vuốt nhọn, cánh dài, đi bách bộ đạp phanh phách ngọn cỏ.', human: 'Tự hào quá mức, kiêu căng, tưởng mình sắp đứng đầu thiên hạ.', narrator: 'Ngôi thứ 1 ("tôi") khoe vẻ cường tráng nhưng đã hé lộ nét xốc nổi.' },
+      { code: '2. Xung đột', label: 'Khinh thường', x: 235, y: 78, species: 'Hang Dế Choắt nông sát mặt đất, cánh ngắn củn, râu cụt.', human: 'Trịch thượng, chế giễu bạn yếu ớt, ích kỉ từ chối đào ngách giúp bạn.', narrator: 'Đối thoại trực tiếp phơi bày thái độ tự đắc, chỉ nói lấy sướng miệng.' },
+      { code: '3. Cao trào', label: 'Tai họa', x: 385, y: 46, species: 'Chị Cốc mỏ nhọn như dùi sắt giáng xuống cửa hang; Mèn chui tọt vào đáy đất.', human: 'Nghịch ranh thiếu suy nghĩ, khiếp sợ nằm im khi bạn chịu oan thay mình.', narrator: 'Nhịp kể dồn dập đẩy bi kịch lên đỉnh điểm: Dế Choắt bị thương nặng.' },
+      { code: '4. Kết thúc', label: 'Tỉnh ngộ', x: 525, y: 170, species: 'Chôn bạn nơi vùng cỏ rậm, đắp nấm mộ to, đứng lặng ngoài cửa hang.', human: 'Hốt hoảng, xót thương, ăn năn sâu sắc và khắc ghi lời khuyên trước lúc bạn mất.', narrator: 'Giọng kể trầm lắng, tự thú chân thành — mở ra bài học đường đời đầu tiên.' }
+    ];
+    let curArc = 0;
+
+    function renderArcLab(idx) {
+      curArc = idx;
+      const st = ARC_STAGES[idx];
+      document.getElementById('arcBtnGroup').innerHTML = ARC_STAGES.map((s, i) =>
+        `<button type="button" onclick="renderArcLab(${i})" class="toan-preset-btn min-h-[44px]${i === idx ? ' is-active' : ''}">${s.code}</button>`
+      ).join('');
+
+      const pts = ARC_STAGES.map(s => `${s.x},${s.y}`).join(' ');
+      const nodes = ARC_STAGES.map((s, i) => {
+        const active = i === idx;
+        return `
+          <g style="cursor:pointer" onclick="renderArcLab(${i})">
+            <circle cx="${s.x}" cy="${s.y}" r="${active ? 15 : 10}" fill="${active ? 'var(--active-beacon)' : 'var(--surface)'}" stroke="${active ? 'var(--active-beacon)' : 'var(--van-indigo)'}" stroke-width="3" />
+            <text x="${s.x}" y="${s.y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="${active ? 'var(--surface)' : 'var(--ink)'}">${i + 1}</text>
+            <text x="${s.x}" y="226" text-anchor="middle" font-size="13" font-weight="${active ? '800' : '600'}" fill="${active ? 'var(--active-beacon)' : 'var(--muted)'}">${s.label}</text>
+          </g>`;
+      }).join('');
+
+      document.getElementById('arcSvg').innerHTML = `
+        <line x1="40" y1="200" x2="565" y2="200" stroke="var(--border)" stroke-width="2" />
+        <text x="44" y="24" font-size="13" font-weight="700" fill="var(--muted)">Mức độ kiêu căng / cao trào ↑</text>
+        <polyline points="${pts}" fill="none" stroke="var(--van-indigo)" stroke-width="3.5" stroke-linejoin="round" />
+        <line x1="${st.x}" y1="${st.y + 15}" x2="${st.x}" y2="200" stroke="var(--active-beacon)" stroke-width="2" stroke-dasharray="5 4" />
+        ${nodes}
+      `;
+      document.getElementById('arcReadout').innerHTML = `
+        <div class="text-base font-extrabold" style="color: var(--active-beacon);">${st.code} · ${st.label}</div>
+        <div><strong>🦗 Lớp 1 (Đặc tính loài vật):</strong> ${st.species}</div>
+        <div><strong>🧠 Lớp 2 (Tính cách con người):</strong> ${st.human}</div>
+        <div><strong>🎙️ Ngôi kể &amp; Tâm lí:</strong> ${st.narrator}</div>
+      `;
+    }
+
+    const WORD_BANK = [
+      { w: 'cánh', cat: 'don', exp: 'Chỉ có 1 tiếng duy nhất ⇒ Từ đơn.' },
+      { w: 'bóng mỡ', cat: 'ghep', exp: '"Bóng" + "mỡ" kết hợp về nghĩa ⇒ Từ ghép.' },
+      { w: 'phành phạch', cat: 'lay', exp: 'Láy âm đầu "ph" mô phỏng tiếng vỗ cánh ⇒ Từ láy.' },
+      { w: 'tươi tốt', cat: 'ghep', exp: 'Bẫy láy giả! Cả "tươi" và "tốt" đều có nghĩa rõ ⇒ Từ ghép.' },
+      { w: 'lêu nghêu', cat: 'lay', exp: 'Láy vần "êu" gợi dáng người cao gầy ⇒ Từ láy.' },
+      { w: 'chùa chiền', cat: 'ghep', exp: 'Bẫy láy giả! Ghép 2 tiếng cổ đồng nghĩa về nơi thờ tự ⇒ Từ ghép.' },
+      { w: 'cảm hóa', cat: 'ghep', exp: '"Cảm" + yếu tố "-hóa" (làm cho trở nên gần gũi) ⇒ Từ ghép.' },
+      { w: 'ngơ ngác', cat: 'lay', exp: 'Láy âm đầu "ng" gợi vẻ ngạc nhiên, lạ lẫm ⇒ Từ láy.' }
+    ];
+    let wIdx = 0;
+    let wDone = {};
+    let wMsg = 'Chọn một từ phía trên rồi bấm nút thùng <strong>Từ đơn</strong>, <strong>Từ ghép</strong> hoặc <strong>Từ láy</strong> để kiểm tra!';
+
+    function selectWord(i) { wIdx = i; renderWordLab(); }
+    function resetWordLab() { wIdx = 0; wDone = {}; wMsg = 'Đã đặt lại 8 từ. Bấm chọn từ và xếp vào đúng thùng nhé!'; renderWordLab(); }
+
+    function classifyWord(choice) {
+      const item = WORD_BANK[wIdx];
+      if (!item) return;
+      if (choice === item.cat) {
+        wDone[wIdx] = choice;
+        wMsg = `<span style="color: var(--ok);">✅ Chính xác!</span> <strong>${item.w}</strong>: ${item.exp}`;
+        const nextUn = WORD_BANK.findIndex((_, i) => !wDone[i]);
+        if (nextUn !== -1) wIdx = nextUn;
+      } else {
+        wMsg = `<span style="color: var(--active-beacon);">❌ Chưa trúng!</span> Soi kỹ từ <strong>${item.w}</strong>: đếm số tiếng và kiểm tra cả 2 tiếng có cùng mang nghĩa không nhé!`;
+      }
+      renderWordLab();
+    }
+
+    function renderWordLab() {
+      const counts = { don: 0, ghep: 0, lay: 0 };
+      Object.values(wDone).forEach(c => { counts[c]++; });
+      const totalDone = Object.keys(wDone).length;
+
+      const cols = [
+        { key: 'don', title: 'Từ đơn (1 tiếng)', max: 1, x: 55, color: 'var(--van-indigo)' },
+        { key: 'ghep', title: 'Từ ghép (Nghĩa)', max: 4, x: 225, color: 'var(--van-jade)' },
+        { key: 'lay', title: 'Từ láy (Âm)', max: 3, x: 395, color: 'var(--active-beacon)' }
+      ];
+      const bars = cols.map(c => {
+        const h = Math.max(24, Math.round((counts[c.key] / c.max) * 125));
+        const y = 175 - h;
+        return `
+          <rect x="${c.x}" y="46" width="150" height="129" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.8" />
+          <rect x="${c.x + 14}" y="${y}" width="122" height="${h}" rx="9" fill="${c.color}" fill-opacity="0.86" />
+          <text x="${c.x + 75}" y="${y - 8}" text-anchor="middle" font-size="14" font-weight="800" fill="${c.color}">${counts[c.key]} / ${c.max}</text>
+          <text x="${c.x + 75}" y="204" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">${c.title}</text>`;
+      }).join('');
+
+      document.getElementById('wordSvg').innerHTML = `
+        <text x="300" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">Tiến độ xếp đúng: ${totalDone} / ${WORD_BANK.length} từ</text>
+        ${bars}
+      `;
+      document.getElementById('wordPool').innerHTML = WORD_BANK.map((it, i) => {
+        const done = !!wDone[i];
+        const cls = 'toan-preset-btn min-h-[44px]' + (i === wIdx ? ' is-active' : '');
+        return `<button type="button" onclick="selectWord(${i})" class="${cls}">${done ? '✓ ' : ''}${it.w}</button>`;
+      }).join('');
+      document.getElementById('wordFeedback').innerHTML = wMsg;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      window.ChapterEngine.init({
+        id: 'b01',
+        bridge: {
+          prev: null,
+          next: { href: 'bai-02-go-cua-trai-tim.html', label: 'Bài 2 · Gõ cửa trái tim' },
+          why: 'Bài mở đầu Ngữ văn 6: xây nền đọc hiểu truyện đồng thoại, phân loại từ phức và cách kể trải nghiệm bằng ngôi thứ nhất.'
+        },
+        code: 'Bài 1',
+        title: 'Tôi và các bạn',
+        principleTitle: 'Nhân vật đồng thoại 2 lớp — Phân biệt Từ bằng Nghĩa hay Âm — Kể trải nghiệm bằng Trái tim',
+        principle: 'Đọc truyện đồng thoại luôn soi đủ <strong>2 lớp</strong> (đặc tính loài vật + tính cách con người); tách Từ ghép/Từ láy bằng phép thử <strong>quan hệ nghĩa hay chỉ quan hệ âm</strong>; kể trải nghiệm nhất quán <strong>ngôi thứ nhất</strong> gắn cao trào và bài học trưởng thành.',
+        ttsSummary: 'Bài 1: Tôi và các bạn. Nguyên lý gốc: Truyện đồng thoại xây dựng nhân vật loài vật hoặc đồ vật vừa mang đặc tính tự nhiên của loài, vừa mang tính cách con người. Về tiếng Việt, từ đơn có một tiếng; từ phức gồm từ ghép liên kết về nghĩa và từ láy chỉ liên kết về âm. Khi viết bài kể trải nghiệm, luôn giữ nhất quán ngôi thứ nhất, tập trung diễn biến sự việc, bộc lộ cảm xúc thật và bài học trưởng thành.',
+        lessons: window.VAN6_CHAPTER_LESSONS.b01,
+        formulaHeading: '🙈 Bảng Tri thức Ngữ văn Bài 1 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Hạng mục', 'Kiến thức cốt lõi SGK', 'Mẹo nhớ & Ứng dụng'],
+        formulaTable: [
+          ['Truyện đồng thoại', 'Nhân vật loài vật/đồ vật được nhân cách hóa (đặc tính loài + tính cách người)', 'Chứng minh đủ cả 2 lớp kèm dẫn chứng'],
+          ['Ngôi kể & Lời kể', 'Ngôi 1 xưng "tôi" bộc lộ tâm lí trực tiếp; Ngôi 3 giấu mình biết hết', 'Phân biệt lời người kể và lời nhân vật'],
+          ['Từ đơn – Ghép – Láy', 'Đơn: 1 tiếng · Ghép: quan hệ nghĩa · Láy: chỉ quan hệ âm (đầu/vần/toàn bộ)', 'Cẩn thận bẫy láy giả: tươi tốt, đi đứng, chùa chiền'],
+          ['Kể trải nghiệm', 'Ngôi thứ 1 nhất quán · Mở – Thân – Kết · Cao trào + Cảm xúc + Bài học', 'Tự sửa theo bảng kiểm 5 tiêu chí SGK']
+        ],
+        trapsHeading: '⚠️ Bẫy hay mất điểm ở Bài 1',
+        traps: [
+          { title: 'Bẫy 1: Nhầm từ ghép đẳng lập trùng âm đầu thành từ láy', wrong: 'Gọi <em>tươi tốt, đi đứng, chùa chiền, mặt mũi</em> là từ láy vì thấy âm đầu giống nhau.', right: 'Cả hai tiếng đều có nghĩa gốc rõ ràng và ghép theo nghĩa ⇒ 100% là <strong>Từ ghép</strong>!' },
+          { title: 'Bẫy 2: Đổi ngôi kể giữa chừng khi viết bài trải nghiệm', wrong: 'Mở bài xưng "em", đến thân bài viết "tôi" hoặc chuyển sang kể ngôi thứ ba.', right: 'Chọn đúng 1 đại từ xưng hô ("em" hoặc "tôi") và giữ nhất quán suốt toàn bài.' },
+          { title: 'Bẫy 3: Nêu tác dụng So sánh / Từ láy chung chung', wrong: 'Chỉ ghi "làm câu văn hay hơn, hấp dẫn hơn".', right: 'Luôn ghi đủ 2 ý: <strong>gợi hình/gợi thanh cụ thể gì</strong> + <strong>bộc lộ thái độ, cảm xúc gì</strong>.' }
+        ],
+        essaysHeading: '✍️ Tự luận & Viết văn chuẩn Barem (SGK & Nâng cao 9–10đ)',
+        essays: [
+          {
+            id: 'b1-e1', level: 'basic', badge: 'SGK Chuẩn · 8 điểm',
+            title: 'Vì sao Dế Mèn coi chuyện xảy ra với Dế Choắt là "bài học đường đời đầu tiên"?',
+            hint: 'Nêu nguyên nhân từ tính cách của Dế Mèn, hậu quả đau lòng với Dế Choắt và điều Mèn thấm thía.',
+            steps: [
+              '<strong>Bước 1 (Nguyên nhân):</strong> Dế Mèn vốn kiêu căng, xốc nổi, coi thường Dế Choắt và bày trò nghịch ranh trêu chị Cốc mà không nghĩ đến hậu quả.',
+              '<strong>Bước 2 (Hậu quả & Biến chuyển):</strong> Trò đùa dại dột khiến Dế Choắt chết oan; lần đầu tiên Mèn nếm trải nỗi ân hận, xót thương tột cùng.',
+              '<strong>Bước 3 (Chốt bài học):</strong> Mèn thấm thía lời trăn trối của bạn: ở đời hung hăng bậy bạ, có óc mà không biết nghĩ sớm muộn cũng mang vạ vào thân.'
+            ]
+          },
+          {
+            id: 'b1-e2', level: 'adv', badge: '🚀 Nâng cao 9–10đ (NSHM)',
+            title: 'Viết đoạn văn (6–8 câu) chia sẻ bài học tình bạn từ một truyện đồng thoại em thích, trong đó dùng 2 từ láy và 1 phép so sánh.',
+            hint: 'Viết liền 1 đoạn văn duy nhất; chọn Dế Mèn hoặc Hoàng tử bé; gạch chân hoặc gọi rõ 2 từ láy + 1 phép so sánh khi kiểm tra lại.',
+            steps: [
+              '<strong>Bước 1 (Mở đoạn):</strong> Cuộc gặp gỡ giữa hoàng tử bé và chú cáo trong <em>Hoàng tử bé</em> đã gửi tặng em một bài học sâu sắc về giá trị của tình bạn.',
+              '<strong>Bước 2 (Thân đoạn — Cài 2 từ láy & 1 so sánh):</strong> Nhờ sự kiên nhẫn <strong>nhẹ nhàng</strong> mỗi ngày, hoàng tử bé đã cảm hóa chú cáo vốn <strong>rụt rè</strong> ngoài đồng cỏ. Tình bạn chân thành ấy tỏa sáng <em>như màu vàng óng ả của cánh đồng lúa mì dưới nắng sớm</em>, khiến cả hai trở thành duy nhất trong trái tim nhau.',
+              '<strong>Bước 3 (Kết đoạn & Kiểm tra):</strong> Câu chuyện nhắc em biết trân trọng thời gian bên bạn bè và luôn có trách nhiệm với những tình cảm tốt đẹp mình đã vun đắp. (Kiểm tra: 2 từ láy <em>nhẹ nhàng, rụt rè</em> + so sánh <em>như màu vàng óng ả…</em> ✓).'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Truyện đồng thoại', q: 'Chi tiết nào thể hiện rõ lớp "tính cách con người" của nhân vật Dế Mèn?', opts: ['Đôi càng mẫm bóng, vuốt cứng và nhọn hoắt', 'Đào hang sâu có nhiều ngách dưới cỏ', 'Hãnh diện với cặp râu, đi đứng oai vệ và thích cà khịa hàng xóm', 'Ăn cỏ non và vỗ cánh ngoài cửa hang'], ans: 2, exp: 'Càng, vuốt, hang là đặc tính sinh học của loài dế; hãnh diện, oai vệ, cà khịa là tính cách giống con người.' },
+          { tag: 'Hoàng tử bé', q: 'Theo lời chú cáo, điều gì làm cho bông hồng của hoàng tử bé trở nên quan trọng và duy nhất?', opts: ['Vì bông hồng có nhiều gai nhọn nhất', 'Vì thời gian, sự chăm sóc và trách nhiệm mà hoàng tử bé dành cho nó', 'Vì bông hồng mọc trên hành tinh lớn nhất', 'Vì không có bông hồng nào khác trên Trái Đất'], ans: 1, exp: 'Chính thời gian và tình cảm bỏ ra để cảm hóa mới tạo nên giá trị duy nhất của tình bạn.' },
+          { tag: 'Bẫy Tiếng Việt', q: 'Trong các từ sau, từ nào là TỪ GHÉP (không phải từ láy)?', opts: ['rung rinh', 'phành phạch', 'tươi tốt', 'hủn hoẳn'], ans: 2, exp: 'Cả hai tiếng "tươi" và "tốt" đều có nghĩa gốc rõ ràng ghép song song với nhau ⇒ Từ ghép (bẫy láy giả).' },
+          { tag: 'Nghĩa của từ', q: 'Từ nào sau đây chứa yếu tố "-hóa" mang nghĩa "làm cho trở thành, có tính chất mới" giống trong "cảm hóa"?', opts: ['hàng hóa', 'xanh hóa', 'tạp hóa', 'văn hóa'], ans: 1, exp: '"Xanh hóa" nghĩa là làm cho trở nên xanh mát hơn (phủ nhiều cây xanh), cùng cấu tạo với "cảm hóa".' },
+          { tag: 'Viết trải nghiệm', q: 'Khi kể lại một trải nghiệm của em, cách làm nào giúp bài văn đạt điểm cao nhất?', opts: ['Dùng ngôi thứ ba để kể khách quan hơn', 'Đổi từ "em" sang "tôi" ở giữa bài cho phong phú', 'Giữ nhất quán ngôi thứ nhất, tập trung vào cao trào sự việc kèm cảm xúc thật và bài học rút ra', 'Chỉ liệt kê thời gian từ sáng đến tối thật ngắn gọn'], ans: 2, exp: 'Ngôi thứ nhất nhất quán + cao trào giàu cảm xúc + bài học trưởng thành là 3 trụ cột điểm 9–10 của bài kể trải nghiệm.' }
+        ],
+        onLabInit: function () { renderArcLab(0); renderWordLab(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b01', true); }
+      });
+    });
+  </script>
+</body>
+</html>

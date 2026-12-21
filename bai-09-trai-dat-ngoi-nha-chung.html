@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="ngu_van_6_theme" />
+  <title>Bài 9 · Trái Đất – ngôi nhà chung · Ngữ văn 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <style>
+    .b9-zone { cursor: pointer; transition: opacity 150ms var(--ease-out); }
+    .b9-zone:hover { opacity: 0.9; }
+    .b9-pill { min-height: 44px; padding: 0.45rem 0.85rem; border-radius: 10px; border: 1.5px solid var(--border); background-color: var(--surface); color: var(--ink); font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+    .b9-pill:hover { border-color: var(--page-accent); }
+    .b9-pill.is-active { background-color: var(--page-accent); border-color: var(--page-accent); color: #FFFFFF; }
+    html.dark .b9-pill.is-active { color: #0E151E; }
+  </style>
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/b09-data.js"></script>
+  <script src="assets/data/adv/b09-adv.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="thong-tin">
+  <header class="khtn-header">
+    <div class="khtn-header-inner mx-auto max-w-6xl px-4 sm:px-6">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">📖</span>
+        <span class="text-base font-extrabold tracking-tight">Ngữ văn 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép đường dẫn bài học"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 sm:px-6 pt-5 pb-16 space-y-6">
+    <section class="khtn-surface p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4" style="border-top: 3px solid var(--page-accent);">
+      <div class="space-y-1.5 min-w-0">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">📗 Tập 2 · Bài 9 · SGK tr. 76–97 · Nguyên lý Văn bản Đa phương thức &amp; Nhân–Quả</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Bài 9. Trái Đất – ngôi nhà chung</h1>
+        <p class="text-base khtn-muted">Giải mã Văn bản Thông tin đa phương thức, sự sống muôn loài, Văn bản – Đoạn văn – Từ mượn và làm chủ Biên bản – Sơ đồ tóm tắt 9–10đ.</p>
+      </div>
+      <div class="shrink-0">
+        <span id="chStarStatus" class="inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-extrabold khtn-nums" style="background-color: var(--page-accent-soft); color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+      </div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-5"><div id="chTheoryMount" class="space-y-5"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-6">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 Xưởng Tương Tác Bài 9 · Adaptive Dual-Axis</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Giải phẫu Văn bản Đa phương thức &amp; Chuỗi Nhân–Quả Sinh thái</h2>
+        <p class="text-base khtn-muted">Chạm trực tiếp vào 4 vùng trên trang báo mẫu SVG để soi vai trò và mẹo ăn điểm barem; sau đó bật từng chuỗi Nhân–Quả sinh thái ngay bên dưới.</p>
+      </div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-surface p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold" style="color: var(--page-accent);">📰 Trang báo Đa phương thức (Chạm 4 vùng trên SVG)</span>
+            <span id="b9ZoneBadge" class="text-sm font-bold khtn-muted">Đang soi: Nhan đề</span>
+          </div>
+          <div class="khtn-svg-canvas p-2">
+            <svg id="b9ArticleSvg" viewBox="0 0 420 330" width="100%" role="img" aria-label="Sơ đồ giải phẫu 4 bộ phận của văn bản thông tin đa phương thức">
+              <rect x="8" y="8" width="404" height="314" rx="16" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <text x="24" y="29" font-size="11" font-weight="800" fill="var(--muted)">BẢN TIN KHOA HỌC · MÔ HÌNH 4 TẦNG ĐA PHƯƠNG THỨC</text>
+              <g id="zone-nhande" class="b9-zone" data-zone="nhande" tabindex="0" role="button" aria-label="Soi vùng Nhan đề">
+                <rect id="box-nhande" x="22" y="40" width="376" height="44" rx="10" fill="var(--van-plum-soft)" stroke="var(--van-plum)" stroke-width="3"/>
+                <text x="34" y="59" font-size="11" font-weight="800" fill="var(--van-plum)">1. NHAN ĐỀ</text>
+                <text x="34" y="75" font-size="13" font-weight="800" fill="var(--ink)">VÌ SAO RẠN SAN HÔ ĐANG KÊU CỨU?</text>
+              </g>
+              <g id="zone-sapo" class="b9-zone" data-zone="sapo" tabindex="0" role="button" aria-label="Soi vùng Sa-pô">
+                <rect id="box-sapo" x="22" y="94" width="376" height="50" rx="10" fill="var(--van-indigo-soft)" stroke="var(--van-indigo)" stroke-width="1.6"/>
+                <text x="34" y="112" font-size="11" font-weight="800" fill="var(--van-indigo)">2. SA-PÔ (In đậm nghiêng · Ngay dưới nhan đề)</text>
+                <text x="34" y="131" font-size="11.5" font-style="italic" font-weight="700" fill="var(--ink)">Chỉ chiếm dưới 1% đáy biển nhưng nuôi sống 25% loài biển...</text>
+              </g>
+              <g id="zone-demuc" class="b9-zone" data-zone="demuc" tabindex="0" role="button" aria-label="Soi vùng Đề mục">
+                <rect id="box-demuc" x="22" y="156" width="188" height="148" rx="10" fill="var(--van-jade-soft)" stroke="var(--van-jade)" stroke-width="1.6"/>
+                <text x="34" y="175" font-size="11" font-weight="800" fill="var(--van-jade)">3. HỆ THỐNG ĐỀ MỤC</text>
+                <rect x="32" y="186" width="168" height="46" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+                <text x="42" y="204" font-size="11" font-weight="800" fill="var(--ink)">A. Lá chắn tự nhiên</text>
+                <text x="42" y="221" font-size="10.5" fill="var(--muted)">Giảm sóng, chắn bão bờ</text>
+                <rect x="32" y="242" width="168" height="48" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+                <text x="42" y="260" font-size="11" font-weight="800" fill="var(--ink)">B. Nguyên nhân tẩy trắng</text>
+                <text x="42" y="277" font-size="10.5" fill="var(--muted)">Nước ấm lên &amp; rác nhựa</text>
+              </g>
+              <g id="zone-phingonngu" class="b9-zone" data-zone="phingonngu" tabindex="0" role="button" aria-label="Soi vùng Hình ảnh và Số liệu">
+                <rect id="box-phingonngu" x="222" y="156" width="176" height="148" rx="10" fill="var(--van-ochre-soft)" stroke="var(--van-ochre)" stroke-width="1.6"/>
+                <text x="234" y="175" font-size="11" font-weight="800" fill="var(--van-ochre)">4. HÌNH ẢNH · SỐ LIỆU</text>
+                <rect x="234" y="186" width="152" height="56" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+                <rect x="248" y="216" width="22" height="18" rx="3" fill="var(--van-jade)"/>
+                <rect x="280" y="204" width="22" height="30" rx="3" fill="var(--van-indigo)"/>
+                <rect x="312" y="194" width="22" height="40" rx="3" fill="var(--van-ochre)"/>
+                <rect x="344" y="208" width="22" height="26" rx="3" fill="var(--van-plum)"/>
+                <text x="310" y="262" text-anchor="middle" font-size="12" font-weight="800" fill="var(--van-ochre)">25% loài biển</text>
+                <text x="310" y="280" text-anchor="middle" font-size="10.5" fill="var(--ink)">Biểu đồ &amp; ảnh trực quan</text>
+                <text x="310" y="295" text-anchor="middle" font-size="10" fill="var(--muted)">(Phi ngôn ngữ)</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="khtn-surface p-5 space-y-4">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn 1 trong 4 bộ phận văn bản thông tin">
+            <button type="button" class="b9-pill is-active" data-zone-btn="nhande">1. Nhan đề</button>
+            <button type="button" class="b9-pill" data-zone-btn="sapo">2. Sa-pô</button>
+            <button type="button" class="b9-pill" data-zone-btn="demuc">3. Đề mục</button>
+            <button type="button" class="b9-pill" data-zone-btn="phingonngu">4. Hình ảnh &amp; Số liệu</button>
+          </div>
+          <div id="b9ZoneReadout" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="khtn-surface p-5 sm:p-6 space-y-4" style="border-top: 2.5px solid var(--page-accent);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🔗 Mô Phỏng Chuỗi Nhân–Quả Sinh Thái (Đọc hiểu &amp; Viết giải pháp)</div>
+            <h3 class="text-lg sm:text-xl font-extrabold">Chọn tác động của con người để xem dây chuyền Nhân → Quả &amp; Giải pháp lớp 6A03</h3>
+          </div>
+          <span class="text-sm font-bold khtn-muted">Chuẩn mạch bài Trái Đất</span>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn chuỗi nhân quả sinh thái">
+          <button type="button" class="b9-pill is-active" data-chain="rung">🌳 Chặt phá rừng</button>
+          <button type="button" class="b9-pill" data-chain="nhua">🛍️ Rác thải nhựa</button>
+          <button type="button" class="b9-pill" data-chain="khithai">🏭 Khí thải nóng lên</button>
+          <button type="button" class="b9-pill" data-chain="canbang">🦁 Mất loài chủ chốt</button>
+        </div>
+        <div class="khtn-svg-canvas p-2">
+          <svg id="b9ChainSvg" viewBox="0 0 640 120" width="100%" role="img" aria-label="Sơ đồ dây chuyền nhân quả sinh thái"></svg>
+        </div>
+        <div id="b9ChainReadout" class="khtn-surface-soft p-4 sm:p-5 rounded-2xl space-y-2"></div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-5"><div id="chEssayMount" class="space-y-5"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+
+    <footer class="pt-4 border-t khtn-divider flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="khtn-cta-subtle min-h-[44px]">🏠 Về Bản đồ tổng Ngữ văn 6</a>
+      <a href="bai-10-cuon-sach-toi-yeu.html" class="khtn-cta min-h-[44px]">Sang Bài 10 · Cuốn sách tôi yêu →</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var ZONES = {
+        nhande: { badge: 'Nhan đề', title: '1. Nhan đề — Tấm biển chỉ đường của Văn bản Thông tin', place: 'Đặt ở vị trí cao nhất, cỡ chữ lớn nhất, in đậm nổi bật trên cùng văn bản.', role: 'Gọi tên thẳng đối tượng hoặc vấn đề cốt lõi (ví dụ: Trái Đất – cái nôi của sự sống; Các loài chung sống với nhau như thế nào?). Có thể dùng dạng câu hỏi để kích thích trí tò mò.', barem: 'Khi làm bài: luôn đọc nhan đề trước tiên để xác định đúng đề tài, tránh trả lời lệch trọng tâm.' },
+        sapo: { badge: 'Sa-pô', title: '2. Sa-pô — Lời mời gọi súc tích ngay dưới Nhan đề', place: 'Nằm giữa nhan đề và phần nội dung chính, có kiểu chữ riêng (in đậm, in nghiêng hoặc đóng khung).', role: 'Giới thiệu, tóm tắt nhanh nội dung trọng tâm của bài báo/văn bản thông tin một cách hấp dẫn để thu hút người đọc đi tiếp vào thân bài.', barem: 'Mẹo tránh nhầm: đừng nhầm sa-pô với đoạn mở bài thông thường hay đề mục đầu tiên!' },
+        demuc: { badge: 'Đề mục', title: '3. Hệ thống Đề mục — Bộ xương chia mạch thông tin khoa học', place: 'Đặt đầu mỗi phần nội dung lớn, thường in đậm hoặc đánh số thứ tự rõ ràng.', role: 'Chia văn bản thành từng khía cạnh mạch lạc (5 đề mục trong Trái Đất – cái nôi của sự sống), giúp người đọc tra cứu nhanh và dễ tóm tắt bằng sơ đồ.', barem: 'Mẹo ăn điểm: chỉ cần ghép các đề mục lại là có ngay bộ khung tóm tắt ý chính toàn bài.' },
+        phingonngu: { badge: 'Hình ảnh & Số liệu', title: '4. Phương tiện Phi ngôn ngữ — Dấu hiệu của Văn bản Đa phương thức', place: 'Xen kẽ hợp lí trong thân bài dưới dạng tranh vẽ, ảnh chụp, sơ đồ, biểu đồ, bảng số liệu.', role: 'Minh hoạ trực quan cho kênh chữ, tăng độ chính xác – thuyết phục của thông tin và giúp não ghi nhớ nhanh, lâu hơn.', barem: 'Công thức 2 vế ăn trọn barem: Minh hoạ rõ thông tin cụ thể nào + Tăng tính trực quan, xác thực, sinh động.' }
+      };
+      var CHAINS = {
+        rung: { c1: 'Chặt phá rừng bừa bãi', c2: 'Thiếu tán cây hút CO2 &amp; giữ đất', c3: 'Hoang mạc hoá, lũ lụt, hạn hán', c4: 'Trồng cây · Tiết kiệm giấy', text: '<strong>Mạch Nhân–Quả:</strong> Mất rừng làm giảm quang hợp tạo ô-xi và mất lớp giữ nước tự nhiên, khiến đất khô cằn, mùa mưa dễ lũ quét, mùa khô thiếu nước.', action: '<strong>Giải pháp lớp 6A03:</strong> Dùng giấy nháp đủ 2 mặt, thu gom giấy vụn kế hoạch nhỏ và chăm sóc cây xanh ở lớp, ở nhà.' },
+        nhua: { c1: 'Xả rác nhựa dùng 1 lần', c2: 'Trôi ra sông, tích tụ đại dương', c3: 'Sinh vật biển mắc kẹt, chết dần', c4: 'Bình nước cá nhân · Phân loại rác', text: '<strong>Mạch Nhân–Quả:</strong> Biến đại dương thành túi chứa rác thải nhựa khổng lồ trực tiếp đẩy vô số loài rùa biển, cá, san hô vào nguy cơ suy kiệt.', action: '<strong>Giải pháp lớp 6A03:</strong> Mang bình nước riêng đi học, hạn chế túi ni-lông và phân loại rác nhựa – rác giấy đúng thùng.' },
+        khithai: { c1: 'Khí thải công nghiệp, xe cộ', c2: 'Hiệu ứng nhà kính, Trái Đất nóng', c3: 'Băng 2 cực tan, nước biển dâng', c4: 'Tắt điện · Đi bộ/xe đạp gần', text: '<strong>Mạch Nhân–Quả:</strong> Phát triển thiếu bền vững làm tăng khí nhà kính, thủng tầng ô-dôn và đe doạ nhiều vùng duyên hải trù phú.', action: '<strong>Giải pháp lớp 6A03:</strong> Tắt đèn, quạt, điều hoà khi rời phòng học; ưu tiên đi bộ hoặc xe đạp trên quãng đường ngắn.' },
+        canbang: { c1: 'Săn bắt loài chủ chốt', c2: 'Phá vỡ trật tự hỗ trợ – đối kháng', c3: 'Mất cân bằng toàn quần xã', c4: 'Tôn trọng &amp; bảo vệ muôn loài', text: '<strong>Mạch Nhân–Quả:</strong> Mỗi loài giữ một mắt xích trong "vòng đời bất tận"; xoá sổ loài kiểm soát khiến các loài khác biến động hỗn loạn.', action: '<strong>Giải pháp lớp 6A03:</strong> Không chọc phá tổ chim, không dùng sản phẩm từ động vật hoang dã và lan toả kiến thức bảo tồn.' }
+      };
+
+      function initLab() {
+        var zoneBox = document.getElementById('b9ZoneReadout'), zoneBadge = document.getElementById('b9ZoneBadge');
+        var chainSvg = document.getElementById('b9ChainSvg'), chainBox = document.getElementById('b9ChainReadout');
+        function renderZone(key) {
+          var d = ZONES[key] || ZONES.nhande;
+          if (zoneBadge) zoneBadge.textContent = 'Đang soi: ' + d.badge;
+          ['nhande', 'sapo', 'demuc', 'phingonngu'].forEach(function (k) { var bx = document.getElementById('box-' + k); if (bx) bx.setAttribute('stroke-width', k === key ? '3.2' : '1.5'); });
+          document.querySelectorAll('[data-zone-btn]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-zone-btn') === key); });
+          if (zoneBox) zoneBox.innerHTML = '<h3 class="text-lg font-extrabold" style="color: var(--page-accent);">' + d.title + '</h3><div class="khtn-lab-readout"><strong>📍 Vị trí nhận diện:</strong> ' + d.place + '</div><div class="khtn-lab-readout"><strong>🎯 Chức năng &amp; tác dụng:</strong> ' + d.role + '</div><div class="khtn-surface-soft p-3 text-base"><strong>⭐ Mẹo ghi điểm Barem:</strong> ' + d.barem + '</div>';
+        }
+        function renderChain(key) {
+          var c = CHAINS[key] || CHAINS.rung;
+          document.querySelectorAll('[data-chain]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-chain') === key); });
+          if (chainSvg) chainSvg.innerHTML = '<rect x="6" y="14" width="140" height="92" rx="12" fill="var(--van-wrong-soft)" stroke="var(--van-wrong)" stroke-width="1.6"/><text x="76" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="var(--van-wrong)">1. NGUYÊN NHÂN</text><text x="76" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">' + c.c1 + '</text><line x1="148" y1="60" x2="166" y2="60" stroke="var(--page-accent)" stroke-width="2.5"/><rect x="168" y="14" width="144" height="92" rx="12" fill="var(--van-ochre-soft)" stroke="var(--van-ochre)" stroke-width="1.6"/><text x="240" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="var(--van-ochre)">2. DIỄN BIẾN</text><text x="240" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">' + c.c2 + '</text><line x1="314" y1="60" x2="332" y2="60" stroke="var(--page-accent)" stroke-width="2.5"/><rect x="334" y="14" width="140" height="92" rx="12" fill="var(--van-plum-soft)" stroke="var(--van-plum)" stroke-width="1.6"/><text x="404" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="var(--van-plum)">3. HỆ QUẢ</text><text x="404" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">' + c.c3 + '</text><line x1="476" y1="60" x2="494" y2="60" stroke="var(--van-jade)" stroke-width="2.5"/><rect x="496" y="14" width="138" height="92" rx="12" fill="var(--van-jade-soft)" stroke="var(--van-jade)" stroke-width="1.8"/><text x="565" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="var(--van-jade)">4. GIẢI PHÁP 6A03</text><text x="565" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">' + c.c4 + '</text>';
+          if (chainBox) chainBox.innerHTML = '<div class="text-base">' + c.text + '</div><div class="text-base">' + c.action + '</div>';
+        }
+        document.querySelectorAll('[data-zone], [data-zone-btn]').forEach(function (el) {
+          var pick = function () { renderZone(el.getAttribute('data-zone') || el.getAttribute('data-zone-btn')); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b09', true); };
+          el.addEventListener('click', pick);
+          el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+        });
+        document.querySelectorAll('[data-chain]').forEach(function (el) {
+          el.addEventListener('click', function () { renderChain(el.getAttribute('data-chain')); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b09', true); });
+        });
+        renderZone('nhande');
+        renderChain('rung');
+        if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b09', true);
+      }
+
+      window.ChapterEngine.init({
+        id: 'b09',
+        bridge: {
+          prev: { href: 'bai-08-khac-biet-va-gan-gui.html', label: 'Bài 8 · Khác biệt và gần gũi' },
+          next: { href: 'bai-10-cuon-sach-toi-yeu.html', label: 'Bài 10 · Cuốn sách tôi yêu' },
+          why: 'Sau khi rèn tư duy nghị luận xã hội ở Bài 8, Bài 9 mở rộng tầm nhìn ra toàn hành tinh qua Văn bản Thông tin đa phương thức và kĩ năng Biên bản – Sơ đồ, tạo đà bước vào dự án đọc sách ở Bài 10.'
+        },
+        code: 'Bài 9',
+        title: 'Trái Đất – ngôi nhà chung',
+        principleTitle: 'Văn bản Thông tin = Tri thức xác thực + Mạch Nhân–Quả + Đa phương thức',
+        principle: 'Để làm chủ Bài 9, hãy luôn nắm vững hai trụ cột: <strong>Đọc hiểu khoa học</strong> (đọc nhanh qua Nhan đề – Sa-pô – Đề mục – Phi ngôn ngữ và chuỗi Nhân–Quả sinh thái) đi đôi với <strong>Diễn đạt chuẩn mực</strong> (dùng từ mượn có chọn lọc, viết Biên bản đủ 7 mục thể thức và tóm tắt bằng Sơ đồ từ khoá).',
+        ttsSummary: 'Bài 9 Trái Đất ngôi nhà chung. Nguyên lý gốc: Văn bản thông tin đa phương thức kết hợp ngôn ngữ với hình ảnh, số liệu và mạch nhân quả để truyền đạt tri thức xác thực và thức tỉnh ý thức bảo vệ hành tinh xanh. Bốn trọng tâm gồm: Trái Đất cái nôi của sự sống; Các loài chung sống với nhau như thế nào, bài thơ Trái Đất và nguồn gốc sinh vật; thực hành Tiếng Việt về văn bản, đoạn văn và từ mượn; cuối cùng là viết biên bản cuộc họp, tóm tắt bằng sơ đồ và thảo luận giải pháp bảo vệ môi trường.',
+        lessons: window.VAN6_CHAPTER_LESSONS.b09,
+        formulaHeading: '🙈 Bảng Chốt Nhanh Bài 9 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Trọng tâm Bài 9', 'Bản chất & Quy tắc chuẩn', 'Mẹo áp dụng nhanh'],
+        formulaTable: [
+          ['Văn bản Thông tin đa phương thức', 'Kết hợp kênh chữ (Nhan đề, Sa-pô, Đề mục, đoạn văn) với kênh phi ngôn ngữ (tranh ảnh, sơ đồ, số liệu) theo mạch Nhân–Quả.', 'Nêu tác dụng phi ngôn ngữ đủ 2 vế: Minh hoạ rõ ý gì + Trực quan, thuyết phục, dễ nhớ.'],
+          ['Cân bằng sinh thái &amp; Thơ Trái Đất', 'Quần xã cân bằng nhờ song song quan hệ Hỗ trợ và Đối kháng; thơ Gam-da-tốp tương phản Dưa/Bóng ↔ Khuôn mặt thân thương.', 'Phân biệt rõ: 2 bài đầu là Văn bản thông tin; bài thơ Trái Đất là Văn bản văn học.'],
+          ['Đoạn văn &amp; 2 nguồn Từ mượn', 'Đoạn văn lùi đầu dòng viết hoa → chấm ngắt đoạn (1 ý chính); Từ mượn gồm gốc Hán (Hán Việt) và gốc Ấn–Âu (Pháp, Anh).', 'Chẻ từng yếu tố Hán Việt để giải nghĩa; tránh lạm dụng từ ngoại lai khi đã có từ tiếng Việt hay.'],
+          ['Biên bản &amp; Sơ đồ tóm tắt', 'Biên bản đủ 7 mục thể thức + ngôn ngữ khách quan + 2 chữ kí (Thư kí, Chủ trì); Sơ đồ gồm từ khoá + mũi tên liên kết.', 'Biên bản tuyệt đối không thiếu giờ kết thúc &amp; 2 chữ kí; sơ đồ không chép câu dài.']
+        ],
+        trapsHeading: '⚠️ 3 Bẫy hay mất điểm ở Bài 9',
+        traps: [
+          { title: '1. Nhầm Sa-pô với Mở bài hoặc bỏ quên tác dụng kênh hình', wrong: 'Chỉ ra sai vị trí sa-pô và chỉ ghi tranh minh hoạ "cho đẹp".', right: '<strong>Sa-pô</strong> nằm ngay dưới nhan đề (chữ đậm/nghiêng); kênh hình phải nêu đủ 2 vế: <strong>làm rõ thông tin gì + tăng tính trực quan, tin cậy</strong>.' },
+          { title: '2. Nhầm lẫn giữa Từ thuần Việt, Hán Việt và Từ mượn Ấn–Âu', wrong: 'Thấy từ quen (xà phòng, băng) liền gọi thuần Việt hoặc dùng nhầm cặp tự giác/tự lập.', right: 'Phải xét <strong>nguồn gốc</strong> và <strong>chẻ nghĩa yếu tố Hán Việt</strong> trước khi chọn từ điền câu.' },
+          { title: '3. Viết Biên bản thiếu thể thức hoặc pha cảm xúc cá nhân', wrong: 'Quên Quốc hiệu – Tiêu ngữ, thiếu giờ kết thúc, thiếu chữ kí Chủ trì và viết giọng kể chuyện cảm xúc.', right: 'Kiểm đủ <strong>7 chốt thể thức hành chính</strong> và giữ giọng văn ngắn gọn, trung thực, khách quan.' }
+        ],
+        essaysHeading: '✍️ Tự luận chuẩn Barem Bài 9 (SGK &amp; Nâng cao 9–10đ)',
+        essays: [
+          {
+            id: 'b09-es1', level: 'basic', badge: 'Chuẩn SGK · Đoạn văn 5–7 câu (150 chữ)',
+            title: 'Viết đoạn văn (khoảng 150 chữ) về chủ đề: "Để hành tinh xanh mãi xanh..." trong đó nêu ít nhất 3 giải pháp thiết thực của học sinh lớp 6.',
+            hint: 'Mở đoạn khẳng định trách nhiệm giữ gìn hành tinh xanh → nêu ngắn thực trạng tổn thương → đề xuất 3 hành động vừa sức (tiết kiệm điện nước, hạn chế rác nhựa, trồng cây & lan toả) → kết đoạn kêu gọi.',
+            steps: [
+              '<strong>Bước 1 (Mở đoạn &amp; Thực trạng ngắn):</strong> Trái Đất là ngôi nhà chung duy nhất nuôi dưỡng sự sống của muôn loài, nhưng hiện nay hành tinh xanh đang từng ngày tổn thương bởi rác thải nhựa, khói bụi và nạn chặt phá rừng.',
+              '<strong>Bước 2 (3 giải pháp thiết thực của học sinh 6A03):</strong> Để hành tinh xanh mãi xanh, trước hết mỗi học sinh cần hình thành thói quen phân loại rác tại nguồn, mang bình nước cá nhân thay cho chai nhựa dùng một lần. Bên cạnh đó, chúng ta hãy tiết kiệm điện, nước trong sinh hoạt hằng ngày và tận dụng giấy nháp hai mặt để bảo vệ rừng xanh. Quan trọng hơn, mỗi bạn có thể tích cực tham gia ngày hội trồng cây cùng nhà trường và nhắc nhở người thân sống thân thiện với thiên nhiên.',
+              '<strong>Bước 3 (Kết đoạn):</strong> Những hành động tuy giản dị nhưng nếu được hàng triệu bạn nhỏ cùng chung tay thực hiện mỗi ngày sẽ tạo nên sức mạnh to lớn giữ mãi màu xanh cho Trái Đất.'
+            ]
+          },
+          {
+            id: 'b09-es2', level: 'adv', badge: 'Nâng cao 9–10đ · Biên bản chuẩn thể thức',
+            title: 'Viết hoàn chỉnh khung Biên bản buổi thảo luận của lớp 6A03 về chủ đề: "Giữ gìn lớp học xanh – sạch – tiết kiệm năng lượng".',
+            hint: 'Đảm bảo đủ 7 mục: Đầu trang 2 cột (Trường/Lớp ↔ Quốc hiệu–Tiêu ngữ) → Tên biên bản → Thời gian, địa điểm → Thành phần, Chủ trì, Thư kí → Diễn biến có 3 ý kiến cụ thể + Kết luận → Giờ kết thúc → Chữ kí Thư kí & Chủ trì.',
+            steps: [
+              '<strong>Phần mở đầu (Mục 1–4):</strong> Trái: TRƯỜNG THCS NGÔI SAO HOÀNG MAI / LỚP 6A03 | Phải: CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập – Tự do – Hạnh phúc. Tên: <strong>BIÊN BẢN</strong> — <em>Thảo luận kế hoạch "Giữ gìn lớp học xanh – sạch – tiết kiệm năng lượng"</em>. Thời gian: 15h00 ngày 10/4/2026; Địa điểm: Phòng học lớp 6A03; Thành phần: 34/34 học sinh; Chủ trì: Lớp trưởng Nguyễn Minh K.; Thư kí: Trần Gia H.',
+              '<strong>Phần nội dung chính (Mục 5):</strong> 1. Lớp trưởng nêu thực trạng còn quên tắt quạt khi ra chơi và chưa phân loại giấy vụn. 2. Thảo luận: – Tổ 1 đề xuất phân công "Đội tắt điện 30 giây" kiểm tra công tắc cuối mỗi tiết; – Tổ 2 đề nghị đặt 2 thùng phân loại rác tái chế cuối lớp; – Tổ 3 đề xuất mỗi tổ chăm sóc 2 chậu cây lọc khí bên cửa sổ. 3. Kết luận: Cả lớp thống nhất áp dụng đồng bộ 3 giải pháp từ thứ Hai tuần sau và tổng kết thi đua vào tiết sinh hoạt thứ Sáu.',
+              '<strong>Phần kết thúc (Mục 6–7):</strong> Cuộc thảo luận kết thúc vào hồi 15h40 ngày 10/4/2026. Dưới cùng ghi rõ 2 cột: <strong>THƯ KÍ</strong> (kí, ghi rõ họ tên Trần Gia H.) và <strong>CHỦ TRÌ</strong> (kí, ghi rõ họ tên Nguyễn Minh K.).'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Văn bản đa phương thức', q: 'Trong một bài báo khoa học về biến đổi khí hậu, đoạn văn in đậm nghiêng nằm ngay dưới nhan đề nhằm tóm tắt định hướng và thu hút bạn đọc được gọi là gì?', opts: ['Đề mục phụ', 'Sa-pô', 'Chú thích nguồn', 'Kết luận biên bản'], ans: 1, exp: 'Sa-pô luôn đứng ngay dưới nhan đề với hình thức trình bày nổi bật để giới thiệu khái quát và khơi gợi hứng thú đọc.' },
+          { tag: 'Quan hệ Nhân–Quả', q: 'Đoạn văn nào dưới đây được triển khai rõ rệt theo quan hệ Nhân – Quả?', opts: ['Mặt trời mọc từ đằng đông, đến trưa lên đỉnh đầu rồi lặn dần về phía tây.', 'Vì nước biển ấm lên kéo dài nên tảo cộng sinh rời khỏi san hô, dẫn đến hiện tượng san hô bị tẩy trắng và suy giảm sinh vật biển.', 'Vườn quốc gia Ba Vì có ba đỉnh núi cao và rất nhiều loài cây thuốc quý.', 'Lớp 6A03 gồm bốn tổ với ba mươi tư học sinh chăm ngoan.'], ans: 1, exp: 'Chuỗi "Vì nước biển ấm lên → tảo rời đi → san hô tẩy trắng → suy giảm sinh vật biển" là mạch Nhân–Quả liên tiếp.' },
+          { tag: 'Phân loại Từ mượn', q: 'Cặp từ nào dưới đây gồm một từ mượn gốc Hán (Hán Việt) và một từ mượn ngôn ngữ Ấn–Âu?', opts: ['mặt trời – dòng sông', 'khí quyển – ô-dôn', 'rừng xanh – biển cả', 'in-tơ-nét – ra-đi-ô'], ans: 1, exp: '"Khí quyển" là từ mượn gốc Hán (Hán Việt), còn "ô-dôn" là từ mượn phiên âm từ tiếng Pháp/Anh (Ấn–Âu).' },
+          { tag: 'Chống lạm dụng từ mượn', q: 'Câu "Chiều nay đội tớ sẽ họp bàn plan cho dự án trồng cây xanh của lớp" nên sửa từ nào để giữ sự trong sáng của tiếng Việt?', opts: ['Thay "dự án" bằng "project"', 'Thay "plan" bằng "kế hoạch"', 'Thay "trồng cây" bằng "lâm nghiệp"', 'Giữ nguyên vì càng nhiều tiếng Anh câu càng hay'], ans: 1, exp: 'Tiếng Việt đã có từ "kế hoạch" rất rõ nghĩa và tự nhiên, nên không cần chêm từ "plan".' },
+          { tag: 'Thể thức Biên bản', q: 'Chi tiết nào bắt buộc phải có ở phần kết thúc để một biên bản cuộc họp có đầy đủ giá trị xác thực?', opts: ['Một đoạn thơ kêu gọi bảo vệ môi trường', 'Thời gian kết thúc cuộc họp cùng chữ kí và họ tên của cả Thư kí lẫn Chủ trì', 'Bản vẽ bản đồ vị trí phòng học', 'Chỉ cần chữ kí của một bạn bất kì dự họp'], ans: 1, exp: 'Giờ kết thúc và chữ kí xác nhận của cả Chủ trì lẫn Thư kí là điều kiện thể thức bắt buộc của biên bản.' }
+        ],
+        onLabInit: initLab
+      });
+    })();
+  </script>
+</body>
+</html>

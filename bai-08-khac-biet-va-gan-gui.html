@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="ngu_van_6_theme" />
+  <title>Bài 8 · Khác biệt và gần gũi · Ngữ văn 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <style>
+    .b8-tier { cursor: pointer; transition: opacity 150ms var(--ease-out); }
+    .b8-tier:hover { opacity: 0.92; }
+    .b8-tn-mark { padding: 0.1rem 0.45rem; border-radius: 8px; font-weight: 800; border: 1.5px solid var(--page-accent); background-color: var(--page-accent-soft); color: var(--page-accent); }
+    .b8-pill { min-height: 44px; padding: 0.45rem 0.85rem; border-radius: 10px; border: 1.5px solid var(--border); background-color: var(--surface); color: var(--ink); font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+    .b8-pill:hover { border-color: var(--page-accent); }
+    .b8-pill.is-active { background-color: var(--page-accent); border-color: var(--page-accent); color: var(--surface); }
+  </style>
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/b08-data.js"></script>
+  <script src="assets/data/adv/b08-adv.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="viet-noi">
+  <header class="khtn-header">
+    <div class="khtn-header-inner mx-auto max-w-6xl px-4 sm:px-6">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">📖</span>
+        <span class="text-base font-extrabold tracking-tight">Ngữ văn 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép đường dẫn bài học"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 sm:px-6 pt-5 pb-16 space-y-6">
+    <section class="khtn-surface p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4" style="border-top: 3px solid var(--page-accent);">
+      <div class="space-y-1.5 min-w-0">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">📗 Tập 2 · Bài 8 · SGK tr. 52–75 · Nguyên lý Văn bản Nghị luận &amp; Trạng ngữ</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Bài 8. Khác biệt và gần gũi</h1>
+        <p class="text-base khtn-muted">Làm chủ Tháp Nghị luận 3 tầng qua Xem người ta kìa!, Hai loại khác biệt, Tiếng cười không muốn nghe; vững Trạng ngữ – Cấu trúc câu và viết bài Trình bày ý kiến 9–10đ.</p>
+      </div>
+      <div class="shrink-0">
+        <span id="chStarStatus" class="inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-extrabold khtn-nums" style="background-color: var(--page-accent-soft); color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+      </div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-5"><div id="chTheoryMount" class="space-y-5"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-6">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 Xưởng Tương Tác Bài 8 · Adaptive Dual-Axis</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Tháp Nghị luận 3 tầng (Ý kiến → Lí lẽ → Bằng chứng) &amp; Xưởng đảo vị trí Trạng ngữ</h2>
+        <p class="text-base khtn-muted">Bấm chọn 3 chủ đề tranh luận lớp 6 hoặc chạm thẳng vào từng tầng trên tháp SVG để thắp sáng mạch lập luận; sau đó kéo đổi vị trí Trạng ngữ ở Đầu / Giữa / Cuối câu ngay bên dưới.</p>
+      </div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-surface p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold" style="color: var(--page-accent);">🔺 Tháp Nghị luận 3 tầng (Chạm trực tiếp từng tầng SVG)</span>
+            <span id="b8PyrBadge" class="text-sm font-bold khtn-muted">Đang soi: Cả 3 tầng</span>
+          </div>
+          <div class="khtn-svg-canvas p-2">
+            <svg id="b8PyramidSvg" viewBox="0 0 420 290" width="100%" role="img" aria-label="Tháp nghị luận 3 tầng tương tác: Ý kiến, Lí lẽ, Bằng chứng">
+              <rect x="6" y="6" width="408" height="278" rx="16" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <text x="210" y="29" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--page-accent)">CẤU TRÚC THUYẾT PHỤC CỦA VĂN BẢN NGHỊ LUẬN</text>
+              <g id="tier-ykien" class="b8-tier" data-tier="ykien" tabindex="0" role="button" aria-label="Tầng 1 Ý kiến chủ đạo">
+                <polygon id="poly-ykien" points="210,44 134,110 286,110" fill="var(--van-ochre-soft)" stroke="var(--van-ochre)" stroke-width="2.6"/>
+                <text x="210" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="var(--van-ochre)">1. Ý KIẾN</text>
+                <text x="210" y="101" text-anchor="middle" font-size="10.5" fill="var(--ink)">Quan điểm chủ đạo</text>
+              </g>
+              <g id="tier-lile" class="b8-tier" data-tier="lile" tabindex="0" role="button" aria-label="Tầng 2 Hệ thống lí lẽ">
+                <polygon id="poly-lile" points="128,118 292,118 338,184 82,184" fill="var(--van-indigo-soft)" stroke="var(--van-indigo)" stroke-width="2.2"/>
+                <text x="210" y="147" text-anchor="middle" font-size="13" font-weight="800" fill="var(--van-indigo)">2. HỆ THỐNG LÍ LẼ</text>
+                <text x="210" y="167" text-anchor="middle" font-size="11" fill="var(--ink)">Diễn giải có lí: Vì sao ý kiến đúng?</text>
+              </g>
+              <g id="tier-bangchung" class="b8-tier" data-tier="bangchung" tabindex="0" role="button" aria-label="Tầng 3 Bằng chứng xác thực">
+                <polygon id="poly-bangchung" points="76,192 344,192 390,256 30,256" fill="var(--van-jade-soft)" stroke="var(--van-jade)" stroke-width="2.2"/>
+                <text x="210" y="221" text-anchor="middle" font-size="13" font-weight="800" fill="var(--van-jade)">3. BẰNG CHỨNG XÁC THỰC</text>
+                <text x="210" y="241" text-anchor="middle" font-size="11" fill="var(--ink)">Ví dụ đời sống · Con số · Tấm gương thật</text>
+              </g>
+              <text id="b8SvgTopicLabel" x="210" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">Chủ đề 1: Quy định mặc đồng phục đến trường</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="khtn-surface p-5 space-y-4">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn chủ đề nghị luận lớp 6">
+            <button type="button" class="b8-pill is-active" data-topic-btn="dongphuc">👕 Mặc đồng phục</button>
+            <button type="button" class="b8-pill" data-topic-btn="docsach">📚 Đọc sách 15 phút</button>
+            <button type="button" class="b8-pill" data-topic-btn="trattu">🤫 Không nói chuyện riêng</button>
+          </div>
+          <div id="b8TopicReadout" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="khtn-surface p-5 sm:p-6 space-y-4" style="border-top: 2.5px solid var(--page-accent);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🔀 Xưởng Đảo Vị Trí Trạng Ngữ Trực Tiếp</div>
+            <h3 class="text-lg sm:text-xl font-extrabold">Chạm Đầu / Giữa / Cuối câu để xem Trạng ngữ dịch chuyển và đổi điểm nhấn</h3>
+          </div>
+          <span class="text-sm font-bold khtn-muted">Trọng tâm Tiếng Việt Bài 8 ★</span>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn mẫu câu thực hành trạng ngữ">
+          <button type="button" class="b8-pill is-active" data-tn-sent="s1">Mẫu 1 · Chỉ thời gian</button>
+          <button type="button" class="b8-pill" data-tn-sent="s2">Mẫu 2 · Chỉ mục đích</button>
+          <button type="button" class="b8-pill" data-tn-sent="s3">Mẫu 3 · Nguyên nhân + Liên kết</button>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn vị trí đặt trạng ngữ">
+          <button type="button" class="b8-pill is-active" data-tn-pos="dau">⬅️ Đầu câu (Phổ biến nhất)</button>
+          <button type="button" class="b8-pill" data-tn-pos="giua">↔️ Giữa câu (Sau Chủ ngữ)</button>
+          <button type="button" class="b8-pill" data-tn-pos="cuoi">➡️ Cuối câu (Nhấn chốt cuối)</button>
+        </div>
+        <div id="b8TnReadout" class="khtn-surface-soft p-4 sm:p-5 rounded-2xl space-y-2.5"></div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-5"><div id="chEssayMount" class="space-y-5"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+
+    <footer class="pt-4 border-t khtn-divider flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="khtn-cta-subtle min-h-[44px]">🏠 Về Bản đồ tổng Ngữ văn 6</a>
+      <a href="bai-09-trai-dat-ngoi-nha-chung.html" class="khtn-cta min-h-[44px]">Sang Bài 9 · Trái Đất – ngôi nhà chung →</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var TOPICS = {
+        dongphuc: { label: 'Chủ đề 1: Quy định mặc đồng phục đến trường', title: 'Quy định mặc đồng phục đối với học sinh lớp 6', ykien: 'Mặc đồng phục khi đến trường là điều cần thiết và rất đáng ủng hộ.', lile: 'Tạo vẻ đẹp hài hoà cho tập thể, xoá mờ khoảng cách giàu nghèo để bạn bè gần gũi hơn mà không hề làm mất tính cách riêng của từng bạn.', bangchung: 'Buổi chào cờ đầu tuần hàng trăm học sinh 6A03–6A08 xếp hàng ngay ngắn như bức tranh đẹp; dù mặc áo giống nhau nhưng bạn thích vẽ, bạn mê bóng đá vẫn bộc lộ rõ sở trường riêng.' },
+        docsach: { label: 'Chủ đề 2: Thói quen đọc sách giấy 15 phút mỗi tối', title: 'Duy trì thói quen đọc sách giấy 15 phút mỗi tối', ykien: 'Đọc sách giấy đều đặn 15 phút mỗi tối là thói quen vàng giúp học sinh lớp 6 trưởng thành cả trí tuệ lẫn tâm hồn.', lile: 'Mở rộng vốn từ diễn đạt tự nhiên, rèn khả năng tập trung sâu và giảm thời gian mắt tiếp xúc màn hình điện thoại trước khi ngủ.', bangchung: 'Trong một học kì lớp 6A03 tổ chức "Tủ sách lớp mình", nhiều bạn đọc đều 2 chương truyện mỗi tuần đã viết đoạn văn mượt mà và tự tin phát biểu hơn hẳn.' },
+        trattu: { label: 'Chủ đề 3: Hiện tượng nói chuyện riêng trong giờ học', title: 'Ý kiến về hiện tượng nói chuyện riêng trong giờ học', ykien: 'Nói chuyện riêng trong giờ học là thói quen thiếu tôn trọng tập thể và cần được khắc phục ngay.', lile: 'Làm đứt mạch bài giảng của thầy cô, khiến cả bản thân lẫn các bạn ngồi xung quanh bỏ lỡ kiến thức cốt lõi và giảm hiệu quả tiết học.', bangchung: 'Chỉ cần hai bàn cuối thì thầm vài phút trong giờ Toán hoặc Ngữ văn, cả tổ phải hỏi lại yêu cầu bài tập và tốn thêm thời gian ôn bù buổi tối.' }
+      };
+      var TN_SENTS = {
+        s1: {
+          type: 'Trạng ngữ chỉ thời gian',
+          dau: '<span class="b8-tn-mark">Vào mỗi buổi sáng thứ Hai,</span> các bạn học sinh lớp 6A03 xếp hàng ngay ngắn dưới sân trường.',
+          giua: 'Các bạn học sinh lớp 6A03, <span class="b8-tn-mark">vào mỗi buổi sáng thứ Hai,</span> xếp hàng ngay ngắn dưới sân trường.',
+          cuoi: 'Các bạn học sinh lớp 6A03 xếp hàng ngay ngắn dưới sân trường <span class="b8-tn-mark">vào mỗi buổi sáng thứ Hai.</span>',
+          effect: { dau: 'Mở khung thời gian ngay từ đầu câu, nhịp đọc tự nhiên nhất và dễ kết nối mạch thời gian với câu trước.', giua: 'Đưa chủ thể (lớp 6A03) lên trước rồi chen thời gian giữa hai dấu phẩy để tạo nhịp nhấn chậm rãi, trang trọng.', cuoi: 'Để hành động nổi bật trước, chốt mốc thời gian ở cuối câu nhằm nhấn mạnh tính đều đặn vào sáng thứ Hai.' }
+        },
+        s2: {
+          type: 'Trạng ngữ chỉ mục đích',
+          dau: '<span class="b8-tn-mark">Để giữ gìn không khí lớp học nghiêm túc,</span> mỗi thành viên cần lắng nghe khi bạn phát biểu.',
+          giua: 'Mỗi thành viên, <span class="b8-tn-mark">để giữ gìn không khí lớp học nghiêm túc,</span> cần lắng nghe khi bạn phát biểu.',
+          cuoi: 'Mỗi thành viên cần lắng nghe khi bạn phát biểu <span class="b8-tn-mark">để giữ gìn không khí lớp học nghiêm túc.</span>',
+          effect: { dau: 'Đặt mục tiêu chung lên vị trí trang trọng đầu câu, tạo sức thuyết phục ngay khi bắt đầu câu nghị luận.', giua: 'Nhấn mạnh trách nhiệm từng cá nhân trước, rồi giải thích mục đích ngay giữa hai dấu phẩy.', cuoi: 'Nêu thẳng yêu cầu hành động rồi chốt lí do – mục đích ở cuối câu để người nghe ghi nhớ trọn vẹn.' }
+        },
+        s3: {
+          type: 'Trạng ngữ chỉ nguyên nhân + Liên kết câu',
+          dau: '<span class="b8-tn-mark">Vì lẽ đó,</span> chúng ta cần tôn trọng nét riêng tích cực của từng người bạn trong lớp.',
+          giua: 'Chúng ta, <span class="b8-tn-mark">vì lẽ đó,</span> cần tôn trọng nét riêng tích cực của từng người bạn trong lớp.',
+          cuoi: 'Chúng ta cần tôn trọng nét riêng tích cực của từng người bạn trong lớp <span class="b8-tn-mark">vì lẽ đó.</span>',
+          effect: { dau: 'Phát huy tối đa chức năng LIÊN KẾT CÂU: nối chặt kết luận câu này với toàn bộ lí lẽ đã trình bày ở câu trước.', giua: 'Tạo sắc thái suy ngẫm, nhấn vào đại từ "chúng ta" nhưng độ mượt liên kết hơi chậm hơn so với đặt đầu câu.', cuoi: 'Vẫn hiểu được nguyên nhân nhưng làm giảm rõ rệt lực nối mạch văn với câu đứng trước — trong nghị luận nên ưu tiên đặt đầu câu.' }
+        }
+      };
+
+      function initLab() {
+        var curTopic = 'dongphuc', curTier = 'all', curSent = 's1', curPos = 'dau';
+        var topicBox = document.getElementById('b8TopicReadout'), pyrBadge = document.getElementById('b8PyrBadge'), svgLabel = document.getElementById('b8SvgTopicLabel'), tnBox = document.getElementById('b8TnReadout');
+        function renderPyramid() {
+          var d = TOPICS[curTopic] || TOPICS.dongphuc;
+          if (svgLabel) svgLabel.textContent = d.label;
+          if (pyrBadge) pyrBadge.textContent = curTier === 'all' ? 'Đang soi: Cả 3 tầng' : ('Đang nhấn: ' + (curTier === 'ykien' ? 'Tầng 1 · Ý kiến' : curTier === 'lile' ? 'Tầng 2 · Lí lẽ' : 'Tầng 3 · Bằng chứng'));
+          ['ykien', 'lile', 'bangchung'].forEach(function (t) {
+            var poly = document.getElementById('poly-' + t);
+            if (poly) { var on = curTier === 'all' || curTier === t; poly.setAttribute('stroke-width', on ? '3' : '1.5'); poly.setAttribute('opacity', on ? '1' : '0.45'); }
+          });
+          document.querySelectorAll('[data-topic-btn]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-topic-btn') === curTopic); });
+          if (topicBox) topicBox.innerHTML = '<h3 class="text-lg font-extrabold" style="color: var(--page-accent);">' + d.title + '</h3><div class="khtn-lab-readout" style="' + (curTier === 'ykien' ? 'border-color: var(--van-ochre);' : '') + '"><strong>🔺 Tầng 1 · Ý kiến chủ đạo:</strong> ' + d.ykien + '</div><div class="khtn-lab-readout" style="' + (curTier === 'lile' ? 'border-color: var(--van-indigo);' : '') + '"><strong>🔷 Tầng 2 · Hệ thống Lí lẽ:</strong> ' + d.lile + '</div><div class="khtn-lab-readout" style="' + (curTier === 'bangchung' ? 'border-color: var(--van-jade);' : '') + '"><strong>🟢 Tầng 3 · Bằng chứng xác thực:</strong> ' + d.bangchung + '</div><div class="khtn-surface-soft p-3 text-base"><strong>💡 Mẹo chạm SVG:</strong> Bấm trực tiếp từng tầng trên hình tháp bên trái để kiểm tra riêng từng tầng (bấm lại để sáng cả 3 tầng).</div>';
+        }
+        function renderTn() {
+          var s = TN_SENTS[curSent] || TN_SENTS.s1;
+          document.querySelectorAll('[data-tn-sent]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tn-sent') === curSent); });
+          document.querySelectorAll('[data-tn-pos]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tn-pos') === curPos); });
+          var posLabel = curPos === 'dau' ? 'Đầu câu (Tách bằng 1 dấu phẩy)' : curPos === 'giua' ? 'Giữa câu (Đặt giữa 2 dấu phẩy)' : 'Cuối câu (Chốt cuối không cần dấu phẩy trước đó)';
+          if (tnBox) tnBox.innerHTML = '<div class="text-sm font-extrabold" style="color: var(--page-accent);">' + s.type + ' · Vị trí: ' + posLabel + '</div><div class="text-lg font-bold leading-relaxed">' + s[curPos] + '</div><div class="text-base"><strong>🎯 Hiệu quả nhấn mạnh &amp; liên kết:</strong> ' + s.effect[curPos] + '</div>';
+        }
+        document.querySelectorAll('[data-topic-btn]').forEach(function (el) { el.addEventListener('click', function () { curTopic = el.getAttribute('data-topic-btn'); curTier = 'all'; renderPyramid(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b08', true); }); });
+        document.querySelectorAll('[data-tier]').forEach(function (el) { el.addEventListener('click', function () { var t = el.getAttribute('data-tier'); curTier = curTier === t ? 'all' : t; renderPyramid(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b08', true); }); });
+        document.querySelectorAll('[data-tn-sent]').forEach(function (el) { el.addEventListener('click', function () { curSent = el.getAttribute('data-tn-sent'); renderTn(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b08', true); }); });
+        document.querySelectorAll('[data-tn-pos]').forEach(function (el) { el.addEventListener('click', function () { curPos = el.getAttribute('data-tn-pos'); renderTn(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b08', true); }); });
+        renderPyramid();
+        renderTn();
+        if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b08', true);
+      }
+
+      window.ChapterEngine.init({
+        id: 'b08',
+        bridge: {
+          prev: { href: 'bai-07-the-gioi-co-tich.html', label: 'Bài 7 · Thế giới cổ tích' },
+          next: { href: 'bai-09-trai-dat-ngoi-nha-chung.html', label: 'Bài 9 · Trái Đất – ngôi nhà chung' },
+          why: 'Rời miền cổ tích mơ ước ở Bài 7, Bài 8 rèn cho em tư duy Nghị luận sắc bén để tôn trọng sự khác biệt và biết đối thoại văn minh, tạo đà bước sang Văn bản thông tin khoa học về Trái Đất ở Bài 9.'
+        },
+        code: 'Bài 8',
+        title: 'Khác biệt và gần gũi',
+        principleTitle: 'Nghị luận thuyết phục = Ý kiến sắc nét + Lí lẽ chặt chẽ + Bằng chứng xác thực',
+        principle: 'Mọi bài nghị luận đáng tin cậy đều đứng trên <strong>tháp 3 tầng</strong> (Ý kiến → Lí lẽ → Bằng chứng), biết đối chiếu công bằng để phân biệt <strong>khác biệt có ý nghĩa</strong> với lối chơi trội bề ngoài, và dùng <strong>Trạng ngữ + Từ ngữ chuẩn</strong> để mạch lập luận sắc bén, gần gũi.',
+        ttsSummary: 'Bài 8 Khác biệt và gần gũi. Nguyên lý gốc: Văn bản nghị luận thuyết phục người đọc bằng ba tầng Ý kiến, Lí lẽ và Bằng chứng xác thực. Bốn trọng tâm cần nhớ: Xem người ta kìa khẳng định cần hoà đồng nhưng vẫn giữ nét riêng; Hai loại khác biệt, Bài tập làm văn và Tiếng cười không muốn nghe đề cao khác biệt có ý nghĩa, sự trung thực và lòng nhân ái; Thực hành Tiếng Việt nắm chắc chức năng trạng ngữ, chọn từ ngữ và cấu trúc câu; và cách viết bài văn trình bày ý kiến về một hiện tượng đời sống.',
+        lessons: window.VAN6_CHAPTER_LESSONS.b08,
+        formulaHeading: '🙈 Bảng Chốt Nhanh Bài 8 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Trọng tâm Bài 8', 'Bản chất & Dấu hiệu chuẩn', 'Mẹo áp dụng nhanh'],
+        formulaTable: [
+          ['Văn bản Nghị luận (3 tầng)', 'Mục đích: thuyết phục bằng Ý kiến (quan điểm) → Lí lẽ (diễn giải có lí) → Bằng chứng (ví dụ thực tế).', 'Đừng gộp Bài tập làm văn (truyện kể) vào văn bản nghị luận.'],
+          ['Hai loại khác biệt &amp; Lòng nhân ái', 'Khác biệt có nghĩa (chân thành, nghiêm túc như J) ≠ vô nghĩa (chơi trội). "Phương thuốc" trị cười nhạo: lòng nhân ái.', 'Bày tỏ quan điểm luôn chốt 3 bước: Đồng tình/Không → 2 lí lẽ → Bài học.'],
+          ['Trạng ngữ &amp; Lựa chọn từ – câu', 'Thành phần phụ đầu/giữa/cuối câu; 6 loại hoàn cảnh + chức năng liên kết câu. Chọn từ đúng sắc thái &amp; trình tự logic.', 'Gặp "Vì lẽ đó, Tuy vậy..." nhớ ghi đủ 2 chức năng: ý nghĩa + liên kết câu.'],
+          ['Viết bài Trình bày ý kiến', 'Mở (hiện tượng + ý kiến) → Thân (2–3 đoạn: lí lẽ + bằng chứng + phản biện nhẹ) → Kết (khẳng định + bài học).', 'Mỗi ý lớn tách 1 đoạn riêng; rà bảng kiểm 4 tiêu chí trước khi nộp.']
+        ],
+        trapsHeading: '⚠️ 3 Bẫy hay mất điểm ở Bài 8',
+        traps: [
+          { title: '1. Nhầm thể loại của Bài tập làm văn (Nhóc Ni-cô-la)', wrong: 'Gọi tất cả văn bản trong Bài 8 đều là văn bản nghị luận.', right: 'Chỉ 3 văn bản là <strong>nghị luận</strong>; riêng <em>Bài tập làm văn</em> là <strong>truyện kể (văn bản văn học)</strong> kết nối chủ đề.' },
+          { title: '2. Nhầm Lí lẽ với Bằng chứng hoặc quên chức năng liên kết của Trạng ngữ', wrong: 'Ghi câu giải thích khái quát là bằng chứng; chỉ nêu trạng ngữ chỉ nguyên nhân mà bỏ quên chức năng nối câu.', right: '<strong>Bằng chứng</strong> phải có ví dụ/nhân vật cụ thể; trạng ngữ <em>Vì lẽ đó, Tuy vậy</em> có đủ cả <strong>chức năng liên kết câu</strong>.' },
+          { title: '3. Viết bài nghị luận thiếu bằng chứng hoặc chỉ kể chuyện dài dòng', wrong: 'Chỉ nói chung chung "việc này rất tốt/rất xấu" mà không đưa ví dụ đời sống.', right: 'Mỗi đoạn Thân bài phải kẹp chặt <strong>1 lí lẽ rõ + 1 bằng chứng thật</strong> và có câu phản biện nhẹ để đạt 9–10đ.' }
+        ],
+        essaysHeading: '✍️ Tự luận chuẩn Barem Bài 8 (SGK &amp; Nâng cao 9–10đ)',
+        essays: [
+          {
+            id: 'b08-es1', level: 'basic', badge: 'Chuẩn SGK · Đoạn nghị luận 5–7 câu',
+            title: 'Viết đoạn văn (5–7 câu) trình bày suy nghĩ của em về câu mở đầu: "Tôi không muốn khác biệt vô nghĩa..." (trong đoạn có dùng 1 trạng ngữ chỉ mục đích).',
+            hint: 'Chép câu mở đầu → Giải thích khác biệt vô nghĩa là gì → Khẳng định mong muốn tạo khác biệt có ý nghĩa (như chăm học, trung thực, giúp bạn) → Chốt bài học và gạch dưới trạng ngữ mở đầu bằng "Để...".',
+            steps: [
+              '<strong>Bước 1 (Mở đoạn &amp; giải thích):</strong> Tôi không muốn khác biệt vô nghĩa bằng cách cố tình gây ồn ào hay chạy theo những trò chơi trội hời hợt để thu hút ánh nhìn của đám đông.',
+              '<strong>Bước 2 (Lí lẽ &amp; bằng chứng):</strong> Những cách thể hiện bề ngoài ấy vừa dễ làm phiền người xung quanh vừa nhanh chóng trở nên nhạt nhoà. Thay vào đó, tôi hướng tới sự khác biệt có ý nghĩa xuất phát từ thái độ sống nghiêm túc, biết lắng nghe và kiên trì rèn luyện sở trường riêng của mình.',
+              '<strong>Bước 3 (Kết đoạn có trạng ngữ mục đích):</strong> <u>Để trở thành phiên bản tốt đẹp hơn mỗi ngày</u> (trạng ngữ chỉ mục đích), tôi sẽ luôn giữ sự trung thực trong học tập, cư xử lễ độ và tôn trọng nét đẹp riêng của mỗi bạn quanh mình.'
+            ]
+          },
+          {
+            id: 'b08-es2', level: 'adv', badge: 'Nâng cao 9–10đ · Dàn ý & Đoạn trọng tâm Phiếu 32 NSHM',
+            title: 'Lập dàn ý chi tiết và viết đoạn Thân bài trọng tâm (có lí lẽ, bằng chứng, phản biện nhẹ) cho đề: Trình bày ý kiến về hiện tượng nói chuyện riêng trong giờ học.',
+            hint: 'Mở bài nêu hiện tượng và thái độ không tán thành → Thân bài phân tích tác hại với bản thân và tập thể + phản biện suy nghĩ "nói nhỏ không sao" + giải pháp → Kết bài kêu gọi lớp học tích cực.',
+            steps: [
+              '<strong>Bước 1 (Dàn ý 3 phần chuẩn 9–10đ):</strong> Mở bài: giới thiệu hiện tượng nói chuyện riêng và khẳng định thái độ không tán thành. Thân bài: ① Làm bản thân mất kiến thức nền; ② Gây ồn ào, ảnh hưởng thầy cô và bạn bè (kèm bằng chứng thực tế + phản biện nhẹ); ③ Đề xuất giải pháp trao đổi đúng lúc giờ ra chơi/thảo luận nhóm. Kết bài: xây dựng giờ học tôn trọng và hiệu quả.',
+              '<strong>Bước 2 (Đoạn Thân bài trọng tâm mẫu):</strong> "Không chỉ làm bản thân hổng kiến thức, thói quen nói chuyện riêng còn gây ảnh hưởng trực tiếp tới tập thể lớp và làm gián đoạn cảm hứng giảng bài của thầy cô. Chỉ cần hai bạn ngồi bàn cuối quay sang trao đổi việc ngoài lề, những bạn ngồi kế bên lập tức bị phân tâm và bỏ lỡ phần giảng quy tắc quan trọng. Có người nghĩ rằng nói thầm thật khẽ thì chẳng làm phiền ai, nhưng nếu nhiều nhóm cùng thì thầm như vậy, cả phòng học sẽ rơi vào cảnh rì rầm mất trật tự. Vì lẽ đó, giữ im lặng khi nghe giảng và chỉ trao đổi đúng lúc thảo luận nhóm chính là cách thể hiện sự tôn trọng sâu sắc nhất với lớp 6A03."',
+              '<strong>Bước 3 (Chốt điểm 10):</strong> Đủ 3 tầng Ý kiến – Lí lẽ – Bằng chứng, có câu phản biện nhẹ khách quan và dùng trạng ngữ liên kết "Vì lẽ đó" mượt mà.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Tháp Nghị luận', q: 'Trong một đoạn văn nghị luận bàn về tình bạn, câu nào sau đây giữ vai trò là BẰNG CHỨNG?', opts: ['Tình bạn chân thành giúp mỗi người vượt qua những ngày khó khăn.', 'Khi có người bạn tốt bên cạnh, ta luôn nhận được lời khuyên tỉnh táo và sự sẻ chia kịp thời.', 'Học kì trước, lúc bạn Nam bị gãy chân phải nghỉ hai tuần, cả nhóm bạn tổ 2 đã thay phiên chép bài và giảng lại Toán mỗi chiều giúp Nam theo kịp lớp.', 'Vì vậy, ai cũng cần biết trân trọng tình bạn đẹp tuổi học trò.'], ans: 2, exp: 'Câu C đưa ra sự việc cụ thể, nhân vật và hành động thực tế có thể kiểm chứng → chính là Bằng chứng.' },
+          { tag: 'Phân loại văn bản', q: 'Bốn văn bản trong Bài 8 gồm: Xem người ta kìa!, Hai loại khác biệt, Bài tập làm văn và Tiếng cười không muốn nghe. Nhận định nào đúng nhất?', opts: ['Cả bốn văn bản đều là văn bản nghị luận', 'Ba văn bản là văn bản nghị luận; riêng Bài tập làm văn là truyện kể kết nối chủ đề', 'Cả bốn văn bản đều là du kí kể chuyện chuyến đi', 'Hai văn bản là thơ và hai văn bản là truyện cổ tích'], ans: 1, exp: 'Bài tập làm văn (trích Nhóc Ni-cô-la) là văn bản văn học (truyện), ba văn bản còn lại thuộc loại văn bản nghị luận.' },
+          { tag: 'Khác biệt có nghĩa', q: 'Hành động nào của một bạn học sinh lớp 6 thể hiện đúng tinh thần "khác biệt có ý nghĩa" trong bài Hai loại khác biệt?', opts: ['Cố tình đội mũ sặc sỡ trong lớp học để cả lớp nhìn mình cười ồ lên', 'Trêu chọc giọng nói địa phương của bạn mới chuyển trường để tỏ ra hài hước', 'Giữ thói quen chuẩn bị bài chu đáo, phát biểu lễ độ và âm thầm nhặt rác bỏ vào thùng sau giờ ra chơi', 'Nhờ anh chị làm hộ toàn bộ bài tập làm văn để đạt điểm cao'], ans: 2, exp: 'Khác biệt có ý nghĩa bắt nguồn từ sự nghiêm túc, tử tế và mang lại giá trị tốt đẹp cho cộng đồng.' },
+          { tag: 'Trạng ngữ', q: 'Trong câu "Vì lẽ đó, vào giờ sinh hoạt tuần này, lớp 6A03 quyết định lập tủ sách dùng chung", hai trạng ngữ đứng đầu câu lần lượt có chức năng gì?', opts: ['Chỉ địa điểm và chỉ mục đích', 'Chỉ nguyên nhân kiêm liên kết với câu trước; và chỉ thời gian', 'Chỉ cách thức và chỉ phương tiện', 'Cả hai đều là chủ ngữ của câu'], ans: 1, exp: '"Vì lẽ đó" nêu nguyên nhân đồng thời nối chặt với câu trước; "vào giờ sinh hoạt tuần này" xác định thời gian diễn ra sự việc.' },
+          { tag: 'Chọn từ & Cấu trúc câu', q: 'Câu nào dưới đây chọn đúng sắc thái từ ngữ VÀ sắp xếp trình tự hành động hợp lí nhất?', opts: ['Em ghi chép đầy đủ lời thầy giảng rồi mới mở nắp bút và lấy vở ra.', 'Trước những góp ý chân thành của cô giáo, bạn ấy luôn giữ thái độ cầu thị để sửa mình tiến bộ hơn.', 'Trong giờ kiểm tra, học sinh cần dòm ngó kĩ đề bài trước khi làm.', 'Tuy trời nắng đẹp nhưng cả lớp vẫn hào hứng ra sân tập thể dục.'], ans: 1, exp: '"Cầu thị" mang sắc thái tích cực (khiêm tốn lắng nghe góp ý để tiến bộ) và cấu trúc câu hoàn toàn hợp logic.' }
+        ],
+        onLabInit: initLab
+      });
+    })();
+  </script>
+</body>
+</html>

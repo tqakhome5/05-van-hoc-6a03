@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="ngu_van_6_theme" />
+  <title>Bài 3: Yêu thương và chia sẻ · Ngữ văn 6 · Lớp 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/b03-data.js"></script>
+  <script src="assets/data/adv/b03-adv.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="tap-1">
+  <header class="khtn-header">
+    <div class="khtn-header-inner mx-auto max-w-6xl px-4 sm:px-6">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">📖</span>
+        <span class="text-base font-extrabold tracking-tight">Ngữ văn 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép đường dẫn bài học">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 pb-20 pt-6 sm:px-6 sm:pt-8 space-y-6">
+    <section aria-labelledby="chHeading" class="khtn-surface p-5 sm:p-6 space-y-2.5" style="border-top: 3px solid var(--page-accent);">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-extrabold" style="color: var(--page-accent);">📖 Tập 1 · Bài 3 (SGK tr. 59–87 · Phiếu 09–12 NSHM)</span>
+        <span id="chStarStatus" class="text-sm font-extrabold khtn-nums" style="color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+      </div>
+      <h1 id="chHeading" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Bài 3: Yêu thương và chia sẻ</h1>
+      <p class="text-base khtn-muted">Khám phá 4 nét miêu tả nhân vật truyện ngắn, làm chủ Nguyên lý mở rộng câu bằng Cụm danh từ – Cụm động từ – Cụm tính từ và viết bài văn kể trải nghiệm giàu cảm xúc.</p>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5" aria-labelledby="labTitle">
+      <div class="khtn-surface p-5 sm:p-6 space-y-4">
+        <div>
+          <div class="text-sm font-extrabold" style="color: var(--page-accent);">🔬 Xưởng tương tác Tiếng Việt · Nguyên lý mở rộng thành phần chính</div>
+          <h2 id="labTitle" class="text-xl sm:text-2xl font-extrabold mt-1">Máy mở rộng Cụm từ 3 phần (Phụ trước + Trung tâm + Phụ sau)</h2>
+          <p class="text-base khtn-muted mt-1">Khải chọn loại cụm từ rồi bật/tắt <strong>Phụ trước</strong> và <strong>Phụ sau</strong> để thấy ngay khối 3 phần giãn nở và câu văn trở nên giàu hình ảnh thế nào!</p>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="b03PhraseSvg" viewBox="0 0 560 245" width="100%" role="img" aria-label="Sơ đồ 3 phần cụm từ tương tác"></svg>
+            <div id="b03SentenceBox" class="w-full khtn-lab-readout"></div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface-soft p-4 rounded-2xl space-y-3">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">1. Chọn loại Cụm từ cần lắp ráp</div>
+              <div id="b03TypeSeg" class="khtn-seg-group w-full" role="group" aria-label="Chọn loại cụm từ">
+                <button type="button" data-ptype="cdt" class="khtn-seg-btn is-active min-h-[44px]">Cụm danh từ</button>
+                <button type="button" data-ptype="cdong" class="khtn-seg-btn min-h-[44px]">Cụm động từ</button>
+                <button type="button" data-ptype="ctinh" class="khtn-seg-btn min-h-[44px]">Cụm tính từ</button>
+              </div>
+            </div>
+
+            <div class="khtn-surface-soft p-4 rounded-2xl space-y-3">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">2. Bật / Tắt hai cánh mở rộng</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="b03TogglePre" class="khtn-cta min-h-[44px]" aria-pressed="true">✅ Phụ trước: BẬT</button>
+                <button type="button" id="b03TogglePost" class="khtn-cta min-h-[44px]" aria-pressed="true">✅ Phụ sau: BẬT</button>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span class="text-sm font-semibold khtn-muted">Đổi mẫu câu thử nghiệm:</span>
+                <button type="button" id="b03NextSample" class="khtn-cta-subtle min-h-[44px]">🔀 Đổi ví dụ khác</button>
+              </div>
+            </div>
+
+            <div id="b03GainBox" class="khtn-lab-readout"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-6"><div id="chQuizMount" class="space-y-6"></div></section>
+  </main>
+
+  <footer class="border-t khtn-divider py-6">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-sm khtn-muted">
+      <span>Ngữ văn 6 (KNTT) · Lớp 6A03 · Học liệu tương tác chuẩn Atlas v3.3.2</span>
+      <div class="flex flex-wrap gap-4 font-semibold">
+        <a href="bai-02-go-cua-trai-tim.html" class="hover:underline">← Bài 2: Gõ cửa trái tim</a>
+        <a href="index.html" class="hover:underline">🏠 Bản đồ tổng</a>
+        <a href="bai-04-que-huong-yeu-dau.html" class="hover:underline" style="color: var(--page-accent);">Bài 4: Quê hương yêu dấu →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var LAB_DATA = {
+        cdt: {
+          label: 'Cụm danh từ (CDT)', role: 'Mở rộng CHỦ NGỮ', centerType: 'Danh từ trung tâm',
+          preRole: 'Số lượng / Toàn thể', postRole: 'Đặc điểm / Vị trí',
+          samples: [
+            { pre: 'Tất cả những', center: 'chiếc áo bông', post: 'ấm áp ấy', bare: 'Áo bông / sưởi ấm lòng bé Hiên.', rest: ' / sưởi ấm lòng bé Hiên.', pos: 'cn', gain: 'Bổ sung phạm vi toàn thể (tất cả những) và đặc điểm gợi cảm giác (ấm áp ấy) cho Chủ ngữ.' },
+            { pre: 'Một', center: 'em gái nhỏ', post: 'đầu trần, chân đi đất', bare: 'Em gái / đang dò dẫm trong đêm.', rest: ' / đang dò dẫm trong đêm.', pos: 'cn', gain: 'Khắc họa ngay hình ảnh đáng thương và hoàn cảnh rét buốt của nhân vật ở Chủ ngữ.' }
+          ]
+        },
+        cdong: {
+          label: 'Cụm động từ (CĐT)', role: 'Mở rộng VỊ NGỮ', centerType: 'Động từ trung tâm',
+          preRole: 'Thời gian / Phủ định / Tiếp diễn', postRole: 'Đối tượng / Địa điểm / Cách thức',
+          samples: [
+            { pre: 'đã vội vàng', center: 'chạy', post: 'về nhà lấy áo bông', bare: 'Chị Lan / chạy.', rest: 'Chị Lan / ', pos: 'vn', gain: 'Làm rõ thời điểm (đã), sắc thái khẩn trương (vội vàng) và mục đích hành động (về nhà lấy áo bông).' },
+            { pre: 'vẫn nhẹ nhàng', center: 'che chở', post: 'chú hải âu nhỏ trên bến cảng', bare: 'Mèo Gióc-ba / che chở.', rest: 'Mèo Gióc-ba / ', pos: 'vn', gain: 'Chỉ rõ sự bền bỉ (vẫn), thái độ âu yếm (nhẹ nhàng) và đối tượng được yêu thương.' }
+          ]
+        },
+        ctinh: {
+          label: 'Cụm tính từ (CTT)', role: 'Mở rộng VỊ NGỮ', centerType: 'Tính từ trung tâm',
+          preRole: 'Mức độ / Thời gian / Tiếp diễn', postRole: 'Phạm vi / So sánh / Mức độ',
+          samples: [
+            { pre: 'vẫn', center: 'rét', post: 'buốt hơn mọi hôm', bare: 'Trời đông / rét.', rest: 'Trời đông / ', pos: 'vn', gain: 'Nhấn mạnh cái lạnh kéo dài (vẫn) và mức độ cắt da cắt thịt (buốt hơn mọi hôm).' },
+            { pre: 'bỗng trở nên', center: 'ấm áp', post: 'vô cùng sau lần sẻ chia', bare: 'Lòng Sơn / ấm áp.', rest: 'Lòng Sơn / ', pos: 'vn', gain: 'Gợi rõ bước ngoặt cảm xúc (bỗng trở nên) và chiều sâu lan tỏa (vô cùng sau lần sẻ chia).' }
+          ]
+        }
+      };
+
+      var labState = { type: 'cdt', sampleIdx: 0, preOn: true, postOn: true };
+
+      function renderLab() {
+        var cfg = LAB_DATA[labState.type];
+        var s = cfg.samples[labState.sampleIdx % cfg.samples.length];
+        var svg = document.getElementById('b03PhraseSvg');
+        var sentBox = document.getElementById('b03SentenceBox');
+        var gainBox = document.getElementById('b03GainBox');
+        var btnPre = document.getElementById('b03TogglePre');
+        var btnPost = document.getElementById('b03TogglePost');
+        if (!svg) return;
+
+        btnPre.textContent = labState.preOn ? '✅ Phụ trước: BẬT' : '○ Phụ trước: TẮT';
+        btnPre.className = (labState.preOn ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px]';
+        btnPre.setAttribute('aria-pressed', labState.preOn ? 'true' : 'false');
+        btnPost.textContent = labState.postOn ? '✅ Phụ sau: BẬT' : '○ Phụ sau: TẮT';
+        btnPost.className = (labState.postOn ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px]';
+        btnPost.setAttribute('aria-pressed', labState.postOn ? 'true' : 'false');
+
+        var parts = [];
+        if (labState.preOn) parts.push(s.pre);
+        parts.push(s.center);
+        if (labState.postOn) parts.push(s.post);
+        var built = parts.join(' ');
+        if (s.pos === 'cn') built = built.charAt(0).toUpperCase() + built.slice(1);
+        var fullSentence = s.pos === 'cn' ? ('<strong>' + built + '</strong>' + s.rest) : (s.rest + '<strong>' + built + '</strong>.');
+        var slotCount = 1 + (labState.preOn ? 1 : 0) + (labState.postOn ? 1 : 0);
+        var preF = labState.preOn ? 'var(--van-ochre-soft)' : 'var(--surface-soft)';
+        var preS = labState.preOn ? 'var(--van-ochre)' : 'var(--border)';
+        var preI = labState.preOn ? 'var(--van-ochre)' : 'var(--muted)';
+        var postF = labState.postOn ? 'var(--van-jade-soft)' : 'var(--surface-soft)';
+        var postS = labState.postOn ? 'var(--van-jade)' : 'var(--border)';
+        var postI = labState.postOn ? 'var(--van-jade)' : 'var(--muted)';
+        var postTxt = labState.postOn ? (s.post.length > 20 ? s.post.slice(0, 19) + '…' : s.post) : '(đang tắt)';
+
+        svg.innerHTML =
+          '<rect x="6" y="6" width="548" height="233" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>' +
+          '<text x="280" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="var(--page-accent)">' + cfg.label + ' · ' + cfg.role + ' (' + slotCount + '/3 phần)</text>' +
+          '<rect x="20" y="50" width="154" height="106" rx="12" fill="' + preF + '" stroke="' + preS + '" stroke-width="' + (labState.preOn ? '2' : '1.2') + '"' + (labState.preOn ? '' : ' stroke-dasharray="5 4"') + '/>' +
+          '<text x="97" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="' + preI + '">PHỤ TRƯỚC</text>' +
+          '<text x="97" y="96" text-anchor="middle" font-size="11.5" fill="var(--muted)">' + cfg.preRole + '</text>' +
+          '<text x="97" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="' + (labState.preOn ? 'var(--ink)' : 'var(--muted)') + '">' + (labState.preOn ? s.pre : '(đang tắt)') + '</text>' +
+          '<line x1="174" y1="103" x2="196" y2="103" stroke="' + preS + '" stroke-width="2"/>' +
+          '<rect x="196" y="44" width="168" height="118" rx="12" fill="var(--van-indigo-soft)" stroke="var(--van-indigo)" stroke-width="2.4"/>' +
+          '<text x="280" y="70" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--van-indigo)">TỪ TRUNG TÂM</text>' +
+          '<text x="280" y="92" text-anchor="middle" font-size="11.5" fill="var(--muted)">' + cfg.centerType + '</text>' +
+          '<text x="280" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">' + s.center + '</text>' +
+          '<line x1="364" y1="103" x2="386" y2="103" stroke="' + postS + '" stroke-width="2"/>' +
+          '<rect x="386" y="50" width="154" height="106" rx="12" fill="' + postF + '" stroke="' + postS + '" stroke-width="' + (labState.postOn ? '2' : '1.2') + '"' + (labState.postOn ? '' : ' stroke-dasharray="5 4"') + '/>' +
+          '<text x="463" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="' + postI + '">PHỤ SAU</text>' +
+          '<text x="463" y="96" text-anchor="middle" font-size="11.5" fill="var(--muted)">' + cfg.postRole + '</text>' +
+          '<text x="463" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="' + (labState.postOn ? 'var(--ink)' : 'var(--muted)') + '">' + postTxt + '</text>' +
+          '<rect x="20" y="176" width="520" height="48" rx="10" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.2"/>' +
+          '<text x="280" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Cụm từ sau khi lắp ráp:</text>' +
+          '<text x="280" y="216" text-anchor="middle" font-size="14" font-weight="800" fill="var(--page-accent)">' + built + '</text>';
+
+        sentBox.innerHTML = '<div><strong>Câu gốc 1 từ:</strong> ' + s.bare + '</div><div class="mt-1"><strong>Câu sau mở rộng:</strong> ' + fullSentence + '</div>';
+        gainBox.innerHTML = '<strong>🎯 Chốt 1 câu sau khi thử:</strong> ' + (slotCount === 1 ? 'Đang ở mức 1 từ cốt lõi — hãy bật Phụ trước hoặc Phụ sau để xem câu giàu thông tin hơn ngay!' : s.gain);
+      }
+
+      window.ChapterEngine.init({
+        id: 'b03',
+        bridge: {
+          prev: { href: 'bai-02-go-cua-trai-tim.html', label: 'Bài 2 · Gõ cửa trái tim' },
+          next: { href: 'bai-04-que-huong-yeu-dau.html', label: 'Bài 4 · Quê hương yêu dấu' },
+          why: 'Từ cảm xúc gia đình ở Bài 2, Bài 3 mở rộng sang lòng nhân ái với cộng đồng qua truyện ngắn và luyện mở rộng câu bằng Cụm từ.'
+        },
+        code: 'Bài 3',
+        title: 'Yêu thương và chia sẻ',
+        principleTitle: 'Yêu thương tỏa sáng qua 4 nét nhân vật & câu văn giàu hồn nhờ Cụm từ 3 phần',
+        principle: 'Đọc truyện ngắn hãy soi đủ <strong>4 cửa sổ miêu tả nhân vật</strong> (ngoại hình, hành động, ngôn ngữ, nội tâm) giữa các chi tiết tương phản; viết Tiếng Việt hãy lấy <strong>Từ trung tâm làm lõi</strong> rồi mở rộng bằng Phụ trước – Phụ sau để câu văn sống động, có sức lay động.',
+        ttsSummary: 'Bài 3 Yêu thương và chia sẻ gồm 4 mục cốt lõi: 4 nét miêu tả nhân vật trong Cô bé bán diêm; 3 tầng yêu thương trong Gió lạnh đầu mùa, Con chào mào và Lắc-ki; mở rộng thành phần chính bằng cụm danh từ, cụm động từ, cụm tính từ; và kĩ năng viết, nói nghe kể trải nghiệm.',
+        lessons: window.VAN6_CHAPTER_LESSONS.b03,
+        formulaHeading: '🙈 Bảng Quy tắc Vàng Bài 3 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Trọng tâm Bài 3', 'Cấu tạo / Phương pháp chuẩn', 'Mẹo nhớ siêu tốc 6A03'],
+        formulaTable: [
+          ['4 nét miêu tả nhân vật', 'Ngoại hình · Hành động · Ngôn ngữ · Thế giới nội tâm', 'Nhìn ngoài (vẻ) → Hành vi → Lời nói → Lòng người'],
+          ['5 lần quẹt diêm', 'Lò sưởi → Ngỗng quay → Cây thông → Bà nội → Quẹt hết bao', 'Ấm → No → Vui → Thương → Về bên bà (không đảo)'],
+          ['Mô hình 3 cụm từ', 'Phụ trước + Từ trung tâm (DT / ĐT / TT) + Phụ sau', 'Khóa Từ trung tâm trước rồi mới tách hai cánh'],
+          ['Bài văn kể trải nghiệm', 'Ngôi thứ nhất + Mở (giới thiệu) → Thân (cao trào, nội tâm) → Kết (bài học)', 'Quay chậm cao trào + 1 lời thoại + 1 bài học thật']
+        ],
+        trapsHeading: '⚠️ 3 Bẫy hay mất điểm nhất ở Bài 3',
+        traps: [
+          { title: 'Bẫy 1: Nhầm ngôi kể vì trong truyện có lời xưng "cháu – bà", "em – chị"', wrong: 'Thấy cô bé bán diêm gọi "Bà ơi, cháu..." nên kết luận truyện kể ngôi thứ nhất.', right: 'Phải nhìn <strong>lời người kể chuyện</strong> (gọi nhân vật là "em", "Sơn", "chị Lan") → cả <em>Cô bé bán diêm</em> và <em>Gió lạnh đầu mùa</em> đều là <strong>ngôi thứ ba</strong>.' },
+          { title: 'Bẫy 2: Gộp Trạng ngữ đầu câu vào Chủ ngữ khi tìm Cụm danh từ', wrong: 'Xác định cả "Giữa đêm đông lạnh buốt, một em gái nhỏ" là một cụm danh từ làm Chủ ngữ.', right: '"Giữa đêm đông lạnh buốt" đứng trước dấu phẩy là <strong>Trạng ngữ</strong>; Chủ ngữ chỉ bắt đầu từ <em>một em gái nhỏ</em>.' },
+          { title: 'Bẫy 3: Xác định nhầm CĐT và CTT khi có cùng phụ trước "vẫn / đang / sẽ"', wrong: 'Cứ thấy "vẫn" hoặc "đang" đứng đầu là gọi ngay là Cụm động từ.', right: 'Luôn kiểm tra <strong>từ trung tâm</strong>: "vẫn rét quá" có "rét" là tính từ → <strong>Cụm tính từ</strong>; "vẫn chạy nhanh" có "chạy" là động từ → <strong>Cụm động từ</strong>.' }
+        ],
+        essaysHeading: '✍️ Tự luận chuẩn Barem Bài 3 (SGK & Nâng cao 9–10đ)',
+        essays: [
+          {
+            id: 'b03-es1', level: 'basic', badge: 'Chuẩn SGK · Đoạn văn 5–7 câu',
+            title: 'Viết đoạn văn (5–7 câu) trình bày cảm nhận về nhân vật Sơn trong truyện Gió lạnh đầu mùa, trong đó có sử dụng 1 cụm danh từ làm Chủ ngữ (gạch chân, chú thích).',
+            hint: 'Mở đoạn giới thiệu Sơn là cậu bé nhân hậu → 2 chi tiết tiêu biểu (chơi thân với bạn nghèo, đem áo cho Hiên) → chốt cảm nghĩ + kiểm tra CDT làm Chủ ngữ.',
+            steps: [
+              '<strong>Bước 1 (Câu mở đoạn có CDT làm CN):</strong> <em><u>Cậu bé Sơn giàu lòng trắc ẩn</u></em> trong truyện ngắn Gió lạnh đầu mùa của Thạch Lam để lại trong em nhiều thiện cảm sâu sắc.',
+              '<strong>Bước 2 (Triển khai 3–4 câu bằng 4 nét nhân vật):</strong> Dù sinh ra trong gia đình khá giả, Sơn vẫn chơi đùa thân mật với lũ trẻ nghèo ngoài chợ chứ không hề kiêu kì. Nhìn bé Hiên co ro trong manh áo rách giữa gió bấc, Sơn thương bạn nên cùng chị Lan đem chiếc áo bông cũ của em Duyên sang tặng, để rồi thấy lòng tự nhiên ấm áp vui vui. Ngay cả phút lo sợ đi tìm đòi áo cũng chỉ là nét ngây thơ đáng yêu của tuổi nhỏ.',
+              '<strong>Bước 3 (Câu kết + Chú thích ngữ pháp):</strong> Qua nhân vật Sơn, em càng thêm tin rằng sự sẻ chia chân thành luôn làm ấm cả người trao lẫn người nhận. — <em>Chú thích:</em> Cụm danh từ làm Chủ ngữ: "Cậu bé Sơn giàu lòng trắc ẩn" (TT: cậu bé Sơn).'
+            ]
+          },
+          {
+            id: 'b03-es2', level: 'adv', badge: 'Nâng cao 9–10đ · Liên hệ đời sống',
+            title: 'Viết đoạn văn (khoảng 150 chữ) nêu suy nghĩ của em về thông điệp "Cho đi yêu thương thì chính mình cũng trở nên giàu có" gợi ra từ Bài 3.',
+            hint: 'Giải thích ngắn → nối dẫn chứng từ Gió lạnh đầu mùa / Lắc-ki → liên hệ 1 hành động cụ thể của học sinh lớp 6.',
+            steps: [
+              '<strong>Bước 1 (Mở đoạn &amp; giải thích):</strong> Tình yêu thương có một phép màu kì diệu: càng chia sẻ lại càng giàu có, sưởi ấm cùng lúc cả người nhận lẫn người trao.',
+              '<strong>Bước 2 (Chứng minh nối 2 văn bản):</strong> Khi chị em Sơn tặng bé Hiên chiếc áo bông cũ, cái rét đầu đông dường như tan biến và lòng Sơn bỗng dâng lên niềm vui ấm áp. Còn chú mèo Gióc-ba trong Chuyện con mèo dạy hải âu bay, nhờ yêu thương và dạy hải âu Lắc-ki tập bay, đã học được bài học cao đẹp về việc trân trọng sự khác biệt.',
+              '<strong>Bước 3 (Liên hệ bản thân &amp; kết đoạn):</strong> Ở tuổi lớp 6, yêu thương bắt đầu từ việc nhường bạn cây bút, lắng nghe bạn buồn hay giữ lời hứa. Khi mở rộng trái tim sẻ chia, thế giới quanh ta chắc chắn sẽ trở nên dịu dàng và đáng sống hơn.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Transfer · 4 nét nhân vật', q: 'Trong một truyện ngắn mới, nhân vật Minh nắm chặt hai bàn tay, môi mím lại rồi quay sang nói: "Tớ sẽ trực nhật thay cậu hôm nay!" Đoạn văn chủ yếu dùng hai phương diện miêu tả nào?', opts: ['Ngoại hình và bối cảnh thiên nhiên', 'Hành động (cử chỉ) và ngôn ngữ đối thoại', 'Độc thoại nội tâm và ngôi kể thứ nhất', 'Chỉ riêng trang phục'], ans: 1, exp: '"Nắm chặt hai bàn tay, môi mím lại" là cử chỉ/hành động; lời nói trong ngoặc kép là ngôn ngữ đối thoại.' },
+          { tag: 'Transfer · So sánh tác phẩm', q: 'Điểm gặp gỡ sâu sắc nhất về chủ đề giữa "Gió lạnh đầu mùa" và "Lắc-ki thực sự may mắn" là gì?', opts: ['Cả hai đều có nhân vật chính là các loài vật biết nói', 'Cả hai đều ca ngợi tình yêu thương chân thành, vượt qua khoảng cách và mang lại sức ấm cho người yếu thế', 'Cả hai đều kết thúc bằng bi kịch chia lìa', 'Cả hai đều là thơ tự do hiện đại'], ans: 1, exp: 'Sơn vượt qua ranh giới giàu – nghèo để giúp bé Hiên; Gióc-ba vượt qua khác biệt giống loài để nuôi dạy Lắc-ki.' },
+          { tag: 'Transfer · Cụm danh từ', q: 'Mở rộng Chủ ngữ cho câu "Ánh đèn / bừng sáng." bằng một Cụm danh từ đủ cả 3 phần (Phụ trước + Trung tâm + Phụ sau). Phương án nào đạt chuẩn?', opts: ['Ánh đèn / bừng sáng rất nhanh trên sân khấu.', 'Tất cả những ánh đèn vàng rực trên phố / bừng sáng.', 'Đang chiếu sáng / bừng sáng.', 'Ánh đèn / rất sáng và ấm áp.'], ans: 1, exp: 'CN "Tất cả những ánh đèn vàng rực trên phố" đủ 3 phần: phụ trước (Tất cả những) + TT (ánh đèn) + phụ sau (vàng rực trên phố).' },
+          { tag: 'Transfer · CĐT & CTT', q: 'Cặp cụm từ nào sau đây lần lượt là Cụm động từ và Cụm tính từ?', opts: ['"những giọt sương mai" và "rất trong trẻo"', '"đang dịu dàng an ủi bạn" và "vẫn lạnh buốt cả bàn tay"', '"rất dịu dàng" và "vừa chạy ra sân"', '"ba chiếc lá vàng" và "cây bàng cổ thụ"'], ans: 1, exp: '"đang dịu dàng an ủi bạn" có động từ trung tâm "an ủi" (CĐT); "vẫn lạnh buốt cả bàn tay" có tính từ trung tâm "lạnh" (CTT).' },
+          { tag: 'Transfer · Viết kể trải nghiệm', q: 'Khi chỉnh sửa bài văn kể lại một trải nghiệm mắc lỗi của mình, chi tiết nào sau đây cần SỬA NGAY vì vi phạm yêu cầu thể loại?', opts: ['Kể theo trình tự thời gian từ lúc xảy ra hiểu lầm đến lúc xin lỗi', 'Chèn hai câu đối thoại ngắn giữa hai người bạn', 'Đoạn mở bài xưng "tôi" nhưng sang thân bài tự đổi sang gọi mình là "cậu bé ấy" ở ngôi thứ ba', 'Nêu rõ bài học trưởng thành ở phần kết bài'], ans: 2, exp: 'Bài văn kể lại trải nghiệm bắt buộc giữ nhất quán người kể chuyện ngôi thứ nhất từ đầu đến cuối.' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('#b03TypeSeg [data-ptype]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              labState.type = btn.getAttribute('data-ptype');
+              labState.sampleIdx = 0;
+              document.querySelectorAll('#b03TypeSeg [data-ptype]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+              renderLab();
+            });
+          });
+          document.getElementById('b03TogglePre').addEventListener('click', function () { labState.preOn = !labState.preOn; renderLab(); });
+          document.getElementById('b03TogglePost').addEventListener('click', function () { labState.postOn = !labState.postOn; renderLab(); });
+          document.getElementById('b03NextSample').addEventListener('click', function () { labState.sampleIdx++; renderLab(); });
+          renderLab();
+          if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b03', true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

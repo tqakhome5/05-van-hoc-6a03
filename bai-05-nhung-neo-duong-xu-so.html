@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="ngu_van_6_theme" />
+  <title>Bài 5 · Những nẻo đường xứ sở · Ngữ văn 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <style>
+    .b5-stop { cursor: pointer; transition: opacity 150ms var(--ease-out); }
+    .b5-stop:hover { opacity: 0.9; }
+    .b5-quote-mark { padding: 0.1rem 0.45rem; border-radius: 8px; font-weight: 800; border: 1.5px solid var(--page-accent); background-color: var(--page-accent-soft); color: var(--page-accent); }
+    .b5-pill { min-height: 44px; padding: 0.45rem 0.85rem; border-radius: 10px; border: 1.5px solid var(--border); background-color: var(--surface); color: var(--ink); font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+    .b5-pill:hover { border-color: var(--page-accent); }
+    .b5-pill.is-active { background-color: var(--page-accent); border-color: var(--page-accent); color: #FFFFFF; }
+    html.dark .b5-pill.is-active { color: #0E151E; }
+  </style>
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/b05-data.js"></script>
+  <script src="assets/data/adv/b05-adv.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="tieng-viet">
+  <header class="khtn-header">
+    <div class="khtn-header-inner mx-auto max-w-6xl px-4 sm:px-6">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">📖</span>
+        <span class="text-base font-extrabold tracking-tight">Ngữ văn 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép đường dẫn bài học"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 sm:px-6 pt-5 pb-16 space-y-6">
+    <section class="khtn-surface p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4" style="border-top: 3px solid var(--page-accent);">
+      <div class="space-y-1.5 min-w-0">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">📘 Tập 1 · Bài 5 · SGK tr. 108–130 · Nguyên lý Du kí &amp; Dấu ngoặc kép</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Bài 5. Những nẻo đường xứ sở</h1>
+        <p class="text-base khtn-muted">Khám phá Cô Tô, Hang Én, Cửu Long Giang, Tháp Khương Mỹ, làm chủ So sánh – Dấu ngoặc kép và viết Tả cảnh sinh hoạt 9–10đ.</p>
+      </div>
+      <div class="shrink-0">
+        <span id="chStarStatus" class="inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-extrabold khtn-nums" style="background-color: var(--page-accent-soft); color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+      </div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-5"><div id="chTheoryMount" class="space-y-5"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-6">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 Xưởng Tương Tác Bài 5 · Adaptive Dual-Axis</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Bản đồ Hành trình Du kí Việt Nam &amp; Bộ lọc 4 Công dụng Dấu ngoặc kép</h2>
+        <p class="text-base khtn-muted">Chạm trực tiếp vào 3 điểm dừng trên bản đồ SVG để soi điểm nhìn, giác quan và hình ảnh so sánh; sau đó bật 4 bộ lọc dấu ngoặc kép ngay bên dưới.</p>
+      </div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-surface p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold" style="color: var(--page-accent);">🗺️ Bản đồ 3 Chặng Xứ Sở (Chạm trực tiếp trên SVG)</span>
+            <span id="b5MapBadge" class="text-sm font-bold khtn-muted">Đang xem: Cô Tô</span>
+          </div>
+          <div class="khtn-svg-canvas p-2">
+            <svg id="b5JourneySvg" viewBox="0 0 420 330" width="100%" role="img" aria-label="Bản đồ tương tác 3 chặng du kí Cô Tô, Hang Én, Cửu Long Giang">
+              <rect x="6" y="6" width="408" height="318" rx="16" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <path d="M168 34 C198 30 236 48 250 74 C242 94 212 104 202 128 C218 158 248 186 258 218 C256 248 230 278 192 296 C168 292 154 276 164 256 C188 238 212 214 202 184 C190 154 162 128 152 96 C146 70 152 46 168 34 Z" fill="var(--surface-soft)" stroke="var(--border-strong)" stroke-width="2"/>
+              <path d="M262 66 C238 112 222 140 218 164 C214 202 224 238 192 272" fill="none" stroke="var(--page-accent)" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text x="318" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">BIỂN ĐÔNG</text>
+              <g id="stop-coto" class="b5-stop" data-stop="coto" tabindex="0" role="button" aria-label="Chọn điểm dừng Cô Tô">
+                <circle id="ring-coto" cx="262" cy="66" r="18" fill="var(--van-indigo-soft)" stroke="var(--van-indigo)" stroke-width="2.5"/>
+                <circle cx="262" cy="66" r="8" fill="var(--van-indigo)"/>
+                <rect x="286" y="48" width="114" height="36" rx="9" fill="var(--van-indigo-soft)" stroke="var(--van-indigo)" stroke-width="1.4"/>
+                <text x="343" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="var(--van-indigo)">1. Cô Tô</text>
+                <text x="343" y="78" text-anchor="middle" font-size="10.5" fill="var(--ink)">Quảng Ninh</text>
+              </g>
+              <g id="stop-hangen" class="b5-stop" data-stop="hangen" tabindex="0" role="button" aria-label="Chọn điểm dừng Hang Én">
+                <circle id="ring-hangen" cx="216" cy="164" r="15" fill="var(--surface)" stroke="var(--van-jade)" stroke-width="2"/>
+                <circle cx="216" cy="164" r="7" fill="var(--van-jade)"/>
+                <rect x="242" y="146" width="128" height="36" rx="9" fill="var(--van-jade-soft)" stroke="var(--van-jade)" stroke-width="1.4"/>
+                <text x="306" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="var(--van-jade)">2. Hang Én</text>
+                <text x="306" y="176" text-anchor="middle" font-size="10.5" fill="var(--ink)">Phong Nha – Quảng Trị</text>
+              </g>
+              <g id="stop-cuulong" class="b5-stop" data-stop="cuulong" tabindex="0" role="button" aria-label="Chọn điểm dừng Cửu Long Giang">
+                <circle id="ring-cuulong" cx="192" cy="272" r="15" fill="var(--surface)" stroke="var(--van-ochre)" stroke-width="2"/>
+                <circle cx="192" cy="272" r="7" fill="var(--van-ochre)"/>
+                <rect x="220" y="254" width="142" height="36" rx="9" fill="var(--van-ochre-soft)" stroke="var(--van-ochre)" stroke-width="1.4"/>
+                <text x="291" y="270" text-anchor="middle" font-size="12" font-weight="800" fill="var(--van-ochre)">3. Cửu Long Giang</text>
+                <text x="291" y="284" text-anchor="middle" font-size="10.5" fill="var(--ink)">Chín nhánh Nam Bộ</text>
+              </g>
+              <text x="20" y="32" font-size="12" font-weight="800" fill="var(--page-accent)">TRỤC HÀNH TRÌNH BẮC → NAM</text>
+              <text x="20" y="50" font-size="11" fill="var(--muted)">Mỗi điểm dừng = 1 góc nhìn</text>
+              <text x="20" y="66" font-size="11" fill="var(--muted)">&amp; 1 hệ hình ảnh đặc trưng</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="khtn-surface p-5 space-y-4">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn điểm dừng du kí">
+            <button type="button" class="b5-pill is-active" data-stop-btn="coto">🌊 Cô Tô</button>
+            <button type="button" class="b5-pill" data-stop-btn="hangen">🦇 Hang Én</button>
+            <button type="button" class="b5-pill" data-stop-btn="cuulong">🌾 Cửu Long Giang</button>
+          </div>
+          <div id="b5StopReadout" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="khtn-surface p-5 sm:p-6 space-y-4" style="border-top: 2.5px solid var(--page-accent);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🔎 Bộ Lọc Tương Tác · 4 Công Dụng Dấu Ngoặc Kép (" ")</div>
+            <h3 class="text-lg sm:text-xl font-extrabold">Bấm từng công dụng để soi câu mẫu có tô sáng dấu ngoặc kép</h3>
+          </div>
+          <span class="text-sm font-bold khtn-muted">Trọng tâm lớp 6: Nghĩa đặc biệt ★</span>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn 1 trong 4 công dụng dấu ngoặc kép">
+          <button type="button" class="b5-pill is-active" data-qfn="special">1. Nghĩa đặc biệt ★</button>
+          <button type="button" class="b5-pill" data-qfn="direct">2. Dẫn trực tiếp</button>
+          <button type="button" class="b5-pill" data-qfn="title">3. Tên tác phẩm / báo</button>
+          <button type="button" class="b5-pill" data-qfn="irony">4. Hàm ý mỉa mai</button>
+        </div>
+        <div id="b5QuoteReadout" class="khtn-surface-soft p-4 sm:p-5 rounded-2xl space-y-2.5"></div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-5"><div id="chEssayMount" class="space-y-5"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+
+    <footer class="pt-4 border-t khtn-divider flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="khtn-cta-subtle min-h-[44px]">🏠 Về Bản đồ tổng Ngữ văn 6</a>
+      <a href="bai-06-chuyen-ke-ve-nhung-nguoi-anh-hung.html" class="khtn-cta min-h-[44px]">Sang Bài 6 · Chuyện kể về những người anh hùng →</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var STOPS = {
+        coto: {
+          title: 'Cô Tô (Nguyễn Tuân · Du kí · Quảng Ninh)',
+          point: 'Bãi cát trong bão → Nóc đồn Cô Tô (nhìn 180 độ) → Đá đầu sư (canh tư) → Giếng nước ngọt đảo Thanh Luân.',
+          senses: 'Xúc giác (cát bắn buốt như đạn kim) · Thính giác (gió rít cấp 11) · Thị giác (trời trong, nước lam biếc, cát vàng giòn, mặt trời hồng hào).',
+          compare: 'Mặt trời lên tròn trĩnh như lòng đỏ quả trứng thiên nhiên đặt trên mâm bạc; biển cả như mẹ hiền mớm cá cho lũ con lành.',
+          soul: 'Thiên nhiên hùng vĩ gắn chặt với vẻ đẹp lao động bình dị của người chài đảo Thanh Luân.'
+        },
+        hangen: {
+          title: 'Hang Én (Hà My · Du kí · Phong Nha – Kẻ Bàng, Quảng Trị)',
+          point: 'Đi bộ vượt dốc Ba Giàn (2 km) → Thung lũng & suối Rào Thương → 3 cửa hang Én (trần cao 120 m, dài hơn 1,6 km) → Sáng 5 giờ đón nắng.',
+          senses: 'Thị giác (bướm như đám hoa lá, nắng hoà hơi nước thành khói mơ) · Thính giác (suối róc rách, én líu ríu) · Xúc giác (nước mát lạnh, không khí tinh khiết).',
+          compare: 'Trần hang đẹp như mái vòm thánh đường; cửa hang thứ hai như cái giếng trời khổng lồ; đàn cá bơi như chiếc lá trúc khô.',
+          soul: 'Đánh thức lòng biết ơn Mẹ Thiên Nhiên và ý thức giữ gìn vẻ hoang sơ, bình yên cho muôn loài.'
+        },
+        cuulong: {
+          title: 'Cửu Long Giang ta ơi (Nguyên Hồng · Thơ tự do · Nam Bộ)',
+          point: 'Từ tấm bản đồ lớp học tuổi lên mười → Thượng nguồn Mê Kông thác đổ → Chín nhánh phù sa trù phú Nam Bộ.',
+          senses: 'Thị giác (bản đồ rực rỡ, buồm trắng chân trời, chín nhánh sông vàng) · Khứu giác (lan hoang, dứa mật, sầu riêng thơm dậy) · Thính giác (sông hát, thác cười).',
+          compare: 'Bản đồ rực rỡ như đồng hoa bỗng gặp một đêm mơ; thước bảng thầy giáo như gậy thần tiên đưa học trò đi khắp sông núi.',
+          soul: 'Niềm tự hào sâu sắc về dòng sông mẹ hào phóng và công lao khai phá, giữ nước của cha ông.'
+        }
+      };
+      var QFUNCS = {
+        special: { badge: 'Công dụng 1 (Trọng tâm Bài 5) · Nghĩa đặc biệt', sentence: 'Giữa vùng biển nắng gió, rừng ngập mặn Cần Giờ được ví như <span class="b5-quote-mark">"lá phổi xanh"</span> che chở cho cả thành phố.', rule: 'Dùng khi mượn từ ở lĩnh vực khác để tạo cách hiểu mới mẻ, giàu liên tưởng (ở đây không phải lá phổi thật mà chỉ vai trò lọc khí, bảo vệ môi trường).', tip: 'Mẹo: Không có lời nói trực tiếp phía trước, cũng không mang giọng chê trách mỉa mai.' },
+        direct: { badge: 'Công dụng 2 · Đánh dấu lời dẫn trực tiếp', sentence: 'Trước khi xuống thuyền ra đảo, chú lái tàu dặn cả đoàn: <span class="b5-quote-mark">"Mọi người cài chặt áo phao và ngồi đều hai bên mạn nhé!"</span>', rule: 'Ghi lại nguyên văn lời nói, lời thoại của nhân vật hoặc đoạn trích từ tài liệu khác (thường đứng sau dấu hai chấm).', tip: 'Mẹo: Phía trước có động từ dẫn lời (nói, dặn, hỏi, khẳng định...) đi cùng dấu hai chấm.' },
+        title: { badge: 'Công dụng 3 · Đánh dấu tên tác phẩm, tờ báo, lễ hội', sentence: 'Nhờ đọc bài du kí <span class="b5-quote-mark">"Hang Én"</span> và phóng sự trên báo <span class="b5-quote-mark">"Thiếu niên Tiền phong"</span>, em thêm yêu hang động Việt Nam.', rule: 'Đóng khung tên sách, bài văn, bài thơ, tờ báo, tập san hoặc tên một lễ hội văn hoá khi nhắc tới trong câu.', tip: 'Mẹo: Thường đi ngay sau các danh từ chỉ loại như tác phẩm, bài kí, cuốn sách, tờ báo, lễ hội...' },
+        irony: { badge: 'Công dụng 4 · Biểu thị hàm ý mỉa mai, châm biếm', sentence: 'Trận đá bóng lớp 6A03 hôm nay, cậu ấy <span class="b5-quote-mark">"khéo léo"</span> sút thẳng trái bóng lên... cành phượng trên cao.', rule: 'Đặt quanh từ khen để biểu thị nghĩa ngược lại (hài hước, châm biếm hoặc phê phán nhẹ nhàng).', tip: 'Mẹo: Đọc cả câu thấy nghĩa thật trái ngược hoàn toàn với từ nằm trong dấu ngoặc kép.' }
+      };
+
+      function initLab() {
+        var stopBox = document.getElementById('b5StopReadout'), mapBadge = document.getElementById('b5MapBadge'), quoteBox = document.getElementById('b5QuoteReadout');
+        function renderStop(key) {
+          var d = STOPS[key] || STOPS.coto;
+          if (mapBadge) mapBadge.textContent = 'Đang xem: ' + d.title.split(' (')[0];
+          ['coto', 'hangen', 'cuulong'].forEach(function (k) {
+            var ring = document.getElementById('ring-' + k);
+            if (ring) { ring.setAttribute('r', k === key ? '19' : '14'); ring.setAttribute('stroke-width', k === key ? '3' : '1.8'); }
+          });
+          document.querySelectorAll('[data-stop-btn]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-stop-btn') === key); });
+          if (stopBox) stopBox.innerHTML = '<h3 class="text-lg font-extrabold" style="color: var(--page-accent);">' + d.title + '</h3><div class="khtn-lab-readout"><strong>📍 Trục điểm nhìn:</strong> ' + d.point + '</div><div class="khtn-lab-readout"><strong>👁️ Cảm nhận đa giác quan:</strong> ' + d.senses + '</div><div class="khtn-lab-readout"><strong>✨ So sánh tạo hình đắt giá:</strong> ' + d.compare + '</div><div class="khtn-surface-soft p-3 text-base"><strong>❤️ Mạch cảm xúc chủ đạo:</strong> ' + d.soul + '</div>';
+        }
+        function renderQuote(key) {
+          var d = QFUNCS[key] || QFUNCS.special;
+          document.querySelectorAll('[data-qfn]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-qfn') === key); });
+          if (quoteBox) quoteBox.innerHTML = '<div class="text-sm font-extrabold" style="color: var(--page-accent);">' + d.badge + '</div><div class="text-lg font-bold leading-relaxed">' + d.sentence + '</div><div class="text-base"><strong>📌 Quy tắc:</strong> ' + d.rule + '</div><div class="text-base khtn-muted"><strong>💡 ' + d.tip + '</strong></div>';
+        }
+        document.querySelectorAll('[data-stop], [data-stop-btn]').forEach(function (el) {
+          el.addEventListener('click', function () { renderStop(el.getAttribute('data-stop') || el.getAttribute('data-stop-btn')); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b05', true); });
+        });
+        document.querySelectorAll('[data-qfn]').forEach(function (el) {
+          el.addEventListener('click', function () { renderQuote(el.getAttribute('data-qfn')); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b05', true); });
+        });
+        renderStop('coto');
+        renderQuote('special');
+        if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b05', true);
+      }
+
+      window.ChapterEngine.init({
+        id: 'b05',
+        bridge: {
+          prev: { href: 'bai-04-que-huong-yeu-dau.html', label: 'Bài 4 · Quê hương yêu dấu' },
+          next: { href: 'bai-06-chuyen-ke-ve-nhung-nguoi-anh-hung.html', label: 'Bài 6 · Chuyện kể về những người anh hùng' },
+          why: 'Sau tiếng hát lục bát về quê hương ở Bài 4, Bài 5 đưa em lên đường cùng thể loại Du kí đi dọc non sông, chuẩn bị bước sang miền Truyền thuyết anh hùng ở Tập 2.'
+        },
+        code: 'Bài 5',
+        title: 'Những nẻo đường xứ sở',
+        principleTitle: 'Du kí = Sự thực mắt thấy tai nghe + Cái "tôi" cảm xúc tài hoa',
+        principle: 'Mọi trang kí hay đều đứng vững trên hai chân: <strong>ghi chép trung thực</strong> (địa danh, thời gian, hành trình, con người thật) và <strong>cảm xúc, liên tưởng tinh tế</strong> (so sánh tạo hình, dấu ngoặc kép bật nghĩa đặc biệt) để khơi dậy tình yêu quê hương xứ sở.',
+        ttsSummary: 'Bài 5 Những nẻo đường xứ sở. Nguyên lý gốc: Kí và du kí ghi lại sự thực mắt thấy tai nghe qua ngôi thứ nhất và cái tôi giàu cảm xúc. Bốn trọng tâm cần nhớ: Cô Tô với ba bức tranh bão biển, bình minh và giếng nước ngọt; Hang Én, Cửu Long Giang ta ơi và Tháp Khương Mỹ; biện pháp so sánh tạo hình cùng bốn công dụng của dấu ngoặc kép; và cách viết bài văn tả cảnh sinh hoạt lấy con người đang hoạt động làm trung tâm.',
+        lessons: window.VAN6_CHAPTER_LESSONS.b05,
+        formulaHeading: '🙈 Bảng Chốt Nhanh Bài 5 — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Trọng tâm Bài 5', 'Bản chất & Dấu hiệu chuẩn', 'Mẹo áp dụng nhanh'],
+        formulaTable: [
+          ['Kí &amp; Du kí', 'Ghi chép sự thực chuyến đi, ngôi thứ nhất (tôi/chúng tôi), kể theo trình tự thời gian hoặc hành trình.', 'Soi đủ 2 trục: Thông tin xác thực + Cái tôi cảm xúc.'],
+          ['So sánh tạo hình &amp; Ẩn dụ', 'So sánh có cả vế A, vế B và từ so sánh; Ẩn dụ giấu vế A và từ so sánh.', 'Trả lời tác dụng đủ 3 khóa: Gọi tên → Gợi hình/giác quan → Tình cảm.'],
+          ['4 công dụng Dấu ngoặc kép', '① Nghĩa đặc biệt (trọng tâm lớp 6) · ② Dẫn trực tiếp · ③ Tên tác phẩm/báo · ④ Hàm ý mỉa mai.', 'Loại trừ 3 giây: có lời nói? tên sách? khen ngược? → còn lại là nghĩa đặc biệt.'],
+          ['Tả cảnh sinh hoạt', 'Mở (giới thiệu) → Thân (bao quát + cận cảnh con người hoạt động) → Kết (cảm xúc, ý nghĩa).', 'Đặt con người ở trung tâm; dùng 4 giác quan &amp; 1–2 hình ảnh so sánh.']
+        ],
+        trapsHeading: '⚠️ 3 Bẫy hay mất điểm ở Bài 5',
+        traps: [
+          { title: '1. Nhầm thể loại giữa 4 văn bản Bài 5', wrong: 'Gọi cả Cửu Long Giang ta ơi là du kí vì học chung trong Bài 5.', right: 'Cô Tô, Hang Én, Tháp Khương Mỹ là <strong>du kí</strong>; Cửu Long Giang ta ơi là <strong>thơ tự do</strong> kết nối chủ đề.' },
+          { title: '2. Đánh đồng mọi dấu ngoặc kép là trích lời thoại', wrong: 'Thấy dấu ngoặc kép quanh "ngược dòng" hay "sảnh chờ" liền ghi trích dẫn lời nói.', right: 'Phải đọc ngữ cảnh: không có người nói phía trước mà gợi liên tưởng mới thì là <strong>nghĩa đặc biệt</strong>.' },
+          { title: '3. Tả cảnh sinh hoạt lại quên mất con người', wrong: 'Tả dài dòng mây trời, cây cối mà bỏ qua động tác, âm thanh của người tham gia.', right: 'Cảnh sinh hoạt phải để <strong>hoạt động tương tác của con người</strong> làm điểm sáng chính.' }
+        ],
+        essaysHeading: '✍️ Tự luận chuẩn Barem Bài 5 (SGK &amp; Nâng cao 9–10đ)',
+        essays: [
+          {
+            id: 'b05-es1', level: 'basic', badge: 'Chuẩn SGK · Đoạn cảm thụ 5–7 câu',
+            title: 'Viết đoạn văn (5–7 câu) phân tích vẻ đẹp hình ảnh mặt trời bình minh trên đảo Cô Tô được ví như lòng đỏ quả trứng thiên nhiên.',
+            hint: 'Mở đoạn giới thiệu hình ảnh so sánh của Nguyễn Tuân → giải thích màu sắc, dáng vẻ tròn đầy, rực rỡ → liên hệ hình ảnh mâm lễ phẩm chúc phúc người chài → chốt tình yêu biển đảo.',
+            steps: [
+              '<strong>Bước 1 (Câu mở đoạn):</strong> Trong bài kí Cô Tô, Nguyễn Tuân đã khắc hoạ khoảnh khắc bình minh trên biển bằng hình ảnh so sánh tài hoa: mặt trời tròn trĩnh phúc hậu như lòng đỏ một quả trứng thiên nhiên đầy đặn.',
+              '<strong>Bước 2 (Phân tích tạo hình):</strong> Cách ví von độc đáo ấy gợi lên vẻ tinh khôi, tươi mới, tràn đầy sức sống của vầng thái dương sau cơn bão dữ, nổi bật rực rỡ trên nền mâm bạc ngọc trai mênh mông.',
+              '<strong>Bước 3 (Liên tưởng văn hoá &amp; kết đoạn):</strong> Nhà văn còn nâng cảnh bình minh thành mâm lễ phẩm mừng sự trường thọ cho người chài Biển Đông, qua đó bộc lộ niềm say mê thiên nhiên và tình yêu biển đảo sâu nặng.'
+            ]
+          },
+          {
+            id: 'b05-es2', level: 'adv', badge: 'Nâng cao 9–10đ · Đọc hiểu & Tả sinh hoạt',
+            title: 'Lập dàn ý chi tiết và viết đoạn cao trào tả cảnh phiên chợ sáng ở quê em (kết hợp đa giác quan, so sánh và 1 dấu ngoặc kép nghĩa đặc biệt).',
+            hint: 'Chia nhịp từ sáng tinh mơ đến lúc đông vui nhất; đưa màu sắc rau quả, tiếng mặc cả rộn ràng và một cách gọi giàu hình ảnh đặt trong dấu ngoặc kép.',
+            steps: [
+              '<strong>Bước 1 (Dàn ý nhanh):</strong> Mở bài: giới thiệu chợ sáng quê lúc 6 giờ. Thân bài: bao quát không khí sương sớm → cận cảnh gian hàng rau cá và tiếng nói cười rộn rã. Kết bài: nét đẹp ấm áp tình làng nghĩa xóm.',
+              '<strong>Bước 2 (Đoạn cao trào mẫu):</strong> "Sáu giờ sáng, khu chợ quê bừng tỉnh rộn rã như một bản nhạc đồng quê nhiều thanh sắc. Giữa những thúng rau cải còn đọng sương đêm, mấy bà mấy cô thoăn thoắt cân hàng, mời gọi bằng giọng nói ngọt lịm. Góc hàng cá lúc nào cũng là “sân khấu” náo nhiệt nhất với tiếng nước vỗ bì bõm và những nụ cười rạng rỡ sau chuyến lưới đầy."',
+              '<strong>Bước 3 (Chú thích ăn điểm 10):</strong> Có so sánh ("rộn rã như một bản nhạc đồng quê"), đa giác quan (thị giác, thính giác) và dấu ngoặc kép nghĩa đặc biệt (“sân khấu” chỉ góc chợ đông vui, sôi động nhất).'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Nhận diện Du kí', q: 'Một bạn học sinh lớp 6A03 viết bài kể lại chuyến đi thực tế ở Tràng An: xưng tôi, ghi rõ thời gian xuống đò, số hang đi qua và cảm xúc tự hào trước núi non. Bài viết ấy gần nhất với thể loại nào?', opts: ['Truyện đồng thoại', 'Du kí', 'Truyền thuyết', 'Thơ lục bát'], ans: 1, exp: 'Ghi chép sự thực về một chuyến đi có địa danh, số liệu thật kết hợp ngôi thứ nhất và cảm xúc là đặc trưng của du kí.' },
+          { tag: 'Điểm nhìn Cô Tô', q: 'Vì sao chi tiết giếng nước ngọt đảo Thanh Luân được coi là điểm sáng ấm áp không thể thiếu của bài kí Cô Tô?', opts: ['Vì lòng giếng có rất nhiều loài cá quý', 'Vì nó làm nổi bật nhịp sống lao động sôi nổi và tình gắn bó ấm áp của con người trên đảo', 'Vì tác giả chỉ thích tả giếng hơn tả biển', 'Vì đây là nơi xảy ra trận bão cấp 11'], ans: 1, exp: 'Nhịp sinh hoạt quanh giếng nước ngọt thổi hơi ấm con người vào khung cảnh thiên nhiên hùng vĩ sau bão.' },
+          { tag: 'Dấu ngoặc kép', q: 'Trong câu "Mỗi trang du kí là một “tấm vé thông hành” đưa người đọc đi khắp mọi miền đất nước", dấu ngoặc kép có công dụng gì?', opts: ['Đánh dấu lời nói trực tiếp của tác giả', 'Đánh dấu tên một tập sách du kí', 'Đánh dấu cụm từ được hiểu theo nghĩa đặc biệt', 'Biểu thị thái độ mỉa mai'], ans: 2, exp: '“Tấm vé thông hành” không phải giấy tờ thật mà mang nghĩa đặc biệt: phương tiện mở rộng tầm nhìn qua văn học.' },
+          { tag: 'So sánh vs Ẩn dụ', q: 'Trong hai câu sau: (1) "Sóng bạc đầu xô bờ ầm ầm như đoàn kị binh." (2) "Chiếc thảm xanh khổng lồ trải dài tới tận chân núi." Câu nào dùng So sánh, câu nào dùng Ẩn dụ?', opts: ['Cả hai đều là So sánh', 'Câu (1) là So sánh; Câu (2) là Ẩn dụ', 'Câu (1) là Ẩn dụ; Câu (2) là So sánh', 'Cả hai đều là Hoán dụ'], ans: 1, exp: 'Câu (1) có đủ hai vế và từ "như" → So sánh; câu (2) gọi thẳng cánh đồng/rừng cây là "chiếc thảm xanh" → Ẩn dụ.' },
+          { tag: 'Tả cảnh sinh hoạt', q: 'Khi viết bài tả cảnh giờ ra chơi ở sân trường, cách viết nào thể hiện rõ nhất đặc trưng của bài văn tả cảnh sinh hoạt?', opts: ['Dành cả 3 đoạn thân bài đo kích thước cột cờ và kể tên các loài cây', 'Tả bao quát sân trường rồi phóng to hoạt động sôi nổi, cử chỉ, tiếng cười của từng nhóm học sinh cùng cảm xúc của em', 'Viết một bài nghị luận khuyên bạn không nên xả rác', 'Tóm tắt lại cốt truyện một bài đọc đã học'], ans: 1, exp: 'Bài văn tả cảnh sinh hoạt luôn lấy con người đang hoạt động làm trung tâm, kết hợp trình tự hợp lí và cảm xúc chân thực.' }
+        ],
+        onLabInit: initLab
+      });
+    })();
+  </script>
+</body>
+</html>

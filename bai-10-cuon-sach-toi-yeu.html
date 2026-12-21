@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="ngu_van_6_theme" />
+  <title>Bài 10 · Cuốn sách tôi yêu · Ngữ văn 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <style>
+    .b10-pill { min-height: 44px; padding: 0.45rem 0.85rem; border-radius: 10px; border: 1.5px solid var(--border); background-color: var(--surface); color: var(--ink); font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+    .b10-pill:hover { border-color: var(--page-accent); }
+    .b10-pill.is-active { background-color: var(--page-accent); border-color: var(--page-accent); color: #FFFFFF; }
+    html.dark .b10-pill.is-active { color: #0E151E; }
+    .b10-check-item { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid var(--border); background-color: var(--surface-soft); }
+  </style>
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/b10-data.js"></script>
+  <script src="assets/data/adv/b10-adv.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="van6">
+  <header class="khtn-header">
+    <div class="khtn-header-inner mx-auto max-w-6xl px-4 sm:px-6">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">📖</span>
+        <span class="text-base font-extrabold tracking-tight">Ngữ văn 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép đường dẫn bài học"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 sm:px-6 pt-5 pb-16 space-y-6">
+    <section class="khtn-surface p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4" style="border-top: 3px solid var(--page-accent);">
+      <div class="space-y-1.5 min-w-0">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">📗 Tập 2 · Bài 10 · SGK tr. 98–108 · Nguyên lý Đọc sách Chủ động &amp; Tổng ôn Cuối năm</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Bài 10. Cuốn sách tôi yêu</h1>
+        <p class="text-base khtn-muted">Chinh phục Nghị luận văn học, sáng tạo pô-xtơ sách, viết nghị luận từ trang sách và tổng hợp trọn vẹn 5 thể loại cùng kho yếu tố Hán Việt Ngữ văn 6.</p>
+      </div>
+      <div class="shrink-0">
+        <span id="chStarStatus" class="inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-extrabold khtn-nums" style="background-color: var(--page-accent-soft); color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+      </div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-5"><div id="chTheoryMount" class="space-y-5"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-6">
+      <div class="khtn-masthead space-y-2">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 Xưởng Tương Tác Bài 10 · Adaptive Dual-Axis</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Xưởng Thiết kế Pô-xtơ Sách &amp; La bàn Tổng ôn 5 Thể loại Ngữ văn 6</h2>
+        <p class="text-base khtn-muted">Chọn 1 trong 5 thể loại Ngữ văn 6 bên phải để xem bố cục Pô-xtơ Sách SVG biến đổi trực tiếp, đồng thời nắm gọn đặc trưng thể loại và danh sách kiểm tra bài thuyết trình 1 phút.</p>
+      </div>
+
+      <div class="khtn-lab-split">
+        <div class="khtn-surface p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold" style="color: var(--page-accent);">🎨 Bản mẫu Pô-xtơ Sách Trực Tiếp (SVG)</span>
+            <span id="b10PosterTag" class="text-sm font-bold khtn-muted">Thể loại: Truyện</span>
+          </div>
+          <div class="khtn-svg-canvas p-2">
+            <svg id="b10PosterSvg" viewBox="0 0 360 320" width="100%" role="img" aria-label="Bản thiết kế pô-xtơ sách tương tác theo 5 thể loại Ngữ văn 6">
+              <rect x="10" y="8" width="340" height="304" rx="18" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2"/>
+              <rect id="pHeaderBand" x="22" y="20" width="316" height="62" rx="12" fill="var(--van-indigo-soft)" stroke="var(--van-indigo)" stroke-width="1.6"/>
+              <text id="pBadgeText" x="180" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--van-indigo)">THỂ LOẠI 1 · TRUYỆN (ĐỒNG THOẠI / CỔ TÍCH)</text>
+              <text id="pTitleText" x="180" y="66" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">Dế Mèn phiêu lưu kí</text>
+              <rect x="22" y="94" width="128" height="134" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.5"/>
+              <rect id="pCoverArt" x="34" y="106" width="104" height="74" rx="10" fill="var(--van-indigo-soft)" stroke="var(--van-indigo)" stroke-width="1.5"/>
+              <circle id="pEmblemRing" cx="86" cy="143" r="22" fill="var(--surface)" stroke="var(--van-indigo)" stroke-width="2.2"/>
+              <text id="pEmblemIcon" x="86" y="149" text-anchor="middle" font-size="18" font-weight="800" fill="var(--van-indigo)">★</text>
+              <text id="pAuthorText" x="86" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ink)">Tác giả: Tô Hoài</text>
+              <text id="pPubText" x="86" y="216" text-anchor="middle" font-size="9.5" fill="var(--muted)">NXB Kim Đồng · Tái bản</text>
+              <rect x="160" y="94" width="178" height="134" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.5"/>
+              <text id="pSummaryHead" x="172" y="114" font-size="11" font-weight="800" fill="var(--van-indigo)">📌 TÓM TẮT LÕI &amp; ĐIỂM SÁNG</text>
+              <text id="pLine1" x="172" y="136" font-size="10.5" fill="var(--ink)">• Nhân vật: Dế Mèn trưởng thành</text>
+              <text id="pLine2" x="172" y="156" font-size="10.5" fill="var(--ink)">• Sự kiện: Bài học đầu đời &amp; đi xa</text>
+              <text id="pLine3" x="172" y="176" font-size="10.5" fill="var(--ink)">• Chủ đề: Tình bạn &amp; khát vọng</text>
+              <rect id="pPillBox" x="172" y="192" width="154" height="24" rx="8" fill="var(--van-indigo-soft)" stroke="var(--van-indigo)" stroke-width="1.2"/>
+              <text id="pCompassText" x="249" y="208" text-anchor="middle" font-size="10" font-weight="800" fill="var(--van-indigo)">Soi: Cốt truyện + Nhân vật</text>
+              <rect id="pSloganBand" x="22" y="240" width="316" height="58" rx="12" fill="var(--van-indigo-soft)" stroke="var(--van-indigo)" stroke-width="1.5"/>
+              <text id="pSloganHead" x="180" y="260" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--van-indigo)">💬 KHẨU HIỆU MỜI ĐỌC (GÓC SÁCH 6A03)</text>
+              <text id="pSloganText" x="180" y="282" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">"Bước ra khỏi hang nhỏ để thấy thế giới rộng lớn!"</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="khtn-surface p-5 space-y-4">
+          <div class="space-y-1.5">
+            <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧭 Chọn 1 trong 5 Thể loại Ngữ văn 6</div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn 5 thể loại Ngữ văn 6">
+              <button type="button" class="b10-pill is-active" data-genre="truyen">📘 Truyện</button>
+              <button type="button" class="b10-pill" data-genre="tho">🎵 Thơ</button>
+              <button type="button" class="b10-pill" data-genre="ki">🧭 Kí (Du kí)</button>
+              <button type="button" class="b10-pill" data-genre="nghiluan">⚖️ Nghị luận</button>
+              <button type="button" class="b10-pill" data-genre="thongtin">🌍 Thông tin</button>
+            </div>
+          </div>
+          <div id="b10GenreReadout" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-5"><div id="chEssayMount" class="space-y-5"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+
+    <footer class="pt-4 border-t khtn-divider flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="khtn-cta-subtle min-h-[44px]">🏠 Về Bản đồ tổng Ngữ văn 6</a>
+      <a href="van-tong-quan-on-thi.html" class="khtn-cta min-h-[44px]">🏆 Vào Trung tâm Ôn thi 10 điểm Ngữ văn 6 →</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var GENRES = {
+        truyen: {
+          label: 'Truyện', accent: 'var(--van-indigo)', soft: 'var(--van-indigo-soft)', icon: '★',
+          badge: 'THỂ LOẠI 1 · TRUYỆN (ĐỒNG THOẠI · CỔ TÍCH)', book: 'Dế Mèn phiêu lưu kí', author: 'Tác giả: Tô Hoài', pub: 'NXB Kim Đồng · Tái bản',
+          l1: '• Nhân vật: Dế Mèn trưởng thành', l2: '• Sự kiện: Bài học đầu đời & đi xa', l3: '• Chủ đề: Tình bạn & khát vọng',
+          compass: 'Soi: Cốt truyện + Nhân vật', slogan: '"Bước ra khỏi hang nhỏ để thấy thế giới rộng lớn!"',
+          traits: 'Có cốt truyện, chuỗi sự kiện, nhân vật, chi tiết tiêu biểu và ngôi kể (thứ nhất xưng tôi hoặc thứ ba). Bao gồm truyện đồng thoại, truyện ngắn, truyền thuyết, cổ tích.',
+          checklist: ['Nêu rõ tên sách, tác giả và 1 chi tiết mở đầu gây tò mò nhất.', 'Tóm lược gọn hành trình thay đổi của nhân vật (không lộ hết đoạn kết).', 'Chốt 1 bài học tình bạn/nhân cách và đặt 1 câu hỏi mời cả lớp thảo luận.']
+        },
+        tho: {
+          label: 'Thơ', accent: 'var(--accent)', soft: 'var(--accent-soft)', icon: '♪',
+          badge: 'THỂ LOẠI 2 · THƠ (LỤC BÁT · TỰ DO · TỰ SỰ)', book: 'Ra vườn nhặt nắng', author: 'Nguyễn Thế Hoàng Linh', pub: 'NXB Thế Giới · Tập thơ',
+          l1: '• Hình ảnh: Vườn nắng, lời trò chuyện', l2: '• Nhạc điệu: Nhịp nhanh, vần vui tươi', l3: '• Chủ đề: Trái tim trong trẻo tuổi thơ',
+          compass: 'Soi: Hình ảnh + Vần nhịp + Cảm xúc', slogan: '"Mỗi bài thơ là một tia nắng nhỏ gõ cửa trái tim!"',
+          traits: 'Tổ chức theo dòng, khổ; giàu nhạc điệu (vần, nhịp), ngôn ngữ hàm súc, biện pháp tu từ sắc nét để bộc lộ cảm xúc sâu lắng (có thể lồng yếu tố tự sự, miêu tả).',
+          checklist: ['Đọc diễn cảm 2–4 câu thơ hay nhất (ngắt nhịp rõ, giọng truyền cảm).', 'Chỉ 1 hình ảnh hoặc biện pháp tu từ khiến em rung động nhất.', 'Chia sẻ cảm xúc của bản thân và gợi ý thời điểm đọc tập thơ này.']
+        },
+        ki: {
+          label: 'Kí (Du kí)', accent: 'var(--van-jade)', soft: 'var(--van-jade-soft)', icon: '✦',
+          badge: 'THỂ LOẠI 3 · KÍ & DU KÍ (SỰ THỰC + CÁI TÔI)', book: 'Sổ tay Hành trình Non sông', author: 'Tác giả: Du kí Việt Nam', pub: 'NXB Trẻ · Tuyển tập kí',
+          l1: '• Không gian: Đảo xa, hang động, sông', l2: '• Điểm nhìn: Ngôi thứ nhất mắt thấy', l3: '• Chủ đề: Yêu vẻ đẹp thiên nhiên quê hương',
+          compass: 'Soi: Sự thực xác thực + Cái tôi', slogan: '"Đi dọc non sông Việt Nam qua từng trang kí sống động!"',
+          traits: 'Ghi chép sự thực xác thực (địa danh, thời gian, hành trình, con người thật) qua ngôi kể thứ nhất, kết hợp quan sát đa giác quan và liên tưởng tài hoa.',
+          checklist: ['Giới thiệu địa danh có thật mà cuốn du kí đưa người đọc ghé thăm.', 'Nêu 1 con số/địa điểm xác thực kết hợp 1 hình ảnh so sánh tạo hình.', 'Bộc lộ mong muốn khám phá và ý thức giữ gìn cảnh đẹp quê hương.']
+        },
+        nghiluan: {
+          label: 'Nghị luận', accent: 'var(--van-ochre)', soft: 'var(--van-ochre-soft)', icon: '⚖',
+          badge: 'THỂ LOẠI 4 · VĂN BẢN NGHỊ LUẬN (ĐỜI SỐNG & VH)', book: 'Tôn trọng sự khác biệt', author: 'Tuyển chọn bài nghị luận', pub: 'Sách kĩ năng & Văn học',
+          l1: '• Vấn đề: Giá trị bản sắc mỗi cá nhân', l2: '• Lí lẽ: Nhận xét sắc sảo, chặt chẽ', l3: '• Bằng chứng: Truyện hay & thực tế',
+          compass: 'Soi: Ý kiến + Lí lẽ + Bằng chứng', slogan: '"Suy nghĩ độc lập, lập luận vững vàng từ từng trang sách!"',
+          traits: 'Nhằm thuyết phục người đọc về một vấn đề đời sống hoặc văn học bằng hệ thống ý kiến rõ ràng, lí lẽ mạch lạc và bằng chứng xác thực (từ đời sống hoặc tác phẩm).',
+          checklist: ['Nêu rõ tên sách, tác giả và vấn đề đời sống/văn học được gợi ra.', 'Trình bày 2 lí lẽ cốt lõi kèm 1 bằng chứng cụ thể từ sách và ngoài đời.', 'Đề xuất 1 hành động vừa sức cho học sinh lớp 6A03 áp dụng ngay.']
+        },
+        thongtin: {
+          label: 'Thông tin', accent: 'var(--van-plum)', soft: 'var(--van-plum-soft)', icon: '◎',
+          badge: 'THỂ LOẠI 5 · VĂN BẢN THÔNG TIN ĐA PHƯƠNG THỨC', book: 'Trái Đất – Hành tinh Xanh', author: 'Sách Khoa học Thường thức', pub: 'NXB Giáo dục · Minh hoạ màu',
+          l1: '• Cấu trúc: Nhan đề, sa-pô, đề mục', l2: '• Dữ liệu: Số liệu, bản đồ, biểu đồ', l3: '• Chủ đề: Bảo vệ hệ sinh thái chung',
+          compass: 'Soi: Sa-pô + Số liệu + Phi ngôn ngữ', slogan: '"Hiểu đúng bằng khoa học để yêu thương Trái Đất sâu hơn!"',
+          traits: 'Cung cấp tri thức khách quan, chính xác; tổ chức rõ nhan đề, sa-pô, đề mục, đoạn văn theo quan hệ nhân–quả hoặc trình tự thời gian kèm hình ảnh, biểu đồ.',
+          checklist: ['Mở đầu bằng 1 con số hoặc sự thật khoa học khiến cả lớp bất ngờ.', 'Tóm tắt 3 ý chính bằng sơ đồ hoặc pô-xtơ trực quan dễ nhìn.', 'Kêu gọi 1 hành động xanh cụ thể để giữ gìn ngôi nhà chung Trái Đất.']
+        }
+      };
+
+      function initLab() {
+        var tagEl = document.getElementById('b10PosterTag'), readout = document.getElementById('b10GenreReadout');
+        function setAttr(id, attr, val) { var el = document.getElementById(id); if (el) el.setAttribute(attr, val); }
+        function setTxt(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+        function renderGenre(key) {
+          var g = GENRES[key] || GENRES.truyen;
+          if (tagEl) tagEl.textContent = 'Thể loại: ' + g.label;
+          ['pHeaderBand', 'pCoverArt', 'pPillBox', 'pSloganBand'].forEach(function (id) { setAttr(id, 'fill', g.soft); setAttr(id, 'stroke', g.accent); });
+          setAttr('pEmblemRing', 'stroke', g.accent);
+          ['pBadgeText', 'pEmblemIcon', 'pSummaryHead', 'pCompassText', 'pSloganHead'].forEach(function (id) { setAttr(id, 'fill', g.accent); });
+          setTxt('pBadgeText', g.badge); setTxt('pTitleText', g.book); setTxt('pEmblemIcon', g.icon);
+          setTxt('pAuthorText', g.author); setTxt('pPubText', g.pub); setTxt('pLine1', g.l1);
+          setTxt('pLine2', g.l2); setTxt('pLine3', g.l3); setTxt('pCompassText', g.compass); setTxt('pSloganText', g.slogan);
+          document.querySelectorAll('[data-genre]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-genre') === key); });
+          if (readout) {
+            readout.innerHTML = '<div class="khtn-lab-readout"><strong>🔍 Đặc trưng cốt lõi (' + g.label + '):</strong> ' + g.traits + '</div><div class="space-y-2"><div class="text-sm font-extrabold" style="color: var(--page-accent);">🎤 Checklist thuyết trình Ngày hội với sách (1 phút):</div>' + g.checklist.map(function (c, i) { return '<div class="b10-check-item text-base"><span class="font-extrabold" style="color: var(--page-accent);">' + (i + 1) + '.</span><span>' + c + '</span></div>'; }).join('') + '</div>';
+          }
+        }
+        document.querySelectorAll('[data-genre]').forEach(function (btn) {
+          btn.addEventListener('click', function () { renderGenre(btn.getAttribute('data-genre')); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b10', true); });
+        });
+        renderGenre('truyen');
+        if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-b10', true);
+      }
+
+      window.ChapterEngine.init({
+        id: 'b10',
+        bridge: {
+          prev: { href: 'bai-09-trai-dat-ngoi-nha-chung.html', label: 'Bài 9 · Trái Đất – ngôi nhà chung' },
+          next: { href: 'van-tong-quan-on-thi.html', label: '🏆 Trung tâm Ôn thi 10 điểm' },
+          why: 'Sau 9 bài khám phá trọn 5 thể loại từ Tập 1 sang Tập 2, Bài 10 trao cho em chìa khoá tự đọc sách suốt đời, sáng tạo cùng tác giả và nối thẳng vào Trung tâm Tổng ôn 10 điểm.'
+        },
+        code: 'Bài 10',
+        title: 'Cuốn sách tôi yêu',
+        principleTitle: 'Đọc sâu để đối thoại với tác giả — Kết nối trang sách thành hành động đẹp ngoài đời',
+        principle: 'Mọi hành trình đọc sách đỉnh cao đều đi qua 3 vòng tròn: <strong>Tự đọc chủ động</strong> (nhan đề · mở đầu · thế giới nhân vật · bài học), <strong>Tư duy nghị luận</strong> (lí lẽ chặt + bằng chứng từ tác phẩm &amp; đời sống) và <strong>Chia sẻ sáng tạo</strong> (pô-xtơ · thuyết trình · tổng hợp 5 thể loại &amp; yếu tố Hán Việt).',
+        ttsSummary: 'Bài 10 Cuốn sách tôi yêu. Nguyên lý gốc: Đọc sách chủ động là đối thoại với tác giả và nối chi tiết từ trang sách ra hành động đẹp trong đời sống. Bốn trọng tâm: Văn bản nghị luận văn học và cách làm pô-xtơ giới thiệu sách; gặp gỡ tác giả Lò Ngân Sủn cùng kĩ năng viết nhật kí đọc sách và so sánh sách với phim; sáng tạo sản phẩm nghệ thuật và viết bài nghị luận về hiện tượng đời sống gợi ra từ sách; về đích Ngày hội với sách và tổng hợp năm thể loại cùng năm mươi yếu tố Hán Việt cốt lõi lớp 6.',
+        lessons: window.VAN6_CHAPTER_LESSONS.b10,
+        formulaHeading: '🙈 Bảng Chốt Nhanh Bài 10 &amp; Tổng ôn Cuối năm — Chế độ Che ô tự kiểm tra',
+        formulaCols: ['Trọng tâm Bài 10', 'Bản chất & Cấu trúc chuẩn', 'Mẹo áp dụng nhanh'],
+        formulaTable: [
+          ['Nghị luận văn học', 'Bàn về tác giả, tác phẩm, thể loại; dùng lí lẽ (nhận xét) + bằng chứng lấy từ tác phẩm.', 'Khác kể chuyện: luôn nêu nhận xét trước rồi dẫn câu thơ/chi tiết chứng minh.'],
+          ['Pô-xtơ &amp; Đọc sách chủ động', 'Pô-xtơ đủ 3 khối (Hồ sơ XB · Tóm tắt · Trích dẫn); đọc sâu soi 4 cửa (Nhan đề · Mở đầu · Thế giới · Bài học).', 'Trình bày chữ to, cô đọng, không kể lộ hết cái kết của sách.'],
+          ['Nghị luận từ cuốn sách', 'Mở (tên sách, tác giả, hiện tượng) → Thân (chi tiết sách + ý kiến, lí lẽ, bằng chứng, liên hệ) → Kết (ý nghĩa).', 'Chi tiết sách chỉ chiếm 20–30%; 70–80% bàn luận đời sống &amp; giải pháp.'],
+          ['La bàn 5 thể loại &amp; Hán Việt', 'Truyện · Thơ · Kí · Nghị luận · Thông tin; tách tiếng Hán Việt ghép họ từ (nhân, tâm, bảo, đồng, biệt, cư...).', 'Gặp đề mới ngoài SGK: chạy đủ 4 bước (Thể loại → Chi tiết → Biểu tượng → Bài học).']
+        ],
+        trapsHeading: '⚠️ 3 Bẫy hay mất điểm ở Bài 10 &amp; Đề tổng hợp cuối năm',
+        traps: [
+          { title: '1. Kể lể cốt truyện thay vì viết bài nghị luận từ cuốn sách', wrong: 'Tóm tắt dài dòng gần hết bài văn rồi chỉ viết 2 câu nhận xét chung chung ở cuối.', right: 'Chỉ dẫn gọn chi tiết đắt trong sách làm cầu nối, dành phần lớn dung lượng cho <strong>lí lẽ, bằng chứng thực tế và giải pháp</strong>.' },
+          { title: '2. Đọc hiểu đề mới ngoài SGK nhưng giải thích hình ảnh thiếu tầng biểu tượng', wrong: 'Chỉ nêu hình dáng bên ngoài của đồ vật/hình ảnh trong truyện hoặc bài thơ.', right: 'Luôn phân tích đủ 2 tầng: <strong>nghĩa thực trong văn bản</strong> và <strong>nghĩa biểu trưng về tình cảm, nhân cách</strong>.' },
+          { title: '3. Đoán nghĩa từ Hán Việt theo cảm tính dễ nhầm âm gần nhau', wrong: 'Đoán bừa nghĩa yếu tố Hán Việt mà không đối chiếu với từ quen cùng họ.', right: 'Tách từng tiếng và thử ghép vào 2–3 từ quen (ví dụ <em>cư dân, cư ngụ</em> → <strong>cư</strong> = ở, sinh sống).' }
+        ],
+        essaysHeading: '✍️ Tự luận chuẩn Barem Bài 10 (SGK &amp; Nâng cao 9–10đ)',
+        essays: [
+          {
+            id: 'b10-es1', level: 'basic', badge: 'Chuẩn SGK · Cảm nhận tác giả & sách (5–7 câu)',
+            title: 'Viết đoạn văn (5–7 câu) giới thiệu một cuốn sách em yêu thích và nêu 1 bài học ý nghĩa nhất mà cuốn sách để lại.',
+            hint: 'Mở đoạn ghi đúng tên sách + tác giả → kể gọn 1 nhân vật/chi tiết ấn tượng nhất → chốt bài học em áp dụng vào cuộc sống hằng ngày.',
+            steps: [
+              '<strong>Bước 1 (Câu mở đoạn):</strong> Trong tủ sách nhỏ của em, cuốn <em>Dế Mèn phiêu lưu kí</em> của nhà văn Tô Hoài là người bạn tinh thần mà em yêu thích và đọc đi đọc lại nhiều lần nhất.',
+              '<strong>Bước 2 (Điểm sáng trong sách):</strong> Tác phẩm cuốn hút em bằng giọng kể sinh động về những chuyến đi kì thú qua thế giới loài vật, đặc biệt là bước ngoặt sau bài học đường đời đầu tiên đầy xót xa của chú dế trẻ tuổi.',
+              '<strong>Bước 3 (Bài học &amp; kết đoạn):</strong> Khép trang sách lại, em thấm thía bài học quý giá về sự khiêm tốn, lòng trắc ẩn và trách nhiệm trước mỗi hành động của mình để luôn sống chan hoà cùng bạn bè.'
+            ]
+          },
+          {
+            id: 'b10-es2', level: 'adv', badge: 'Nâng cao 9–10đ · Nghị luận từ trang sách (Đề Tổng hợp)',
+            title: 'Lập dàn ý 5 đoạn và viết đoạn Thân bài trọng tâm trình bày ý kiến về sự cần thiết của việc nuôi dưỡng thói quen đọc sách ở học sinh lớp 6.',
+            hint: 'Dùng khung 5 đoạn chuẩn NSHM: Mở bài từ cuốn sách → Thực trạng lướt màn hình → 2 lí lẽ + bằng chứng → Giải pháp 15 phút mỗi tối → Kết bài.',
+            steps: [
+              '<strong>Bước 1 (Dàn ý 5 đoạn):</strong> Mở: giới thiệu sách yêu thích &amp; vấn đề văn hoá đọc. Thân 1: thực trạng học sinh mải xem video ngắn, ít đọc sách giấy. Thân 2: 2 lí lẽ về giá trị trí tuệ – tâm hồn của sách + bằng chứng. Thân 3: giải pháp 15 phút đọc mỗi ngày &amp; Góc đọc sách lớp 6A03. Kết: khẳng định giá trị lâu bền của sách.',
+              '<strong>Bước 2 (Đoạn Thân bài trọng tâm mẫu):</strong> "Không giống những đoạn video ngắn trôi qua vội vã trong vài chục giây, mỗi cuốn sách hay buộc chúng ta sống chậm lại, suy ngẫm sâu hơn và tự vẽ nên cả một thế giới bằng trí tưởng tượng. Nhờ duy trì thói quen đọc sách, vốn từ của học sinh ngày càng phong phú, cách diễn đạt văn chương mạch lạc và giàu cảm xúc hơn hẳn. Hơn thế nữa, khi đặt mình vào số phận các nhân vật trên trang giấy, ta học được cách thấu hiểu, biết ơn và ứng xử tử tế với những người xung quanh."',
+              '<strong>Bước 3 (Chú thích ăn điểm 10):</strong> Có đối chiếu sắc nét (sách vs video ngắn), 2 lí lẽ tách bạch (trí tuệ/ngôn ngữ + tâm hồn/đồng cảm) và câu văn mạch lạc.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Nghị luận văn học', q: 'Một bạn học sinh viết bài bàn về vẻ đẹp nhân vật người anh trong truyện ngắn đã học, đưa ra nhận xét về sự hối hận chân thành và dẫn 2 chi tiết trực tiếp từ truyện để chứng minh. Bài viết ấy thuộc loại nào?', opts: ['Văn bản thông tin', 'Văn bản nghị luận văn học', 'Truyện đồng thoại', 'Biên bản cuộc họp'], ans: 1, exp: 'Bàn về một vấn đề văn học (nhân vật, tác phẩm) bằng lí lẽ nhận xét kết hợp bằng chứng từ tác phẩm là đặc trưng của nghị luận văn học.' },
+          { tag: 'Đọc sách chủ động', q: 'Khi làm một pô-xtơ trưng bày trong Ngày hội với sách lớp 6A03, cách thiết kế nào đạt hiệu quả thuyết phục bạn đọc cao nhất?', opts: ['Viết chữ thật nhỏ để chép nguyên 3 chương sách lên tờ bìa', 'Trình bày rõ tên sách – tác giả – NXB, tóm tắt cô đọng khơi tò mò, kèm tranh minh hoạ và 1 câu trích dẫn đắt giá', 'Chỉ vẽ một khung tròn trống không ghi tên tác giả', 'Kể lộ toàn bộ đoạn kết bất ngờ ngay ở dòng đầu tiên'], ans: 1, exp: 'Pô-xtơ sách chuẩn cân bằng hình ảnh bắt mắt với 3 khối thông tin cốt lõi: hồ sơ xuất bản, tóm tắt gọn và câu trích dẫn giàu sức hút.' },
+          { tag: 'Nghị luận từ sách', q: 'Nếu chọn chi tiết chú hải âu Ken-ga mắc váng dầu để viết bài nghị luận về trách nhiệm bảo vệ biển, phần nào cần chiếm dung lượng lớn nhất trong Thân bài?', opts: ['Tóm tắt lại toàn bộ cuộc đời của tất cả các con mèo trong sách', 'Ý kiến của em, hệ thống lí lẽ – bằng chứng về ô nhiễm môi trường biển và hành động cụ thể bảo vệ thiên nhiên', 'Miêu tả màu bìa và mùi giấy mới của cuốn sách', 'Danh sách tên các vùng biển trên thế giới'], ans: 1, exp: 'Chi tiết sách là cầu nối và bằng chứng văn học; trọng tâm của bài nghị luận vẫn là phân tích hiện tượng đời sống và giải pháp.' },
+          { tag: 'Tổng ôn 5 thể loại', q: 'Gặp một văn bản mới ngoài SGK có nhan đề rõ chủ đề khoa học, đoạn sa-pô in đậm ngay dưới nhan đề, các tiểu mục và bảng số liệu tỉ lệ che phủ rừng. Em xếp ngay vào loại nào?', opts: ['Truyện cổ tích', 'Thơ lục bát', 'Văn bản thông tin đa phương thức', 'Du kí'], ans: 2, exp: 'Sa-pô, đề mục và bảng số liệu là những dấu hiệu nhận diện chắc chắn của văn bản thông tin đa phương thức.' },
+          { tag: 'Yếu tố Hán Việt', q: 'Dựa vào nghĩa của yếu tố Hán Việt "tôn" (kính trọng) và "bảo" (giữ gìn), từ nào sau đây mang nghĩa "giữ gìn những giá trị quý báu còn tồn tại lâu dài"?', opts: ['bảo tồn', 'biệt tích', 'hồi ức', 'độc thoại'], ans: 0, exp: '"Bảo" (giữ gìn) + "tồn" (còn lại, duy trì) tạo thành "bảo tồn" — giữ gìn nguyên vẹn những giá trị thiên nhiên hoặc di sản văn hoá.' }
+        ],
+        onLabInit: initLab
+      });
+    })();
+  </script>
+</body>
+</html>
